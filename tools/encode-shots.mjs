@@ -32,8 +32,8 @@ export const SETTINGS = {
   kernel: "lanczos3",
   densities: [1, 1.25, 1.5, 1.75, 2],        // base widths = layout width x these (1280 -> 1280 ... 2560)
   phoneDensities: [1, 1.5, 2, 3],            // for pictures narrower than 600 layout px
-  detailMaxW: 2560,                          // device pixels across the largest stage on a 2x display
-  phoneDetailMaxW: 1280,
+  detailRefPx: 2560,                         // device pixels across the camera rectangle on the largest stage (1280 CSS px) at 2x
+  phoneDetailRefPx: 1280,                    // the same for a phone (about 406 CSS px at 3x)
   margin: 2,                                 // layout px added around every detail crop
   v: 3,
 };
@@ -141,19 +141,23 @@ async function addShot(id) {
   return s;
 }
 
-async function addDetail(key, s, target, envs, maxW, dense) {
+async function addDetail(key, s, target, envs, refPx, dense) {
   // union of the camera rectangles of all reference stages, plus a margin, on whole layout pixels
-  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, camW = 1e9;
   const dpr = dense ? dense.shot.dpr : s.dpr;
   for (const env of envs) {
     const r = Cam.rect({ w: s.w, h: s.h, dpr }, target, env);
     x0 = Math.min(x0, r.x); y0 = Math.min(y0, r.y); x1 = Math.max(x1, r.x + r.w); y1 = Math.max(y1, r.y + r.h);
+    camW = Math.min(camW, r.w);
   }
   const m = SETTINGS.margin;
   const x = Math.max(0, Math.floor(x0) - m), y = Math.max(0, Math.floor(y0) - m);
   const w = Math.min(s.w, Math.ceil(x1) + m) - x, h = Math.min(s.h, Math.ceil(y1) + m) - y;
   if (w >= s.w - 1 && h >= Math.min(s.h, s.w / (envs[0].sw / envs[0].sh)) - 1) return null; // no closer than the base picture: nothing to add
-  const full = Math.min(w * dpr, maxW), widths = [...new Set([full, Math.round(full / 2)])].filter((v) => v >= 320 || v === full);
+  // Pixel density of the crop: exactly what the largest stage shows at 2x, so the browser maps it 1:1 there and only ever
+  // sizes it DOWN on smaller stages. At the zoom limit this is the master's own density (no resampling at all).
+  const density = Math.min(dpr, refPx / camW);
+  const full = Math.round(w * density), widths = [...new Set([full, Math.round(full / 2)])].filter((v) => v >= 320 || v === full);
   const sizes = {};
   let composite = null;
   if (dense) {
@@ -175,7 +179,7 @@ async function addDetail(key, s, target, envs, maxW, dense) {
       return pw === w * s.dpr ? img : img.resize({ width: pw, kernel: SETTINGS.kernel });
     });
   }
-  index.details[key] = { x, y, w, h, dpr, widths, sizes, dense: dense ? dense.shot.id : undefined };
+  index.details[key] = { x, y, w, h, dpr, density: +density.toFixed(4), widths, sizes, dense: dense ? dense.shot.id : undefined };
   log.push(`detail ${key}  ${w}x${h} at ${x},${y}  widths ${widths.join(",")}${dense ? "  + dense " + dense.shot.id + " at " + dense.at.x + "," + dense.at.y : ""}`);
   return key;
 }
@@ -212,8 +216,8 @@ for (const ch of manifest.chapters || []) {
       }
       const phone = (sc.frame || "browser") === "phone";
       const dEnvs = phone ? [ENV.phoneFrame] : [ENV.desktop];
-      const kd = await addDetail(`${cur}--${sc.id}-${i + 1}d`, s, { mode: "box", box, pad: b.pad }, dEnvs, SETTINGS.detailMaxW, dense);
-      const kp = phone ? null : await addDetail(`${cur}--${sc.id}-${i + 1}p`, s, { mode: "box", box: pbox, pad: b.phonePad != null ? b.phonePad : b.pad }, [ENV.phoneSquare, ENV.phoneTall], SETTINGS.phoneDetailMaxW, dense);
+      const kd = await addDetail(`${cur}--${sc.id}-${i + 1}d`, s, { mode: "box", box, pad: b.pad }, dEnvs, phone ? 780 : SETTINGS.detailRefPx, dense);
+      const kp = phone ? null : await addDetail(`${cur}--${sc.id}-${i + 1}p`, s, { mode: "box", box: pbox, pad: b.phonePad != null ? b.phonePad : b.pad }, [ENV.phoneSquare, ENV.phoneTall], SETTINGS.phoneDetailRefPx, dense);
       void kd; void kp;
     }
   }

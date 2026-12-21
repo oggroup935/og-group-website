@@ -117,8 +117,11 @@ a title over 5 words, a sentence over 18 words, missing alt text or address.
   encoder cuts a detail crop from the master at full density. It lives in the picture's own coordinates, under the same camera
   transform as the base, so it cannot drift; it fades in during the last part of the move and out as the camera leaves.
   The camera position is snapped to whole device pixels. At the zoom limit the crop is shown 1:1 with the master's pixels.
-- **Scene changes.** The next picture is decoded (`img.decode()`), placed under... over the current one at full size, and
-  dissolved in while it settles from 1.02 to 1. Cards and frame changes (browser to phone) fade out, then in.
+- **Scene changes.** The next picture is decoded (`img.decode()`), laid over the current one and dissolved in while it
+  settles from 1.02 to 1 (the frame itself never fades, so there is no dip). Cards and frame changes (browser to phone)
+  fade out, then in.
+- **Layout.** On a desktop the caption sits beside the screen or under it: the player measures both and takes the one
+  that gives the larger screen (beside wins on almost every landscape window). Sizes are tokens.
 - **Interrupting.** Rule: never cut a move. A new request during a move makes the move finish at 1.9x speed, then the player
   goes straight to the newest target in one transition (requests in between are skipped). A held key walks on only as fast
   as moves finish.
@@ -144,13 +147,23 @@ Tested on the 4x Lobby master against the PNG at 100% and 300% (`/tmp/q/eye.png`
 | AVIF 4:4:4 q92 | 149 KB | 51.3 dB | 15 | same to the eye, 1.8x the bytes |
 | AVIF 4:2:0 q84 | 80 KB | 46.6 dB | 108 | gold text edges turn pale (chroma smear) |
 | WebP lossy q90 (always 4:2:0) | 107 KB | 45.5 dB | 93 | same smear |
+| WebP lossy q92 + sharp chroma (`smartSubsample`) | about 140 KB | 46.4 dB | 110 | close; gold text a little paler at 300% |
 | WebP near-lossless 60 | 734 KB | 61.6 dB | 2 | identical |
 | AVIF lossless | 1224 KB | exact | 0 | no gain over the PNG |
 
-Chosen: **AVIF, 4:4:4 chroma, quality 84, effort 5** for base pictures and detail crops; **WebP near-lossless 60** as the
-fallback (lossy WebP is always 4:2:0, so it would smear coloured text; the fallback is heavy but only browsers without AVIF
-load it: Safari before 16.4, Chrome before 85). Resizing uses Lanczos3 from the 4x master. Settings live in `SETTINGS` at
-the top of `encode-shots.mjs`.
+Chosen: **AVIF, 4:4:4 chroma, quality 84, effort 5** for base pictures and detail crops. This is what every current browser
+loads (Chrome 85+, Firefox 93+, Safari 16.4+).
+
+Fallback: **WebP lossy q92 with `smartSubsample`**. Honest note: WebP can only keep full-resolution colour when it is
+lossless, and near-lossless WebP is 5 to 9 times heavier than the AVIF (the demo tour alone was 32 MB of fallback files,
+a full site would put hundreds of MB into the repo). The fallback is loaded only by browsers without AVIF (Safari before
+16.4, a few percent of visitors); it is clean at 100% and slightly paler on small coloured text at 300%. To make the
+fallback exact instead, set `webp: { nearLossless: true, quality: 60, effort: 4 }` and re-run (only WebP files are redone).
+
+Resizing uses Lanczos3 from the 4x master. A detail crop is encoded at exactly the density the largest stage shows at 2x
+(`2560 / camera width`, at most the master's own density), so the browser maps it 1:1 there and only ever sizes it down on
+smaller stages. Settings live in `SETTINGS` at the top of `encode-shots.mjs`; `tour.v` in the page changes when pictures
+change, so cached pictures are never stale.
 
 ## Checks (`tools/check/`)
 
@@ -158,6 +171,8 @@ the top of `encode-shots.mjs`.
 tools/check/serve.sh 4477
 node tools/check/strip.cjs --hash lobby --do next --frames 16 --out /tmp/strip.jpg     # slow-motion frame strip + change curve
 node tools/check/sharp.cjs --hash lobby/3 --master /home/user/demo-env/capture/out/_engine-test/01-lobby.png --mdpr 4
+node tools/check/exact.cjs --hash market/3 --vw 1800 --vh 960                           # is the screen a pixel-exact copy of the encoded file?
+node tools/check/look.cjs --steps "intro,lobby,lobby/2,end" --out /tmp/look            # still pictures of chosen steps
 node tools/check/input.cjs                                                             # wheel bursts, inertia, keys, clicks, resize, deep links, phone, reduced motion
 kill $(cat /tmp/og-tour-serve.pid)
 ```

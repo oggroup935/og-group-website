@@ -9,8 +9,8 @@
   /* Reference stages: the detail crops are cut for these; smaller stages always look inside them. */
   var REF_ENVS = {
     desktop:     { sw: 1280, sh: 800,   maxScale: 99,  pad: 28 },
-    phoneSquare: { sw: 406,  sh: 406,   maxScale: 1.3, pad: 14 },
-    phoneTall:   { sw: 406,  sh: 507.5, maxScale: 1.3, pad: 14 },
+    phoneSquare: { sw: 406,  sh: 406,   maxScale: 4 / 3, pad: 14 },
+    phoneTall:   { sw: 406,  sh: 507.5, maxScale: 4 / 3, pad: 14 },
     phoneFrame:  { sw: 390,  sh: 844,   maxScale: 99,  pad: 14 }
   };
 
@@ -82,12 +82,12 @@
     T.capOut = ms('--t-dur-cap-out', 280); T.capIn = ms('--t-dur-cap-in', 760); T.cardOut = ms('--t-dur-card-out', 520);
     T.cardIn = ms('--t-dur-card-in', 900); T.hl = ms('--t-dur-hl', 520); T.dwell = ms('--t-dur-dwell', 4200);
     T.ease = str('--t-ease', 'cubic-bezier(.62,.04,.18,1)'); T.easeOut = str('--t-ease-out', 'cubic-bezier(.16,1,.3,1)');
-    T.easeIn = str('--t-ease-in', 'cubic-bezier(.5,0,.84,.3)');
+    T.easeIn = str('--t-ease-in', 'cubic-bezier(.5,0,.84,.3)'); T.easeFade = str('--t-ease-fade', 'cubic-bezier(.4,0,.3,1)');
     T.easeFn = bezier(T.ease);
     T.settle = num('--t-settle-scale', 1.02); T.hurry = num('--t-hurry', 1.9); T.rise = num('--t-cap-rise', 10);
     T.px = { bT: num('--t-browser-top', 40), bE: num('--t-browser-edge', 1), pT: num('--t-phone-top', 30), pB: num('--t-phone-bottom', 30), pE: num('--t-phone-edge', 9) };
     T.gutterSide = num('--t-gutter-side', 36); T.sideW = num('--t-side-w', 320); T.sideGap = num('--t-side-gap', 44); T.capH = num('--t-cap-h', 132);
-    T.padD = num('--t-cam-pad', 28); T.padP = num('--t-cam-pad-phone', 14); T.maxP = num('--t-cam-max-phone', 1.3);
+    T.padD = num('--t-cam-pad', 28); T.padP = num('--t-cam-pad-phone', 14); T.maxP = num('--t-cam-max-phone', 1.3333);
   }
 
   /* ── steps: intro, chapter cards, beats, end ── */
@@ -244,7 +244,7 @@
   };
   function fadeFrames(a, b) { return [{ opacity: a }, { opacity: b }]; }
   /* with reduced motion nothing travels or scales: these return the resting value */
-  function sc(v) { return 'scale(' + (reduced() ? 1 : v) + ')'; }
+  function scl(v) { return 'scale(' + (reduced() ? 1 : v) + ')'; }
   function ty(px) { return 'translate3d(0,' + (reduced() ? 0 : px) + 'px,0)'; }
 
   /* ── slots: two layers inside the screen; a scene change dissolves from one to the other ── */
@@ -351,6 +351,7 @@
     var box = L.mode === 'phone' && b.pbox ? b.pbox : b.box, r = front.rect, s = L.frame.sw / r.w, o = 7;
     var x = (box.x - r.x) * s - o, y = (box.y - r.y) * s - o, w = box.w * s + 2 * o, h = box.h * s + 2 * o;
     if (w > L.frame.sw - 8 || h > L.frame.sh - 8) return false;   // the box fills the screen: a frame would only be noise
+    if (x < 10 || y < 10 || x + w > L.frame.sw - 10 || y + h > L.frame.sh - 10) return false;   // never a frame cut by the screen edge
     els.hl.style.left = Math.round(x) + 'px'; els.hl.style.top = Math.round(y) + 'px';
     els.hl.style.width = Math.round(w) + 'px'; els.hl.style.height = Math.round(h) + 'px';
     return true;
@@ -363,7 +364,7 @@
   function hlIn(tl, st, delay) {
     if (!placeHl(st)) return;
     els.hl.style.opacity = '1';
-    tl.add(els.hl, [{ opacity: 0, transform: sc(1.035) }, { opacity: 1, transform: sc(1) }], { duration: T.hl, delay: delay, easing: T.easeOut });
+    tl.add(els.hl, [{ opacity: 0, transform: scl(1.035) }, { opacity: 1, transform: scl(1) }], { duration: T.hl, delay: delay, easing: T.easeOut });
   }
 
   /* ── cards: intro, chapter, end ── */
@@ -426,7 +427,8 @@
     hlOut(tl);
     if (st.type === 'beat') {
       els.device.style.opacity = '0';
-      tl.add(els.device, [{ opacity: 1, transform: sc(1) }, { opacity: 0, transform: sc(0.985) }], { duration: T.cardOut, easing: T.ease });
+      tl.add(els.device, fadeFrames(1, 0), { duration: T.cardOut, easing: T.easeFade });
+      tl.add(els.device, [{ transform: scl(1) }, { transform: scl(0.985) }], { duration: T.cardOut, easing: T.easeIn });
     } else {
       els.card.style.opacity = '0';
       tl.add(els.card, [{ opacity: 1, transform: ty(0) }, { opacity: 0, transform: ty(-10) }], { duration: T.cardOut, easing: T.easeIn });
@@ -442,7 +444,9 @@
       setAddress(null, sc);
       els.card.style.visibility = 'hidden'; els.device.style.visibility = 'visible';
       els.device.style.opacity = '1';
-      tl.add(els.device, [{ opacity: 0, transform: sc(1.012) }, { opacity: 1, transform: sc(1) }], { duration: T.cardIn, easing: T.easeOut });
+      /* the light screen arrives on an even fade; the settle is a separate, longer ease so nothing pops */
+      tl.add(els.device, fadeFrames(0, 1), { duration: T.cardIn * 0.85, easing: T.easeFade });
+      tl.add(els.device, [{ transform: scl(1.014) }, { transform: scl(1) }], { duration: T.cardIn * 1.15, easing: T.easeOut });
       hlIn(tl, st, T.cardIn * 0.7);
       return captionTo(tl, capOf(st), T.cardIn * 0.25);
     }
@@ -476,7 +480,7 @@
       back.el.style.opacity = '1';
       var s = reduced() ? 1 : T.settle;
       /* opacity crosses over evenly; the scale starts while the picture is still faint, so what is seen is a slow settle */
-      tl.add(back.el, fadeFrames(0, 1), { duration: T.dissolve, easing: 'cubic-bezier(.4,0,.3,1)' });
+      tl.add(back.el, fadeFrames(0, 1), { duration: T.dissolve, easing: T.easeFade });
       if (s !== 1) tl.add(back.el, [{ transform: 'scale(' + s + ')' }, { transform: 'scale(1)' }], { duration: T.dissolve * 1.3, easing: T.easeOut });
       var addr = setAddress(tl, sc);
       var old = front; front = back; back = old;
@@ -711,14 +715,15 @@
   function buildRail() {
     var frag = document.createDocumentFragment();
     D.chapters.forEach(function (ch, ci) {
-      var g = h('div', 't-rail__ch'); g.setAttribute('data-ch', ci);
-      g.appendChild(h('span', 't-rail__name', ch.title));
+      var g = h('div', 't-rail__ch'); g.setAttribute('data-ch', ci); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Chapter ' + (ci + 1) + ': ' + ch.title);
       var list = h('ol', 't-rail__list');
       D.scenes.forEach(function (sc, si) {
         if (sc.ch !== ci) return;
         var li = h('li'), b = h('button', 't-rail__dot');
         b.type = 'button'; b.setAttribute('data-scene', si); b.setAttribute('aria-label', 'Scene ' + (si + 1) + ': ' + sc.title);
-        b.appendChild(h('span', 't-rail__tip', sc.title));
+        var tip = h('span', 't-rail__tip');
+        tip.appendChild(h('span', 't-rail__tipch', ch.title)); tip.appendChild(h('span', 't-rail__tipname', sc.title));
+        b.appendChild(tip);
         b.addEventListener('click', function (e) { e.stopPropagation(); request(sceneStep(si), { push: true }); });
         li.appendChild(b); list.appendChild(li);
       });

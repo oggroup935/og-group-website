@@ -4,6 +4,7 @@
  *   node tools/check/strip.cjs --hash lobby --do next --frames 16 --out /tmp/strip.jpg
  *   options: --vw 1440 --vh 900 --dpr 2 --slow 0.05 --do next|prev|"go:7"|"key:ArrowRight" --cols 4 --tile 720
  *            --touch --mobile --reduce --full (whole window instead of stage + caption)
+ *            --again 300 [--againDir prev]   a second step request 300 ms (animation time) after the first: shows the interrupt rule
  * Prints, per frame, the animation clock and how much the picture changed since the frame before (a spike = a jump).
  */
 const { sharp, args, open } = require("./lib.cjs");
@@ -23,6 +24,7 @@ const { sharp, args, open } = require("./lib.cjs");
   else if (act === "prev") await page.evaluate(() => OGTour.step(-1));
   else if (act.startsWith("go:")) await page.evaluate((i) => OGTour.go(i, { push: true }), +act.slice(3));
   else if (act.startsWith("key:")) await page.keyboard.press(act.slice(4));
+  if (o.again) await page.evaluate(([ms, d]) => setTimeout(() => OGTour.step(d), ms), [+o.again / slow, o.againDir === "prev" ? -1 : 1]);   // a second input, <again> ms of animation time later
   const total = +(o.ms || 2400), shots = [];
   for (let i = 0; i <= N; i++) {
     const want = (total * i) / N;
