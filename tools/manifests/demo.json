@@ -1,0 +1,119 @@
+{
+  "tour": "demo",
+  "name": "Engine demo",
+  "captures": "_engine-test",
+  "description": "A test tour that proves the tour player. It is deleted before release.",
+  "intro": {
+    "kicker": "OG OS",
+    "title": "Engine demo",
+    "text": "A short test tour built from real captures. It exists to prove the player and is deleted before release."
+  },
+  "end": { "kicker": "End of the tour", "title": "How do you want to join?" },
+  "others": [
+    { "name": "Sales Workspace tour", "href": "/os/tour_sales.html" },
+    { "name": "Investor Portal tour", "href": "/os/tour_investor.html" }
+  ],
+  "shots": {
+    "01-lobby": { "boxes": { "goals": { "x": 264, "y": 396, "w": 992, "h": 250 }, "goalsTight": { "x": 264, "y": 396, "w": 380, "h": 250 } } },
+    "01-lobby-band": { "boxes": { "lower": { "x": 264, "y": 690, "w": 992, "h": 560 } } },
+    "02-leads": { "boxes": { "overview": { "x": 256, "y": 345, "w": 1008, "h": 335 }, "totals": { "x": 264, "y": 372, "w": 992, "h": 62 } } },
+    "03-market": { "boxes": { "research": { "x": 264, "y": 242, "w": 992, "h": 90 }, "tools": { "x": 264, "y": 352, "w": 420, "h": 160 } } },
+    "04-deals": { "boxes": { "stages": { "x": 264, "y": 195, "w": 992, "h": 76 } } },
+    "smoke-followups": { "file": "/home/user/demo-env/smoke-with-example-data/owner-rep-follow-ups.png", "dpr": 1 },
+    "smoke-dialer": { "file": "/home/user/demo-env/smoke-with-example-data/owner-admin-dialer.png", "dpr": 1 },
+    "smoke-board": { "file": "/home/user/demo-env/smoke-with-example-data/investor-portal-board.png", "dpr": 1 },
+    "smoke-inbox": { "file": "/home/user/demo-env/smoke-with-example-data/investor-portal-inbox.png", "dpr": 1 }
+  },
+  "chapters": [
+    {
+      "id": "day", "title": "Start the day", "text": "The screens an owner opens first.", "card": false,
+      "scenes": [
+        {
+          "id": "lobby", "shot": "01-lobby", "address": "ogdeals.company/admin",
+          "kicker": "Lobby", "title": "Your day at a glance",
+          "alt": "The Lobby screen: a greeting, five daily counts and the goals panel.",
+          "beats": [
+            { "text": "The Lobby greets you and shows where the business stands today." },
+            { "box": "greeting", "detail": "01-lobby-dense", "detailAt": "greetingPad", "text": "The greeting is a 6x capture, so the deepest push-in stays sharp." },
+            { "box": "goals", "phoneBox": "goalsTight", "text": "Pick a goal and the app counts it for you." },
+            { "shot": "01-lobby-night", "text": "The same screen in its night theme, cross-faded in place.", "alt": "The Lobby screen in the night theme." }
+          ]
+        },
+        {
+          "id": "lobby-tall", "shot": "01-lobby-band", "address": "ogdeals.company/admin",
+          "kicker": "Lobby", "title": "The page continues",
+          "alt": "The whole Lobby page, taller than the screen.",
+          "beats": [
+            { "text": "A picture can be taller than the stage." },
+            { "glide": "lower", "text": "The camera glides down it like a real scroll." }
+          ]
+        },
+        {
+          "id": "leads", "shot": "02-leads", "address": "ogdeals.company/admin/leads",
+          "kicker": "Leads Center", "title": "Every lead, scored",
+          "alt": "The Leads Center: tabs, a database overview and the list of leads.",
+          "beats": [
+            { "text": "The Leads Center holds every lead your business has." },
+            { "box": "overview", "phoneBox": "totals", "text": "The overview counts the list by equity, distress and temperature." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research", "title": "Know your market", "text": "Public figures for every ZIP code, on one map.",
+      "scenes": [
+        {
+          "id": "market", "shot": "03-market", "address": "ogdeals.company/admin/market", "mapCredit": "Map data ©2026 Google",
+          "kicker": "Market Map", "title": "Research any city",
+          "alt": "The Market Map: a colored ZIP map of the Cleveland area with research tools above it.",
+          "beats": [
+            { "text": "The Market Map colors every ZIP code by a rent-first grade." },
+            { "box": "research", "text": "Send your own study and the app builds it into your map." },
+            { "box": "tools", "text": "Color the map by one question at a time." }
+          ]
+        },
+        {
+          "id": "deals", "shot": "04-deals", "address": "ogdeals.company/admin/deals",
+          "kicker": "Deals", "title": "From agreement to closing",
+          "alt": "The Deal Pipeline screen with its stage counts.",
+          "beats": [
+            { "text": "Deals in progress move through stages from agreement to closing." },
+            { "box": "stages", "text": "Four counts show where every deal stands." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more", "title": "More screens", "text": "Older low-density pictures, here only to test scene changes.",
+      "scenes": [
+        {
+          "id": "phone", "shot": "05-invest-phone", "frame": "phone", "address": "ogdeals.company/invest",
+          "kicker": "Investors", "title": "A phone picture",
+          "alt": "The public investor page on a phone: a headline and a Sign in button.",
+          "beats": [
+            { "text": "Phone pictures sit in a quiet phone frame." },
+            { "box": "title", "text": "The camera pushes in on a phone picture the same way." }
+          ]
+        },
+        {
+          "id": "followups", "shot": "smoke-followups", "address": "ogdeals.company/rep/follow-ups",
+          "kicker": "Follow-ups", "title": "Low-density test picture",
+          "alt": "An older test screenshot of the Follow-ups screen.",
+          "beats": [ { "text": "This older 1x screenshot tests scene changes, not sharpness." } ]
+        },
+        {
+          "id": "dialer", "shot": "smoke-dialer", "address": "ogdeals.company/admin/dialer",
+          "kicker": "Power Dialer", "title": "Another test picture",
+          "alt": "An older test screenshot of the Power Dialer screen.",
+          "beats": [ { "text": "Scene to scene, the new picture dissolves in and settles." } ]
+        },
+        {
+          "id": "board", "shot": "smoke-board", "address": "ogdeals.company/portal/board",
+          "kicker": "Deal Board", "title": "And one more",
+          "alt": "An older test screenshot of the investor Deal Board.",
+          "beats": [ { "text": "The rail on the right tracks chapters and scenes." } ]
+        }
+      ]
+    }
+  ]
+}
