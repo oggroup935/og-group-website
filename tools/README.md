@@ -174,12 +174,46 @@ node tools/check/sharp.cjs --hash lobby/3 --master /home/user/demo-env/capture/o
 node tools/check/exact.cjs --hash market/3 --vw 1800 --vh 960                           # is the screen a pixel-exact copy of the encoded file?
 node tools/check/look.cjs --steps "intro,lobby,lobby/2,end" --out /tmp/look            # still pictures of chosen steps
 node tools/check/input.cjs                                                             # wheel bursts, inertia, keys, clicks, resize, deep links, phone, reduced motion
+node tools/check/auto.cjs                                                              # autoplay starts only when asked and stops on input; the WebP fallback path
 kill $(cat /tmp/og-tour-serve.pid)
 ```
 
 `strip.cjs` slows every animation through the browser's own animation clock and photographs evenly spaced frames; look at
 the sheet. `sharp.cjs` compares the settled screen with the PNG master pixel for pixel and measures the offset between
 "sharp crop shown" and "scaled base only".
+
+## What was measured (headless Chromium, 21 Dec 2026)
+
+- **Frame strips** (slow motion, change per frame): push-in rises and falls as one bell with no jump; scene dissolve
+  never dips (the frame stays, only the picture changes); in-place second picture, tall-picture glide, phone push-in,
+  card to scene and scene to card all without a single-frame spike. A second input 350 ms into a move: the first move
+  finishes early, the second starts from rest, no cut.
+- **Sharpness of a push-in at 2x** (`sharp.cjs`, Market Map, stage 1280): the settled screen against the PNG master, same
+  rectangle, no resampling: 49.3 dB (the scaled base alone: 32.7 dB). At 300% the text cannot be told from the master.
+  `exact.cjs`: the screen is the decoded file pixel for pixel (worst difference 1 of 255) for the overview (2.000 file px
+  per layout px), a 4x push-in (4.000) and the 6x greeting (6.000).
+- **No shift when the sharp crop appears**: best match between "crop shown" and "base only" is at 0, 0 device pixels
+  (sub-pixel estimate 0.001 px); one pixel off is 11 to 13 times worse.
+- **Autoplay and fallback** (`auto.cjs`): nothing plays until asked; a step settles about every 9 s; any key stops it;
+  `?fmt=webp` loads only WebP files and still shows the detail crop.
+- **Behaviour** (`input.cjs`, 34 checks): wheel burst = 1 step, trackpad swipe with a 1 s tail = 1, a second swipe inside
+  the tail = 2, held key walks only as fast as moves finish, double press and triple click land where asked, resize in
+  the middle of a move ends on the new layout's target on whole device pixels, deep link survives reload, rail jump +
+  Back + Forward, focus order, `aria-live`, alt text, reduced motion (no travel, no scale), phone 390 x 844 with swipe
+  and tap, no long task over 50 ms during transitions, only `transform` and `opacity` animate.
+- **Weight of the shell**: page 14 KB + `tour.js` 43 KB + `tour.css` 21 KB = 23 KB gzipped, no library. Pictures load by
+  need: the current scene, then the next and previous in the background, at the width the stage and display ask for.
+
+## Known gaps (be honest with the owner)
+
+- Only Chromium was available here. Safari and Firefox, a real GPU's frame pacing and a real trackpad are **not** checked.
+- The WebP fallback keeps colour at half resolution (see above). AVIF is what nearly everyone gets.
+- A 6x "dense" shot smaller than the camera rectangle leaves its surroundings at 4x scaled up (clean, a little softer).
+- On a phone the overview of a desktop screen is the whole picture letterboxed: small by nature. Give phone scenes a
+  `phoneBox`, or capture a 390 wide picture and use `"frame": "phone"`.
+- Resizing the window in the middle of a move: the move finishes, then the camera makes one short correcting glide.
+- The boxes of the demo tour are hand-estimated; real tours should take them from the capture `.json`.
+- `/os/shots/` has no long cache header in `vercel.json` yet (pictures carry `?v=`, so a year would be safe).
 
 ## Re-skinning
 
