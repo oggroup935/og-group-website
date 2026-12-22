@@ -456,16 +456,21 @@
     else el.textContent = c[k];
   }
   /* Where the count and the chapter share one line (a phone, a tight desktop window), a chapter line that has no room shows
-     the chapter's name alone: "Look before you pay" for "Chapter 2 · Look before you pay". It is not cut with dots. The
-     measure is the one of the bar's address: the width the words get against the width they need, in fractions of a pixel.
-     (Where the chapter has a line of its own, the two widths are equal and the whole line stays.) */
+     the chapter's name alone: "Look before you pay" for "Chapter 2 · Look before you pay". Where even the name has no room
+     (a phone held the wide way, a long name), the line is left out and the count stands alone. It is never cut with dots.
+     The measure is the one of the bar's address: the width the words get against the width they need, in fractions of a
+     pixel. (Where the chapter has a line of its own, the two widths are equal and the whole line stays.) */
   function fitChapter(el, c) {
     el = el || capEl.chapter; c = c || capNow;
     if (!c) return;
-    var room, need;
-    el.textContent = c.chapter; room = parseFloat(getComputedStyle(el).width);
-    el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';
-    if (need > room + 0.01) el.textContent = c.chname;
+    var fits = function (words) {
+      var room, need;
+      el.textContent = words; room = parseFloat(getComputedStyle(el).width);
+      el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';
+      return need <= room + 0.01;
+    };
+    el.hidden = false;
+    if (!fits(c.chapter) && !fits(c.chname)) el.hidden = true;
   }
   /* the screen's name and the step's role share one line; when they do not fit, the role takes a line of its own (never one orphan word) */
   function fitLabel(el) {

@@ -144,6 +144,7 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 .t-count { display: flex; align-items: baseline; gap: 8px; font: var(--caption-count-font); font-variant-numeric: tabular-nums; color: var(--mist-50); min-height: 13px; }
 .t-count span { color: var(--mist-400); }
 .t-chapter { margin-top: var(--s-3); font: var(--caption-label-font); letter-spacing: var(--caption-label-tracking); text-transform: uppercase; color: var(--mist-400); min-height: 13px; }
+.t-chapter[hidden] { display: none; }      /* no room beside the count even for the chapter's name (tour.js fitChapter) */
 .t-rule { display: block; width: var(--caption-rule-w); height: var(--caption-rule-h); margin-top: var(--s-6); background: var(--caption-rule-color); transform-origin: left; }
 .t-beat { margin-top: var(--s-5); font: var(--caption-label-font); letter-spacing: var(--caption-label-tracking); text-transform: uppercase; color: var(--gold-300); min-height: 13px; white-space: nowrap; }
 .t-beat.is-two, .t-beat.is-two span { white-space: normal; }

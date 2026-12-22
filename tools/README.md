@@ -421,7 +421,8 @@ node tools/check/tour-shot.cjs --url http://localhost:4480/os/tour_admin.html --
 node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/smooth [--mobile]     # every step change at quarter speed, a frame per 100 ms; flags jumps
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
-node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 74 window sizes: is the house clear of the words?
+node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 82 window sizes: is the house clear of the words?
+node tools/check/land-fit.cjs [--out dir] [--sizes 667x331,844x390] [--pages index,reps,investors]   # a phone held the wide way: the first screen of the three pages at 22 window sizes
 node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
 node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
 node tools/check/tour-phone-edges.mjs --all                                              # every phone close-up, read on the masters: fails when a word is cut at an edge of the view (no browser)
@@ -556,9 +557,11 @@ The hero photo has a subject on its right half (the house; on the rep page the l
 - **Side by side** (words left, subject right) is the base. The photo's box is wider than the hero and runs out on the
   right (main page 8%, rep page 12%), which moves the subject away from the headline. The headline stops at 78px
   (rep page 68px): larger, its last line reached the roof on 1536 to 1680 wide screens.
-- **Stacked** (photo band on top, words under it) in a phone, a window narrower than 800px, a window squarer than 6:5,
-  and a phone on its side. Two grid rows: the words take what they need, the photo takes the rest of the first screen
-  and never less than `--band-min`, which is what the whole house needs between the header and its tag.
+- **Stacked** (photo band on top, words under it) in a phone, a window narrower than 800px and a window squarer than
+  6:5. Two grid rows: the words take what they need, the photo takes the rest of the first screen and never less than
+  `--band-min`, which is what the whole house needs between the header and its tag.
+- **A phone held the wide way** has a first screen of its own, side by side and compact (see "A phone held the wide
+  way" at the end of this file).
 - Phones show the same 16:9 photo as desktops (there is no phone cut any more): the whole house must be in view.
 - The photo's tag ("AI-generated image...") is the last child of the text column on the main page. Side by side it
   closes the column, so it cannot sit on a button in a short window. Stacked it is the picture's caption, on the lower
@@ -569,8 +572,7 @@ The hero photo has a subject on its right half (the house; on the rep page the l
 `node tools/check/hero-fit.cjs` measures all of this on the real page (distance between each piece of text and the
 house's outline, pieces sitting on each other, headline lines, what is below the first screen) and writes one still
 per size. The sizes it still lists are known and accepted: on a tablet on its side the house's right wall runs out of
-the window by 8 to 12%, and in small square windows, small phones and a phone on its side the buttons are below the
-first screen. **A new hero photo needs a new outline**: the constant `HOUSE` at the top of the tool (shares of the
+the window by 8 to 12%, and in small square windows and small phones the buttons are below the first screen. **A new hero photo needs a new outline**: the constant `HOUSE` at the top of the tool (shares of the
 photo's width and height, traced by eye on a brightened copy).
 
 ## Tours in every window (22 Dec 2026): the picture takes the room the words leave
@@ -743,8 +745,10 @@ more than it shows).
 desktop window, the count and the chapter share one line ("03 / 12  Chapter 2 · Look before you pay"). Up to 22.12
 that line ended in dots where it had no room: every step on a phone 360 px wide, the first chapter of the Investor
 tour up to 390 px. Now a line without room shows the chapter's name alone ("Look before you pay"); the count stays.
-Same measure as the bars. `tour-walk.cjs` marks a step `CHAPTER-CUT` when the line is cut, and prints on how many
-steps the name stands alone (430 px wide: none).
+Where even the name has no room beside the count (a phone held the wide way up to about 700 px wide, where the caption
+column is 240 px), the line is left out and the count stands alone. Same measure as the bars. `tour-walk.cjs` marks a
+step `CHAPTER-CUT` when the line is cut and `CHAPTER-LEFT-OUT-WITH-ROOM` when it is left out although the name fits,
+and prints on how many steps the name stands alone (430 px wide: none) and on how many the line is left out.
 
 **One more width for tour screens: 3840 px, AVIF only** (`SETTINGS.zoomPx` in `encode-shots.mjs`). On a phone a desktop
 screen opens at 0.8 of its real size, 1024 CSS px. On a phone with 3 device px per CSS px that is 3072 px, more than
@@ -791,8 +795,8 @@ tours", then the plain link "How to join". The lede lost its second sentence.
 with it (`site.css`, main hero): in a short side-by-side window the words stand a little above the middle (1280 x 720:
 the headline's last line stays clear of the porch roof); on a short phone (up to 600 px high, an iPhone SE with the
 browser's bars) the band is 274 px, the gold line is left out and the steps are tighter. Still "to look at" there:
-windows that are wide and short at once (850 x 700, 700 x 500, a phone held the wide way): the photo band fills the
-first view and the film button is one scroll down.
+windows that are wide and short at once without being a phone on its side (850 x 700, 700 x 500): the photo band fills
+the first view and the film button is one scroll down.
 
 **The film row beside the house.** Side by side, the film button, the tours button and the link to the join section in
 one row are about 530 px wide, and in a window narrower than 1240 px that row reached the porch (a tablet held the wide way:
@@ -810,3 +814,55 @@ node tools/check/phone-pages.cjs [outdir] [--sizes 430x719] [--pages index,reps,
 node tools/check/tour-zoom.cjs [outdir] [--tours admin] [--sizes 430x719,1440x900] [--dpr 2] [--all]         # the tours' enlarge button: in the bar, opens the step's picture sharp, the tour stands still meanwhile, X / Back / Escape, a click on the picture is still "next"
 node tools/check/tour-zoom.cjs [outdir] --sizes 430x719 --dpr 3                                              # the same on a 3x phone: the 3840 px file must follow the first one
 ```
+
+## A phone held the wide way (22 Dec 2026, night): the first screen of the three pages
+
+Before, a phone on its side got the stacked first screen on the main page (the photo filled the view, the headline and
+the film button were one scroll down), and on the other two pages the headline or the first button was cut by the lower
+edge. Now these windows have a first screen of their own (`site.css`, block "a phone held the wide way"):
+
+- **Which windows.** 641 to 1000 px wide, at most 520 px tall, and at least 7:4 wide to tall. The four stacked blocks
+  leave these windows out with a nested `@media not all and (...)`, which every browser reads (a `not` inside a
+  condition list needs a newer one). A phone's browser shows 667 x 331 for a 667 x 375 screen (the address bar), and
+  750 x 340 for an 844 x 390 screen with a notch: the checks use those sizes too.
+- **Everything first in one view.** The header is the phone header (64 px). The gold line is left out, the buttons are
+  44 px tall (a finger's size, never less), and there is no peek of the app window: the hero is exactly the first screen
+  (`--hh`, never less than 300 px).
+- **Main page.** The photo keeps its whole height, so the whole house stands between the header and the lower edge
+  whatever the window: its box is 16:9 of the hero's height and stands at the right (3% out). The hero is wider than
+  that box, and **no edge may show where the photo ends**. Three layers do it: the hero's own background carries the
+  photo's left edge on to the left (a top-to-bottom gradient of the colours of the photo's leftmost 3%: the sky, a soft
+  horizon, the dark ground; **a new photo needs new colours**), the photo comes in over it through an eased mask (0 to
+  40% of its box, the shape of a smooth step, so neither end of the fade can be found), and one scrim over both darkens
+  the side of the words, ending at the house (`--hx`). A straight fade into the flat page colour showed as a soft
+  vertical edge (council look, 22 Dec). The house's left side is at `103vw - 0.93 x --hh` (`--hx`); `--col` is the room
+  the words have left of it, 28 px clear. The headline's size is the smaller of `--col / 9.1` (its longest line is 8.75 x its size) and what the
+  height allows (three lines, the lead, and one or two rows of buttons: `--rows` is 0 where all three fit in one row,
+  472 px, and 52 px otherwise), between 26 and 44 px. Where the three do not fit one row, the film button has the first
+  row to itself and the tours button and the link share the second (the film button's right margin does it): the link
+  never stands alone. The tag stands under the house in two short lines (the builder writes its two sentences as two
+  spans): in one line it would reach the buttons in a wide low window. The app window under the hero starts 20 px
+  lower here: with no peek, the hairline round its frame showed as a line in the last row of the first view.
+- **Rep page and investor page.** The hero is the first screen (it was 70% of it with a floor of 540 px, and 380 px).
+  The headline follows the width and the height. Rep page: the label breaks at its dot and the photo's box runs further
+  out in a narrow window, so the lamp stays clear of the label; the tag stands lower left, on the wall. Investor page:
+  the lead and the buttons keep left of the house (`--col`), the tag stands lower right, in one line.
+
+`node tools/check/land-fit.cjs` checks all of it on the real pages at 22 phone windows (66 first screens): every part
+whole in the first view and under the header, nothing on anything else, 20 px or more between the words and the photo's
+subject, the subject whole in view, the tag not on it, every button 44 px high with its words on one line, no link
+alone on a row, the app window's frame out of the first view, no sideways scroll. The subjects' outlines are in the tool
+(**a new photo needs a new outline**). `hero-fit.cjs` has the main page's phone-on-its-side sizes too and calls the mode
+"land"; there the tag is counted on its own (it stands under the house and must not cover it).
+
+Not covered: a window that is wide and low without being a phone on its side (850 x 700, 700 x 500, 900 x 520) is
+still stacked, and a phone on its side narrower than 641 px (568 x 320) keeps the phone layout.
+
+In the same round: the investor page's Reserve chapter printed "Map data ©2026 Google" under its frame on phones too,
+where the frame shows the phone capture (`pbase`), which starts under the comps map. The credit has the class
+`credit--wide` now and is left out at 640 px and narrower. The My Deals chapter keeps its credit on phones: its picture
+starts on the whole screen, with the map in it.
+
+Also: the small note under the Sign in button ("Opens ogdeals.company") has a soft dark shadow at every window size.
+It often stands on a photo (on the rep page on the window's glass), where it read weakly.
+

@@ -25,7 +25,7 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
   const idle = async () => { await page.waitForFunction(() => window.OGTour && OGTour.state().cur >= 0 && !OGTour.state().busy, null, { timeout: 45000 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); };
   await idle();
   const n = await page.evaluate(() => OGTour.steps.length), from = +(o.from || 0), to = Math.min(n - 1, +(o.to || 9999));
-  const tiles = [], bad = []; let shortChap = 0;
+  const tiles = [], bad = []; let shortChap = 0, offChap = 0;
   for (let i = from; i <= to; i++) {
     if (i > 0 || from > 0) { await page.evaluate((i) => OGTour.go(i), i); await idle(); }
     await page.waitForTimeout(+(o.wait || 900));
@@ -37,7 +37,9 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
       /* the chapter line over the caption: whole, or the chapter's name alone where the line has no room, never cut with dots */
       const chEl = q("t-chapter"), chName = s.type === "beat" ? D.chapters[D.scenes[s.scene].ch].title : "";
       const cutOf = (el) => { if (!el || !el.getClientRects().length) return false; const room = parseFloat(getComputedStyle(el).width), f = el.style.flex; el.style.flex = "none"; const need = parseFloat(getComputedStyle(el).width); el.style.flex = f; return need > room + 0.01 || el.scrollWidth > el.clientWidth; };
-      const chap = s.type === "beat" && chEl ? { text: chEl.textContent, cut: cutOf(chEl), short: chEl.textContent === chName, ok: chEl.textContent === chName || chEl.textContent === "Chapter " + (D.scenes[s.scene].ch + 1) + " · " + chName } : null;
+      /* a line that is left out (hidden) is right only where even the chapter's name alone has no room beside the count */
+      const nameFits = () => { const t = chEl.textContent; chEl.hidden = false; chEl.textContent = chName; const fit = !cutOf(chEl); chEl.textContent = t; chEl.hidden = true; return fit; };
+      const chap = s.type === "beat" && chEl ? { text: chEl.textContent, cut: cutOf(chEl), off: chEl.hidden, offWrong: chEl.hidden && nameFits(), short: !chEl.hidden && chEl.textContent === chName, ok: chEl.textContent === chName || chEl.textContent === "Chapter " + (D.scenes[s.scene].ch + 1) + " · " + chName } : null;
       return { hash: s.hash || "intro", type: s.type, addr: ad ? ad.textContent : "", bar, chap, vis: cs(ad), tag: cs(q("t-tag")), credit: cs(q("t-credit")), creditTxt: q("t-credit") ? q("t-credit").textContent : "" };
     });
     const r = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 90 });
@@ -50,7 +52,9 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
       if (st.bar && st.bar.cut) flag += " ADDR-CUT";                       // cut with dots: the bar shows it whole, or its host alone
       else if (st.bar && !st.bar.ok) flag += " ADDR-SHORT";                // the bar has room for more than it shows
       if (st.chap && (st.chap.cut || !st.chap.ok)) flag += " CHAPTER-" + (st.chap.cut ? "CUT" : "WORDS");
+      if (st.chap && st.chap.offWrong) flag += " CHAPTER-LEFT-OUT-WITH-ROOM";
       if (st.chap && st.chap.short) shortChap++;
+      if (st.chap && st.chap.off) offChap++;
       if (st.tag !== "visible") flag += " TAG-" + st.tag;
       if (st.creditTxt && st.credit !== "visible") flag += " CREDIT-" + st.credit;
     }
@@ -74,7 +78,7 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
     console.log(f, part.length, "steps", W + "x" + H);
   }
   console.log("steps walked:", tiles.length, "of", n, "| words problems:", bad.length ? "\n  " + bad.join("\n  ") : "none");
-  console.log("chapter line: the chapter's name alone on", shortChap, "steps (no room for the whole line there)");
+  console.log("chapter line: the chapter's name alone on", shortChap, "steps (no room for the whole line there), left out on", offChap, "steps (no room for the name either)");
   console.log(errors.length ? "ERRORS:\n " + [...new Set(errors)].slice(0, 12).join("\n ") : "no page errors, no failed requests");
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

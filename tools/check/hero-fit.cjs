@@ -7,6 +7,8 @@
  *   gap    smallest distance in px between a piece of text (headline lines, lead lines, buttons, label, AI tag)
  *          and the house's outline. Side by side this is the horizontal distance to the house's left edge on the
  *          same rows; stacked (photo on top) it is the vertical distance from the house's lowest point to the text.
+ *          A phone held the wide way (mode "land") is side by side with the tag under the house: the tag is counted
+ *          on its own there and must not cover the house.
  *   cutR   share of the house's width that falls outside the window on the right
  *   top    px between the header's lower edge and the roof peak (negative: the peak is behind the header)
  *   cta    px between the lower edge of the first button (the film) and the lower edge of the window (negative: below the first screen)
@@ -32,8 +34,8 @@ const SIZES = (arg("--sizes", "") || [
   "1024x704,1080x810,1133x744,1194x834,1024x850,1000x760,940x600,900x680,800x600",
   // tablets upright, half-screen windows, upright monitors
   "820x1180,768x1024,834x1194,810x1080,744x1133,1024x1366,800x1280,912x1368,960x950,1280x1300,720x790,900x900,1000x900,1000x1000,800x800,900x850,850x700,700x700,650x900,700x500,1080x1920,1440x2560",
-  // phones on their side
-  "667x375,844x390,932x430",
+  // phones on their side, as their browsers show them (with the address bar, and inside the notch's safe area) and full screen
+  "667x331,667x375,736x370,750x340,800x300,844x340,844x390,915x340,932x380,932x430,956x440",
   // phones
   "320x568,360x640,360x780,375x667,390x844,393x852,412x915,430x932,600x960,640x900",
 ].join(",")).split(",").map((s) => s.trim()).filter(Boolean);
@@ -72,13 +74,17 @@ function measure(HOUSE, PHONE_CROP) {
   hero.querySelectorAll(".cta .btn, .cta .link").forEach((el, i) => boxRect(el, "button " + (i + 1)));
   boxRect(hero.querySelector(".tag--in"), "AI tag");
   const stacked = getComputedStyle(hero.querySelector(".hero-photo")).position === "relative";
-  const M = 8; let gap = Infinity, who = "";
+  // a phone held the wide way (site.css, "a phone held the wide way"): side by side, the photo as tall as the first screen, its tag under the house
+  const land = !stacked && matchMedia("(min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4)").matches;
+  const M = 8; let gap = Infinity, who = "", tagGap = null;
   for (const r of rects) {
     let g = Infinity;
-    if (stacked && r.name === "AI tag") {
-      // stacked: the tag stands on the photo band, so it must not cover any part of the house
+    if ((stacked || land) && r.name === "AI tag") {
+      // stacked, or a phone on its side: the tag stands on the photo, so it must not cover any part of the house
       const inRows = r.y1 > house.top && r.y0 < house.bottom, inCols = r.x1 > house.left && r.x0 < house.right;
       g = inRows && inCols ? -1 : Math.max(house.top - r.y1, r.y0 - house.bottom, house.left - r.x1, r.x0 - house.right);
+      tagGap = Math.round(g);
+      if (land) continue;                                // counted on its own: under the house it is nearer than the words may be
     } else if (stacked) g = r.y0 - house.bottom;
     else for (let y = r.y0 - M; y <= r.y1 + M; y += 2) { const hx = leftAt(y); if (hx !== null) g = Math.min(g, hx - r.x1); }
     if (g < gap) { gap = g; who = r.name; }
@@ -90,13 +96,13 @@ function measure(HOUSE, PHONE_CROP) {
     if (a.x1 > b.x0 + 1 && b.x1 > a.x0 + 1 && a.y1 > b.y0 + 1 && b.y1 > a.y0 + 1) on.push(a.name + " on " + b.name);
   }
   const nav = document.querySelector(".nav"), navB = nav ? nav.getBoundingClientRect().bottom : 0;
-  const first = hero.querySelector(".rule").getBoundingClientRect();
+  const first = [hero.querySelector(".rule"), hero.querySelector(".label")].map((el) => el.getBoundingClientRect()).find((q) => q.width > 0);   // the gold line, or the label where the line is left out
   const cta = hero.querySelector(".cta .btn").getBoundingClientRect();           // the first button: the film
   const frame = document.querySelector(".window .frame"), ft = frame ? frame.getBoundingClientRect().top : NaN;
   const h1 = hero.querySelector("h1").getBoundingClientRect();
   return {
-    mode: stacked ? (vw <= 640 ? "phone" : "stacked") : "side", pic: phonePic ? "phone" : "wide",
-    gap: Math.round(gap), who, cutR: Math.max(0, Math.round(100 * (house.right - vw) / (house.right - house.left))),
+    mode: stacked ? (vw <= 640 ? "phone" : "stacked") : land ? "land" : "side", pic: phonePic ? "phone" : "wide",
+    gap: Math.round(gap), who, tagGap, cutR: Math.max(0, Math.round(100 * (house.right - vw) / (house.right - house.left))),
     top: Math.round(house.top - navB), cta: Math.round(vh - cta.bottom), peek: Math.round(vh - ft),
     hero: Math.round(hero.getBoundingClientRect().height - vh), houseW: Math.round(100 * (Math.min(house.right, vw) - house.left) / vw),
     h1: Math.round(parseFloat(getComputedStyle(hero.querySelector("h1")).fontSize)), h1top: Math.round(h1.top),
@@ -114,7 +120,8 @@ function measure(HOUSE, PHONE_CROP) {
     for (;;) {
       const i = next++; if (i >= SIZES.length) return;
       const [w, h] = SIZES[i].split("x").map(Number);
-      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...(w <= 640 ? { isMobile: true, hasTouch: true } : {}) });
+      const phone = w <= 640 || (w <= 1000 && h <= 440);   // upright, or on its side
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...(phone ? { isMobile: true, hasTouch: true } : {}) });
       const page = await ctx.newPage(); const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
       await page.goto(URL, { waitUntil: "load" });
       await page.waitForFunction(() => document.documentElement.classList.contains("entry-done"), null, { timeout: 30000 }).catch(() => {});
@@ -131,7 +138,9 @@ function measure(HOUSE, PHONE_CROP) {
   console.log("size        mode     gap  nearest      cutR  top   cta  peek  hero+  house%  h1px lines band  side-scroll");
   for (const r of rows) {
     const flags = [];
-    if (r.gap < (r.mode === "side" ? 28 : 6)) flags.push("text near the house");
+    if (r.gap < (r.mode === "side" || r.mode === "land" ? 28 : 6)) flags.push("text near the house");
+    if (r.mode === "land" && r.tagGap < 0) flags.push("the tag covers the house");
+    if (r.mode === "land" && r.hero > 0 && +r.size.split("x")[1] >= 300) flags.push("the hero is taller than the first screen");
     if (r.cutR > 6) flags.push("house cut on the right");
     if (r.top < 4) flags.push("roof behind the header");
     if (r.cta < 0) flags.push("the film button is below the first screen");

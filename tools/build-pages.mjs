@@ -250,7 +250,7 @@ ${nav(true)}
         <a class="btn btn--ghost e" href="#tours">See the three tours ${ARROW}</a>
         <a class="link e" href="#join">How to join</a>
       </div>
-      <span class="tag tag--in e"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+      <span class="tag tag--in e"><span class="t-ai"><span>AI-generated image.</span> <span>Not a real property.</span></span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
     </div>
   </section>
 
@@ -476,7 +476,7 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
       <h1 class="d-xl"><span class="line" style="--i:2"><span>Become an</span></span><span class="line" style="--i:3"><span>OG sales rep</span></span></h1>
       <div class="cta r-rise" style="--i:5"><a class="btn btn--ghost" href="#apply">Go to the form</a></div>
     </div>
-    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai">AI-generated image. Not a real place.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai"><span>AI-generated image.</span> <span>Not a real place.</span></span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
   </section>
 
   <!-- THE PLAIN WORDS (council/05, section 4, word for word, in three short paragraphs) -->
@@ -618,7 +618,7 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "")}
       <p class="lead r-rise" style="--i:4">For people and companies that buy houses with their own money.</p>
       <div class="cta r-rise" style="--i:5"><a class="btn btn--gold" href="#invite">Ask for an invitation ${ARROW}</a><a class="btn btn--ghost" href="/os/tour_investor.html">Take the tour</a></div>
     </div>
-    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai"><span>AI-generated image.</span> <span>Not a real property.</span></span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
   </section>
 
   <!-- 01 THE PLAIN WORDS -->
@@ -691,7 +691,8 @@ ${chapter({
   cam: { lw: 900, from: [0, 0, 900], to: [18, 459, 864], p: { lw: 390, from: [0, 0, 390], to: [0, 279, 390] } },
   base: { slot: "inv-reserve", w: 900, h: 1000 }, pbase: { slot: "inv-reserve-pbase", w: 390, h: 523 }, detail: { slot: "inv-reserve-panel" }, zoom: "inv-reserve",
   chip: `${RESERVE_FEE} to reserve · ${CANCEL_DAYS} days to cancel`, chipAt: "mid", addr: "ogdeals.company/portal/deals", alt: "A deal page: the sold comps on a map and in a list, and under them the panel Reserve this deal, with its fee and its refund line",
-  extra: `<p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
+  // the credit of the comps map: phones show their own capture, which starts under the map, so the credit is left out there (credit--wide)
+  extra: `<p class="credit credit--wide r-fade" style="--i:6">Map data ©2026 Google</p>`,
 })}
       </div>
       <p class="small foot-fig rv"><span class="r-fade" style="display:block">${SAMPLE_SHORT} ${ASSIGN_BODY}</span></p>
