@@ -403,40 +403,40 @@
    "f": {
     "1280": {
      "avif": [
-      "a1708246",
-      90294
+      "bb28c939",
+      89197
      ],
      "jpg": [
-      "5157364d",
-      171494
+      "52ea76f6",
+      169059
      ]
     },
     "1600": {
      "avif": [
-      "6344373d",
-      126942
+      "1924dbf9",
+      126406
      ]
     },
     "1920": {
      "avif": [
-      "e6136e4f",
-      162777
+      "45aacf41",
+      161368
      ]
     },
     "2240": {
      "avif": [
-      "9082f659",
-      196111
+      "9bd2d205",
+      194326
      ]
     },
     "2560": {
      "avif": [
-      "93a29d89",
-      225968
+      "60cec23a",
+      223555
      ],
      "jpg": [
-      "1f57d79e",
-      457189
+      "a93b1688",
+      453355
      ]
     }
    },
@@ -1172,40 +1172,40 @@
    "f": {
     "1280": {
      "avif": [
-      "f0b041fa",
-      177695
+      "c21a11dd",
+      176584
      ],
      "jpg": [
-      "10dd764a",
-      327848
+      "3b5547f5",
+      324713
      ]
     },
     "1600": {
      "avif": [
-      "d8c2738e",
-      242462
+      "fd4260b9",
+      243527
      ]
     },
     "1920": {
      "avif": [
-      "240a2c71",
-      315599
+      "614b43cd",
+      315909
      ]
     },
     "2240": {
      "avif": [
-      "d8295a33",
-      384396
+      "afc4b265",
+      384923
      ]
     },
     "2560": {
      "avif": [
-      "7dafa5b9",
-      455838
+      "40d15e41",
+      454508
      ],
      "jpg": [
-      "729085eb",
-      898854
+      "5d52f934",
+      886128
      ]
     }
    },
@@ -1546,18 +1546,18 @@
    "f": {
     "1287": {
      "avif": [
-      "84b426fc",
-      65038
+      "298555b6",
+      64943
      ]
     },
     "2574": {
      "avif": [
-      "456ab20b",
-      141557
+      "20744f49",
+      141381
      ],
      "jpg": [
-      "79a3f19b",
-      342492
+      "382e8913",
+      340617
      ]
     }
    }
@@ -1576,18 +1576,18 @@
    "f": {
     "723": {
      "avif": [
-      "5fd90f32",
-      32711
+      "33f9b797",
+      32583
      ]
     },
     "1445": {
      "avif": [
-      "995b27cd",
-      75553
+      "db5f44d6",
+      75496
      ],
      "jpg": [
-      "f9406a52",
-      155039
+      "f1c7f2c5",
+      154215
      ]
     }
    }
@@ -2026,18 +2026,18 @@
    "f": {
     "1286": {
      "avif": [
-      "f1893338",
-      98057
+      "24f9fa99",
+      97219
      ]
     },
     "2572": {
      "avif": [
-      "41667208",
-      235561
+      "2d09aff1",
+      231608
      ],
      "jpg": [
-      "9919998f",
-      489393
+      "1fcb8b88",
+      482277
      ]
     }
    }
@@ -2056,18 +2056,18 @@
    "f": {
     "727": {
      "avif": [
-      "e44bd5e8",
-      39260
+      "399f1f0b",
+      39027
      ]
     },
     "1454": {
      "avif": [
-      "79148d84",
-      88205
+      "768541b1",
+      89436
      ],
      "jpg": [
-      "0877eb48",
-      186789
+      "52a41775",
+      186787
      ]
     }
    }
@@ -2528,97 +2528,6 @@
    "bytes": 27397,
    "psnr": 48.56,
    "max": 19
-  },
-  "04-call-top-1280.avif": {
-   "key": "906149ffa10c02fb",
-   "file": "04-call-top-1280.a1708246.avif",
-   "bytes": 90294,
-   "psnr": 49.28,
-   "max": 16
-  },
-  "04-call-top-1280.jpg": {
-   "key": "b98558f6d0b32a36",
-   "file": "04-call-top-1280.5157364d.jpg",
-   "bytes": 171494,
-   "psnr": 43.96,
-   "max": 35
-  },
-  "04-call-top-1600.avif": {
-   "key": "738793c7041544b9",
-   "file": "04-call-top-1600.6344373d.avif",
-   "bytes": 126942,
-   "psnr": 49.85,
-   "max": 17
-  },
-  "04-call-top-1920.avif": {
-   "key": "fa1d2498553d5242",
-   "file": "04-call-top-1920.e6136e4f.avif",
-   "bytes": 162777,
-   "psnr": 50.16,
-   "max": 19
-  },
-  "04-call-top-2240.avif": {
-   "key": "17fa1de89f31d24c",
-   "file": "04-call-top-2240.9082f659.avif",
-   "bytes": 196111,
-   "psnr": 50.35,
-   "max": 18
-  },
-  "04-call-top-2560.avif": {
-   "key": "03fa5fe9caeb36d6",
-   "file": "04-call-top-2560.93a29d89.avif",
-   "bytes": 225968,
-   "psnr": 50.58,
-   "max": 18
-  },
-  "04-call-top-2560.jpg": {
-   "key": "bc631ca30aa1d220",
-   "file": "04-call-top-2560.1f57d79e.jpg",
-   "bytes": 457189,
-   "psnr": 46.28,
-   "max": 34
-  },
-  "04-call-top--call-screen-2d-2574.avif": {
-   "key": "82a7ab6106418274",
-   "file": "04-call-top--call-screen-2d-2574.456ab20b.avif",
-   "bytes": 141557,
-   "psnr": 51.84,
-   "max": 20
-  },
-  "04-call-top--call-screen-2d-2574.jpg": {
-   "key": "af094b30d41713d3",
-   "file": "04-call-top--call-screen-2d-2574.79a3f19b.jpg",
-   "bytes": 342492,
-   "psnr": 48.43,
-   "max": 38
-  },
-  "04-call-top--call-screen-2d-1287.avif": {
-   "key": "33593785b7d3c46b",
-   "file": "04-call-top--call-screen-2d-1287.84b426fc.avif",
-   "bytes": 65038,
-   "psnr": 50.26,
-   "max": 18
-  },
-  "04-call-top--call-screen-2p-1445.avif": {
-   "key": "654d7f2c58e0b35b",
-   "file": "04-call-top--call-screen-2p-1445.995b27cd.avif",
-   "bytes": 75553,
-   "psnr": 50.58,
-   "max": 18
-  },
-  "04-call-top--call-screen-2p-1445.jpg": {
-   "key": "33c95162fdfb9dc6",
-   "file": "04-call-top--call-screen-2p-1445.f9406a52.jpg",
-   "bytes": 155039,
-   "psnr": 46.16,
-   "max": 40
-  },
-  "04-call-top--call-screen-2p-723.avif": {
-   "key": "be18f75fe66d2317",
-   "file": "04-call-top--call-screen-2p-723.5fd90f32.avif",
-   "bytes": 32711,
-   "psnr": 49.47,
-   "max": 14
   },
   "05-dialer-1280.avif": {
    "key": "9111018b9cfad7c2",
@@ -3411,97 +3320,188 @@
    "psnr": 47.55,
    "max": 16
   },
-  "10-followups-1280.avif": {
-   "key": "c84bd146256480c2",
-   "file": "10-followups-1280.f0b041fa.avif",
-   "bytes": 177695,
-   "psnr": 49.07,
+  "04-call-top-1280.avif": {
+   "key": "da5b88dcf1b624cc",
+   "file": "04-call-top-1280.bb28c939.avif",
+   "bytes": 89197,
+   "psnr": 49.18,
+   "max": 17
+  },
+  "04-call-top-1280.jpg": {
+   "key": "1bc4b34ba5b6c04d",
+   "file": "04-call-top-1280.52ea76f6.jpg",
+   "bytes": 169059,
+   "psnr": 43.97,
+   "max": 33
+  },
+  "04-call-top-1600.avif": {
+   "key": "58e847aeaf505e38",
+   "file": "04-call-top-1600.1924dbf9.avif",
+   "bytes": 126406,
+   "psnr": 49.6,
+   "max": 17
+  },
+  "04-call-top-1920.avif": {
+   "key": "bf8bc861c1fbd2ef",
+   "file": "04-call-top-1920.45aacf41.avif",
+   "bytes": 161368,
+   "psnr": 49.96,
+   "max": 19
+  },
+  "04-call-top-2240.avif": {
+   "key": "511be0e3c8180ea3",
+   "file": "04-call-top-2240.9bd2d205.avif",
+   "bytes": 194326,
+   "psnr": 50.15,
    "max": 21
   },
+  "04-call-top-2560.avif": {
+   "key": "6f680435e89ad337",
+   "file": "04-call-top-2560.60cec23a.avif",
+   "bytes": 223555,
+   "psnr": 50.35,
+   "max": 18
+  },
+  "04-call-top-2560.jpg": {
+   "key": "a63d9278c30a2d6a",
+   "file": "04-call-top-2560.a93b1688.jpg",
+   "bytes": 453355,
+   "psnr": 46.2,
+   "max": 36
+  },
+  "04-call-top--call-screen-2d-2574.avif": {
+   "key": "2607d298a379ec3c",
+   "file": "04-call-top--call-screen-2d-2574.20744f49.avif",
+   "bytes": 141381,
+   "psnr": 51.8,
+   "max": 17
+  },
+  "04-call-top--call-screen-2d-2574.jpg": {
+   "key": "f2643b3d98c8c5a2",
+   "file": "04-call-top--call-screen-2d-2574.382e8913.jpg",
+   "bytes": 340617,
+   "psnr": 48.42,
+   "max": 36
+  },
+  "04-call-top--call-screen-2d-1287.avif": {
+   "key": "d63fab183a8bfff0",
+   "file": "04-call-top--call-screen-2d-1287.298555b6.avif",
+   "bytes": 64943,
+   "psnr": 50.25,
+   "max": 18
+  },
+  "04-call-top--call-screen-2p-1445.avif": {
+   "key": "9d3ccc8663106be4",
+   "file": "04-call-top--call-screen-2p-1445.db5f44d6.avif",
+   "bytes": 75496,
+   "psnr": 50.5,
+   "max": 20
+  },
+  "04-call-top--call-screen-2p-1445.jpg": {
+   "key": "441ea0fb803c9c28",
+   "file": "04-call-top--call-screen-2p-1445.f1c7f2c5.jpg",
+   "bytes": 154215,
+   "psnr": 46.16,
+   "max": 40
+  },
+  "04-call-top--call-screen-2p-723.avif": {
+   "key": "4be99c0c9bd4e5e9",
+   "file": "04-call-top--call-screen-2p-723.33f9b797.avif",
+   "bytes": 32583,
+   "psnr": 49.42,
+   "max": 15
+  },
+  "10-followups-1280.avif": {
+   "key": "cde11fd086317fb6",
+   "file": "10-followups-1280.c21a11dd.avif",
+   "bytes": 176584,
+   "psnr": 49.09,
+   "max": 23
+  },
   "10-followups-1280.jpg": {
-   "key": "4c7816c290ad879c",
-   "file": "10-followups-1280.10dd764a.jpg",
-   "bytes": 327848,
+   "key": "f9d9e2ce8c35fe01",
+   "file": "10-followups-1280.3b5547f5.jpg",
+   "bytes": 324713,
    "psnr": 44.02,
    "max": 35
   },
   "10-followups-1600.avif": {
-   "key": "1055c0793358ea2c",
-   "file": "10-followups-1600.d8c2738e.avif",
-   "bytes": 242462,
-   "psnr": 49.17,
-   "max": 20
+   "key": "e73b5191ac26486a",
+   "file": "10-followups-1600.fd4260b9.avif",
+   "bytes": 243527,
+   "psnr": 49.07,
+   "max": 21
   },
   "10-followups-1920.avif": {
-   "key": "5e9c9657e87e91dc",
-   "file": "10-followups-1920.240a2c71.avif",
-   "bytes": 315599,
-   "psnr": 49.43,
+   "key": "29120149ad35d8e8",
+   "file": "10-followups-1920.614b43cd.avif",
+   "bytes": 315909,
+   "psnr": 49.36,
    "max": 24
   },
   "10-followups-2240.avif": {
-   "key": "874cde21bb4ffc28",
-   "file": "10-followups-2240.d8295a33.avif",
-   "bytes": 384396,
-   "psnr": 49.59,
+   "key": "f6ccda4cbf4def15",
+   "file": "10-followups-2240.afc4b265.avif",
+   "bytes": 384923,
+   "psnr": 49.52,
    "max": 23
   },
   "10-followups-2560.avif": {
-   "key": "33ce426ea1fd992d",
-   "file": "10-followups-2560.7dafa5b9.avif",
-   "bytes": 455838,
-   "psnr": 49.94,
-   "max": 21
+   "key": "2ba45cc1a5b82a58",
+   "file": "10-followups-2560.40d15e41.avif",
+   "bytes": 454508,
+   "psnr": 49.86,
+   "max": 23
   },
   "10-followups-2560.jpg": {
-   "key": "026817c4f0e3e8c3",
-   "file": "10-followups-2560.729085eb.jpg",
-   "bytes": 898854,
-   "psnr": 46.15,
-   "max": 37
+   "key": "cfa2605f33224d99",
+   "file": "10-followups-2560.5d52f934.jpg",
+   "bytes": 886128,
+   "psnr": 46.09,
+   "max": 36
   },
   "10-followups--follow-ups-2d-2572.avif": {
-   "key": "db9e1870f5f00784",
-   "file": "10-followups--follow-ups-2d-2572.41667208.avif",
-   "bytes": 235561,
-   "psnr": 49.57,
+   "key": "6b3db702bcac4e86",
+   "file": "10-followups--follow-ups-2d-2572.2d09aff1.avif",
+   "bytes": 231608,
+   "psnr": 49.64,
    "max": 20
   },
   "10-followups--follow-ups-2d-2572.jpg": {
-   "key": "a3d99591b06a2065",
-   "file": "10-followups--follow-ups-2d-2572.9919998f.jpg",
-   "bytes": 489393,
-   "psnr": 45.99,
+   "key": "84f85718c1bafcf2",
+   "file": "10-followups--follow-ups-2d-2572.1fcb8b88.jpg",
+   "bytes": 482277,
+   "psnr": 46.03,
    "max": 32
   },
   "10-followups--follow-ups-2d-1286.avif": {
-   "key": "4641c2869d23dd82",
-   "file": "10-followups--follow-ups-2d-1286.f1893338.avif",
-   "bytes": 98057,
-   "psnr": 48.44,
-   "max": 19
+   "key": "7fcbfbe03a91c91d",
+   "file": "10-followups--follow-ups-2d-1286.24f9fa99.avif",
+   "bytes": 97219,
+   "psnr": 48.48,
+   "max": 20
   },
   "10-followups--follow-ups-2p-1454.avif": {
-   "key": "f0fe229969f06e12",
-   "file": "10-followups--follow-ups-2p-1454.79148d84.avif",
-   "bytes": 88205,
-   "psnr": 49.14,
+   "key": "838a26fce7accd06",
+   "file": "10-followups--follow-ups-2p-1454.768541b1.avif",
+   "bytes": 89436,
+   "psnr": 48.35,
    "max": 17
   },
   "10-followups--follow-ups-2p-1454.jpg": {
-   "key": "c2e44574383caf97",
-   "file": "10-followups--follow-ups-2p-1454.0877eb48.jpg",
-   "bytes": 186789,
-   "psnr": 45.49,
+   "key": "8f0e3489637ddb60",
+   "file": "10-followups--follow-ups-2p-1454.52a41775.jpg",
+   "bytes": 186787,
+   "psnr": 45.36,
    "max": 33
   },
   "10-followups--follow-ups-2p-727.avif": {
-   "key": "8b3b8d10df709e28",
-   "file": "10-followups--follow-ups-2p-727.e44bd5e8.avif",
-   "bytes": 39260,
-   "psnr": 47.35,
-   "max": 21
+   "key": "c85584a8ca0093c8",
+   "file": "10-followups--follow-ups-2p-727.399f1f0b.avif",
+   "bytes": 39027,
+   "psnr": 47.18,
+   "max": 18
   }
  },
- "encodedAt": "2026-12-22T07:39:25.207Z"
+ "encodedAt": "2026-12-22T10:48:20.722Z"
 }
