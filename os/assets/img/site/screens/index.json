@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22T10:52:01.926Z",
+ "made": "2026-12-22T12:55:20.492Z",
  "settings": {
   "avif": {
    "quality": 84,
@@ -100,45 +100,6 @@
      "avifKey": "dbee7f42885b",
      "webp": 180358,
      "webpKey": "40a84fae8f17"
-    }
-   }
-  },
-  "window-phone": {
-   "shot": "admin-a/01-lobby-goals",
-   "wanted": "admin-a/01-lobby-goals",
-   "state": "master",
-   "crop": [
-    0,
-    0,
-    760,
-    800
-   ],
-   "density": 4,
-   "cropPx": [
-    3040,
-    3200
-   ],
-   "files": {
-    "456": {
-     "h": 480,
-     "avif": 24433,
-     "avifKey": "71d4d95e3c89",
-     "webp": 27076,
-     "webpKey": "35a8b3375e66"
-    },
-    "912": {
-     "h": 960,
-     "avif": 63859,
-     "avifKey": "8c934307bd67",
-     "webp": 72384,
-     "webpKey": "4739fe43de02"
-    },
-    "1368": {
-     "h": 1440,
-     "avif": 104139,
-     "avifKey": "99ecc3455897",
-     "webp": 125324,
-     "webpKey": "0c98c7c3e241"
     }
    }
   },
@@ -1002,38 +963,6 @@
     }
    }
   },
-  "followups-call-phone": {
-   "shot": "admin-a/07-follow-ups",
-   "wanted": "admin-a/07-follow-ups",
-   "state": "master",
-   "crop": [
-    244,
-    630,
-    400,
-    250
-   ],
-   "density": 4,
-   "cropPx": [
-    1600,
-    1000
-   ],
-   "files": {
-    "720": {
-     "h": 450,
-     "avif": 33492,
-     "avifKey": "eb4f893d5630",
-     "webp": 41568,
-     "webpKey": "ec79b4841723"
-    },
-    "1080": {
-     "h": 675,
-     "avif": 51113,
-     "avifKey": "424ee6da6e63",
-     "webp": 66814,
-     "webpKey": "256071b95179"
-    }
-   }
-  },
   "reps-workspace": {
    "shot": "sales/01-workspace",
    "wanted": "sales/01-workspace",
@@ -1091,45 +1020,6 @@
      "avifKey": "d19dd217aa69",
      "webp": 155664,
      "webpKey": "f1bd04c80831"
-    }
-   }
-  },
-  "reps-workspace-phone": {
-   "shot": "sales/01-workspace",
-   "wanted": "sales/01-workspace",
-   "state": "master",
-   "crop": [
-    0,
-    0,
-    760,
-    800
-   ],
-   "density": 4,
-   "cropPx": [
-    3040,
-    3200
-   ],
-   "files": {
-    "456": {
-     "h": 480,
-     "avif": 22932,
-     "avifKey": "22ee9b206a86",
-     "webp": 26064,
-     "webpKey": "c0326b81e07c"
-    },
-    "912": {
-     "h": 960,
-     "avif": 60730,
-     "avifKey": "5beffed23708",
-     "webp": 71248,
-     "webpKey": "64ec1aeb5a88"
-    },
-    "1368": {
-     "h": 1440,
-     "avif": 99963,
-     "avifKey": "69303db6f7bb",
-     "webp": 121626,
-     "webpKey": "029d7e5fd4cf"
     }
    }
   },
@@ -1236,38 +1126,6 @@
      "avifKey": "28838f4c2476",
      "webp": 58324,
      "webpKey": "6f61a11ef04f"
-    }
-   }
-  },
-  "inv-buybox-form-phone": {
-   "shot": "investors/02-buybox",
-   "wanted": "investors/02-buybox",
-   "state": "master",
-   "crop": [
-    150,
-    140,
-    400,
-    250
-   ],
-   "density": 4,
-   "cropPx": [
-    1600,
-    1000
-   ],
-   "files": {
-    "720": {
-     "h": 450,
-     "avif": 12186,
-     "avifKey": "0866fe7c7300",
-     "webp": 14190,
-     "webpKey": "23abb2fff0d8"
-    },
-    "1080": {
-     "h": 675,
-     "avif": 18224,
-     "avifKey": "9e50e664ca10",
-     "webp": 24094,
-     "webpKey": "6c07747e523e"
     }
    }
   },
@@ -1515,38 +1373,6 @@
     }
    }
   },
-  "inv-research-numbers-phone": {
-   "shot": "investors/05-research-top",
-   "wanted": "investors/05-research-top",
-   "state": "master",
-   "crop": [
-    146,
-    566,
-    400,
-    250
-   ],
-   "density": 4,
-   "cropPx": [
-    1600,
-    1000
-   ],
-   "files": {
-    "720": {
-     "h": 450,
-     "avif": 48966,
-     "avifKey": "89a8cf0285f4",
-     "webp": 61378,
-     "webpKey": "27c327d89950"
-    },
-    "1080": {
-     "h": 675,
-     "avif": 86826,
-     "avifKey": "e61d2d6ee1a5",
-     "webp": 111082,
-     "webpKey": "8b2755523edb"
-    }
-   }
-  },
   "inv-reserve": {
    "shot": "investors/07-reserve-open-n900t",
    "wanted": "investors/07-reserve-open-n900t",
@@ -1682,6 +1508,678 @@
      "avifKey": "aab5595c234d",
      "webp": 128154,
      "webpKey": "981d30275968"
+    }
+   }
+  },
+  "followups-pbase": {
+   "shot": "admin-a/07-follow-ups-phone",
+   "wanted": "admin-a/07-follow-ups-phone",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    390,
+    506
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    2024
+   ],
+   "files": {
+    "780": {
+     "h": 1012,
+     "avif": 60255,
+     "avifKey": "4cffc52e9eb2",
+     "webp": 75654,
+     "webpKey": "77966e91e7ac"
+    },
+    "1170": {
+     "h": 1518,
+     "avif": 91545,
+     "avifKey": "b9fc8e53726b",
+     "webp": 122450,
+     "webpKey": "a2a911ffa0d8"
+    }
+   }
+  },
+  "inv-buybox-pbase": {
+   "shot": "investors/02-buybox-phone",
+   "wanted": "investors/02-buybox-phone",
+   "state": "master",
+   "crop": [
+    0,
+    72,
+    390,
+    594
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    2376
+   ],
+   "files": {
+    "780": {
+     "h": 1188,
+     "avif": 36622,
+     "avifKey": "6d7bc18a39d3",
+     "webp": 46178,
+     "webpKey": "2d486da952db"
+    },
+    "1170": {
+     "h": 1782,
+     "avif": 56903,
+     "avifKey": "cd871bf2900f",
+     "webp": 77148,
+     "webpKey": "783ad0cef022"
+    }
+   }
+  },
+  "inv-research-pbase": {
+   "shot": "investors/05-research-phone",
+   "wanted": "investors/05-research-phone",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    390,
+    812
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    3248
+   ],
+   "files": {
+    "780": {
+     "h": 1624,
+     "avif": 222096,
+     "avifKey": "8d607aafa68f",
+     "webp": 269934,
+     "webpKey": "cfc69fb965fc"
+    },
+    "1170": {
+     "h": 2436,
+     "avif": 427964,
+     "avifKey": "7d81bc1099a1",
+     "webp": 532988,
+     "webpKey": "b378202e4b94"
+    }
+   }
+  },
+  "card-admin-full": {
+   "shot": "admin-a/03-leads-center",
+   "wanted": "admin-a/03-leads-center",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 26675,
+     "avifKey": "56ba51c9facd",
+     "webp": 31628,
+     "webpKey": "79b0e136b45c"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 49342,
+     "avifKey": "bfabfb32ca3b",
+     "webp": 56302,
+     "webpKey": "5062b0b8874f"
+    }
+   }
+  },
+  "card-sales-full": {
+   "shot": "sales/01-workspace",
+   "wanted": "sales/01-workspace",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 33629,
+     "avifKey": "216553e8650e",
+     "webp": 39576,
+     "webpKey": "fe0d710c3b25"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 61396,
+     "avifKey": "656144844563",
+     "webp": 71012,
+     "webpKey": "f960245aecda"
+    }
+   }
+  },
+  "card-investor-full": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 18929,
+     "avifKey": "19796776c1eb",
+     "webp": 20806,
+     "webpKey": "1d5fa1acae6b"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 34040,
+     "avifKey": "957b614e011a",
+     "webp": 39694,
+     "webpKey": "572e42c56fee"
+    }
+   }
+  },
+  "z-lobby": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1100
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    4400
+   ],
+   "files": {
+    "2560": {
+     "h": 2200,
+     "avif": 270240,
+     "avifKey": "0399bc129f94",
+     "webp": 316740,
+     "webpKey": "9509002b96ce"
+    },
+    "3840": {
+     "h": 3300,
+     "avif": 413080,
+     "avifKey": "c3a036cb0a19"
+    }
+   }
+  },
+  "z-newcity": {
+   "shot": "admin-b/07-newcity-midrun",
+   "wanted": "admin-b/07-newcity-midrun",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    910
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3640
+   ],
+   "files": {
+    "2560": {
+     "h": 1820,
+     "avif": 186785,
+     "avifKey": "533e02c92162",
+     "webp": 233002,
+     "webpKey": "597aaa59134a"
+    },
+    "3840": {
+     "h": 2730,
+     "avif": 306945,
+     "avifKey": "31dae243bdc9"
+    }
+   }
+  },
+  "z-field-research": {
+   "shot": "admin-a/04-field-full-research",
+   "wanted": "admin-a/04-field-full-research",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 315821,
+     "avifKey": "66440e582be1",
+     "webp": 396442,
+     "webpKey": "aa23e498d5d7"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 504876,
+     "avifKey": "29361c9f2240"
+    }
+   }
+  },
+  "z-field-leads": {
+   "shot": "admin-a/04-field-full-leads",
+   "wanted": "admin-a/04-field-full-leads",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 344526,
+     "avifKey": "ede04ccdd5cc",
+     "webp": 437262,
+     "webpKey": "d033d9f0a0a1"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 549097,
+     "avifKey": "e80bbc4f2fcb"
+    }
+   }
+  },
+  "z-field-comps": {
+   "shot": "admin-a/04-field-full-comps",
+   "wanted": "admin-a/04-field-full-comps",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 350393,
+     "avifKey": "a2c24af4ed84",
+     "webp": 445338,
+     "webpKey": "42c15bfce395"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 558679,
+     "avifKey": "188d511dfabd"
+    }
+   }
+  },
+  "z-field-investors": {
+   "shot": "admin-a/04-field-full-all",
+   "wanted": "admin-a/04-field-full-all",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 345520,
+     "avifKey": "ac9a15a62f26",
+     "webp": 442058,
+     "webpKey": "c892cb928fb9"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 549237,
+     "avifKey": "e05ca043da98"
+    }
+   }
+  },
+  "z-followups": {
+   "shot": "admin-a/07-follow-ups",
+   "wanted": "admin-a/07-follow-ups",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1300
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    5200
+   ],
+   "files": {
+    "2560": {
+     "h": 2600,
+     "avif": 306007,
+     "avifKey": "adb77c00cfb0",
+     "webp": 368052,
+     "webpKey": "9510a4051d75"
+    },
+    "3456": {
+     "h": 3510,
+     "avif": 428575,
+     "avifKey": "f433a16520f5"
+    }
+   }
+  },
+  "z-workspace": {
+   "shot": "sales/01-workspace",
+   "wanted": "sales/01-workspace",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1360
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    5440
+   ],
+   "files": {
+    "2560": {
+     "h": 2720,
+     "avif": 304378,
+     "avifKey": "3129ed012e39",
+     "webp": 369234,
+     "webpKey": "239da59d5ddc"
+    },
+    "3456": {
+     "h": 3672,
+     "avif": 422738,
+     "avifKey": "feb1aa2165bb"
+    }
+   }
+  },
+  "z-inv-buybox": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 104455,
+     "avifKey": "d84109a06c1b",
+     "webp": 133902,
+     "webpKey": "a8d3a8ebc835"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 169311,
+     "avifKey": "13889c31f29a"
+    }
+   }
+  },
+  "z-inv-deals": {
+   "shot": "investors/03-my-deals",
+   "wanted": "investors/03-my-deals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "2560": {
+     "h": 1600,
+     "avif": 226421,
+     "avifKey": "26bf36f3d3d5",
+     "webp": 293430,
+     "webpKey": "1bda109b9fdf"
+    },
+    "3840": {
+     "h": 2400,
+     "avif": 364209,
+     "avifKey": "f61eef5d2d61"
+    }
+   }
+  },
+  "z-inv-research": {
+   "shot": "investors/05-research-top",
+   "wanted": "investors/05-research-top",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1060
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    4240
+   ],
+   "files": {
+    "2560": {
+     "h": 2120,
+     "avif": 455289,
+     "avifKey": "e2aa7f740783",
+     "webp": 588002,
+     "webpKey": "29fe92ff4616"
+    },
+    "3840": {
+     "h": 3180,
+     "avif": 758801,
+     "avifKey": "97bc3f73ed5a"
+    }
+   }
+  },
+  "z-inv-reserve": {
+   "shot": "investors/07-reserve-open-n900t",
+   "wanted": "investors/07-reserve-open-n900t",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    900,
+    1000
+   ],
+   "density": 4,
+   "cropPx": [
+    3600,
+    4000
+   ],
+   "files": {
+    "1800": {
+     "h": 2000,
+     "avif": 223472,
+     "avifKey": "b007a11ee552",
+     "webp": 270712,
+     "webpKey": "be9d10c5cc90"
+    },
+    "2700": {
+     "h": 3000,
+     "avif": 362494,
+     "avifKey": "b0615d9f4575"
+    }
+   }
+  },
+  "z-followups-p": {
+   "shot": "admin-a/07-follow-ups-phone",
+   "wanted": "admin-a/07-follow-ups-phone",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    390,
+    866
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    3464
+   ],
+   "files": {
+    "1170": {
+     "h": 2598,
+     "avif": 159806,
+     "avifKey": "8babb9345d0e",
+     "webp": 216428,
+     "webpKey": "1b3d3a66ff3e"
+    },
+    "1560": {
+     "h": 3464,
+     "avif": 177454,
+     "avifKey": "8de035642ed7"
+    }
+   }
+  },
+  "z-inv-buybox-p": {
+   "shot": "investors/02-buybox-phone",
+   "wanted": "investors/02-buybox-phone",
+   "state": "master",
+   "crop": [
+    0,
+    72,
+    390,
+    1300
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    5200
+   ],
+   "files": {
+    "1170": {
+     "h": 3900,
+     "avif": 107353,
+     "avifKey": "a544ceca18e9",
+     "webp": 149530,
+     "webpKey": "4992af52ea50"
+    },
+    "1560": {
+     "h": 5200,
+     "avif": 116035,
+     "avifKey": "04f2aebf580b"
+    }
+   }
+  },
+  "z-inv-research-p": {
+   "shot": "investors/05-research-phone",
+   "wanted": "investors/05-research-phone",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    390,
+    812
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    3248
+   ],
+   "files": {
+    "1170": {
+     "h": 2436,
+     "avif": 427964,
+     "avifKey": "7d81bc1099a1",
+     "webp": 532988,
+     "webpKey": "b378202e4b94"
+    },
+    "1560": {
+     "h": 3248,
+     "avif": 674873,
+     "avifKey": "84b5bb077542"
+    }
+   }
+  },
+  "z-inv-reserve-p": {
+   "shot": "investors/07-reserve-open-phone",
+   "wanted": "investors/07-reserve-open-phone",
+   "state": "master",
+   "crop": [
+    0,
+    42,
+    390,
+    802
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    3208
+   ],
+   "files": {
+    "1170": {
+     "h": 2406,
+     "avif": 157169,
+     "avifKey": "dceaca4162eb",
+     "webp": 193020,
+     "webpKey": "d5cc5f1866e8"
+    },
+    "1560": {
+     "h": 3208,
+     "avif": 162354,
+     "avifKey": "ff501e29b858"
     }
    }
   }

@@ -39,12 +39,47 @@ const pic = ({ base, slot, ws, sizes, alt, w, h, cls = "", lazy = true, fb, attr
 const aiTag = (long) => `<span class="tag tag--in"><span class="t-ai">${long ? "AI-generated image. Not a real property." : "AI image"}</span><span class="t-tmp">Temp photo</span></span>`;
 const photo = ({ slot, ws, sizes, alt, w, h, i, ticks = true }) =>
   `<figure class="ph"${i != null ? ` style="--i:${i}"` : ""}><div class="ph-w"><div class="ph-c">${pic({ base: P, slot, ws, sizes, alt, w, h })}</div></div>${ticks ? '<span class="ticks"></span>' : ""}${aiTag(false)}</figure>`;
-const bar = (addr, tag = "Sample data") => `<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr">${LOCK}<span>${addr}</span></span><span class="tag">${tag}</span></div>`;
+const EXPAND = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7.4 1H11v3.6M4.6 11H1V7.4M11 1 7.2 4.8M1 11l3.8-3.8"/></svg>`;
+
+/* ---------- the enlarged view (site.js zoomViewer) ----------
+   Every screen frame opens its whole capture, large: tap or click the picture, or the small button in the frame's bar.
+   slot = the z-* family in tools/site-map.json, ws = its widths, w x h = the capture in CSS px.
+   in  = which part of that capture the frame's own base picture shows: [x, y, width] in the capture's CSS px (inp: the same for the
+         picture phones show, when that is another crop). The viewer uses it to grow the picture out of its frame and to put it back.
+   p   = on phones the frame shows a base picture of its own (a phone capture, "pbase" of the chapter): the viewer then opens THAT
+         capture, whole (its own slot, size, widths and "in"). The rule: the picture that was tapped is the picture that opens.
+         rd = the width it opens at on a narrow screen, as a share of its own width (a phone capture reads at its own size).
+   layers = one z-* family per picture of a layered frame (the Field map): the one that is showing is opened.
+   credit = a map credit that is not inside the capture itself: the viewer prints it.
+   Without JavaScript the bar's button is a plain link to the first file. */
+const ZP = { ws: [1170, 1560], rd: 1.06 };
+const Z = {
+  lobby: { slot: "z-lobby", w: 1280, h: 1100, ws: [2560, 3840] },
+  newcity: { slot: "z-newcity", w: 1280, h: 910, ws: [2560, 3840] },
+  field: { slot: "z-field-research", w: 1280, h: 800, ws: [2560, 3840], layers: ["z-field-research", "z-field-leads", "z-field-comps", "z-field-investors"], in: [0, 17, 1280], inp: [222.6, 104.5, 608.4] },
+  followups: { slot: "z-followups", w: 1280, h: 1300, ws: [2560, 3456], p: { slot: "z-followups-p", w: 390, h: 866, ...ZP } },
+  workspace: { slot: "z-workspace", w: 1280, h: 1360, ws: [2560, 3456] },
+  "inv-buybox": { slot: "z-inv-buybox", w: 1280, h: 800, ws: [2560, 3840], p: { slot: "z-inv-buybox-p", w: 390, h: 1300, ...ZP } },
+  "inv-deals": { slot: "z-inv-deals", w: 1280, h: 800, ws: [2560, 3840], credit: "Map data ©2026 Google" },
+  "inv-research": { slot: "z-inv-research", w: 1280, h: 1060, ws: [2560, 3840], p: { slot: "z-inv-research-p", w: 390, h: 812, ...ZP } },
+  "inv-reserve": { slot: "z-inv-reserve", w: 900, h: 1000, ws: [1800, 2700], p: { slot: "z-inv-reserve-p", w: 390, h: 802, in: [0, 214, 390], ...ZP } },
+};
+const zFile = (z) => `${S}${z.slot}-${z.ws[0]}.webp${ver(S)}`;
+const zHref = (k) => zFile(Z[k]);
+const zAttr = (k, addr, tag = "Sample data") => {
+  const { slot, p, ...z } = Z[k];
+  const o = { src: zHref(k), ...z, addr, tag };
+  if (p) { const { slot: ps, ...pz } = p; o.p = { src: zFile(p), ...pz }; }
+  return ` data-zoom='${JSON.stringify(o).replace(/&/g, "&amp;").replace(/'/g, "&#39;")}'`;
+};
+/* the line that tells a phone visitor the pictures open (shown only where site.js can open them, and only on touch screens and narrow windows) */
+const ZHINT = `<p class="zoom-hint">${EXPAND}<span>Tap a picture to enlarge it</span></p>`;
+const bar = (addr, tag = "Sample data", zoom) => `<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr">${LOCK}<span>${addr}</span></span><span class="tag">${tag}</span>${zoom ? `<a class="zoom-btn" href="${zHref(zoom)}" aria-label="Enlarge this screen picture">${EXPAND}</a>` : ""}</div>`;
 
 const FEAT_W = [640, 760, 1040, 1280, 1520];
 const FEAT_SIZES = "(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px";
-const WIN_SIZES = "(max-width:888px) 640px, (max-width:1066px) 800px, (max-width:1244px) 960px, (max-width:1311px) 1120px, 1180px";
-const WORK_SIZES = "(max-width:888px) 640px, (max-width:1066px) 800px, 960px";
+const WIN_SIZES = "(max-width:720px) 92vw, (max-width:888px) 640px, (max-width:1066px) 800px, (max-width:1244px) 960px, (max-width:1311px) 1120px, 1180px";
+const WORK_SIZES = "(max-width:720px) 92vw, (max-width:888px) 640px, (max-width:1066px) 800px, 960px";
 
 /* ---------- shared parts ---------- */
 const headScript = `<script>
@@ -132,9 +167,11 @@ const footer = (home) => `<footer class="foot">
 </footer>`;
 
 /* ---------- a feature chapter with a camera ---------- */
-/* pbase: a base picture of its own for phones (a phone-wide capture; data-cam "p" holds its framings, site.js setCams()).
-   chipAt: where the note stands on wide windows when the lower right corner holds something to read ("mid" = beside the panel's button). */
-const chapter = ({ id, flip, label, h3, body, cam, base, pbase, detail, phone, chip, chipAt, addr, alt, scene, go, tag, extra = "" }) => `
+/* pbase: a base picture of its own for phones (a phone-wide capture of the same screen; data-cam "p" holds its framings and, as "ar",
+   the shape of the frame on phones, site.js setCams()). A close-up that would cut its lines at the frame's edge on a phone gets one.
+   chipAt: where the note stands on wide windows when the lower right corner holds something to read ("mid" = beside the panel's button).
+   zoom: the key of this screen in Z: the frame then opens the enlarged view. */
+const chapter = ({ id, flip, label, h3, body, cam, base, pbase, detail, phone, chip, chipAt, addr, alt, scene, go, tag, zoom, extra = "" }) => `
       <div class="feat${flip ? " feat--flip" : ""} rv">
         <div class="feat-text">
           <span class="rule r-draw"></span>
@@ -144,11 +181,11 @@ const chapter = ({ id, flip, label, h3, body, cam, base, pbase, detail, phone, c
           <a class="go r-rise" style="--i:6" href="${go ? go.href : sceneHref(scene)}"${go ? "" : ` data-scene="admin:${scene}"`}>${go ? go.text : "See it in the Admin tour"} ${ARROW}</a>
         </div>
         <div class="feat-shot r-screen" style="--i:2">
-          <div class="frame" id="f-${id}">
-            ${bar(addr, tag)}
-            <div class="frame-view"><div class="settle"><div class="cam" data-cam='${JSON.stringify(cam)}'>
+          <div class="frame" id="f-${id}"${zoom ? zAttr(zoom, addr, tag) : ""}>
+            ${bar(addr, tag, zoom)}
+            <div class="frame-view"${cam.p && cam.p.ar ? ` style="--p-ar:${cam.p.ar.join("/")}"` : ""}><div class="settle"><div class="cam" data-cam='${JSON.stringify(cam)}'>
               ${pbase
-    ? `<picture>${sources(S, pbase.slot, [720, 1080], "90vw", `media="(max-width:640px)" width="${pbase.w}" height="${pbase.h}" `)}${sources(S, base.slot, FEAT_W, FEAT_SIZES)}<img class="base" src="${S}${base.slot}-1280.webp${ver(S)}" alt="${alt}" width="${base.w}" height="${base.h}" loading="lazy"></picture>`
+    ? `<picture>${sources(S, pbase.slot, pbase.ws || [720, 1080], "92vw", `media="(max-width:640px)" width="${pbase.w}" height="${pbase.h}" `)}${sources(S, base.slot, FEAT_W, FEAT_SIZES)}<img class="base" src="${S}${base.slot}-1280.webp${ver(S)}" alt="${alt}" width="${base.w}" height="${base.h}" loading="lazy"></picture>`
     : pic({ base: S, slot: base.slot, ws: FEAT_W, sizes: FEAT_SIZES, alt, w: base.w, h: base.h, cls: "base", fb: 1280 })}
               ${pic({ base: S, slot: detail.slot, ws: FEAT_W, sizes: FEAT_SIZES, alt: "", w: 1520, h: 950, cls: "detail", fb: 1280, attrs: `data-for="desk" data-box="${cam.to.join(",")}"` })}${phone ? `
               ${pic({ base: S, slot: phone.slot, ws: [720, 1080], sizes: "90vw", alt: "", w: 1080, h: 675, cls: "detail", fb: 720, attrs: `data-for="phone" data-box="${cam.phone.join(",")}"` })}` : ""}
@@ -206,14 +243,15 @@ ${nav(true)}
     </div>
   </section>
 
-  <!-- THE LIT WINDOW: the real app, right under the fold. Picture slots: window, window-phone (tools/site-map.json) -->
+  <!-- THE LIT WINDOW: the real app, right under the fold. Picture slot: window (tools/site-map.json). Phones show the same whole
+       screen, like the tours do, and a tap opens it large (the owner's decision of 22 Dec 2026: never a cut piece of a screen). -->
   <section class="window" aria-label="The app">
     <div class="wrap">
-      <div class="frame e">
-        ${bar("ogdeals.company/admin")}
-        <div class="frame-view"><div class="settle"><picture>${sources(S, "window-phone", [456, 912, 1368], "max(456px, 90vw)", 'media="(max-width:720px)" width="760" height="800" ')}${sources(S, "window", [640, 800, 960, 1120, 1180, 1280, 1600, 1920, 2240, 2360], WIN_SIZES)}<img src="${S}window-1280.webp?v=${PV}" alt="The Lobby screen of OG OS: today's numbers and the goals for the week and the month" width="1280" height="808"></picture></div></div>
+      <div class="frame e" id="f-window"${zAttr("lobby", "ogdeals.company/admin")}>
+        ${bar("ogdeals.company/admin", undefined, "lobby")}
+        <div class="frame-view"><div class="settle"><picture>${sources(S, "window", [640, 800, 960, 1120, 1180, 1280, 1600, 1920, 2240, 2360], WIN_SIZES)}<img class="base" src="${S}window-1280.webp?v=${PV}" alt="The Lobby screen of OG OS: today's numbers and the goals for the week and the month" width="1280" height="808"></picture></div></div>
       </div>
-      <div class="note e"><p class="small">${SAMPLE_SHORT}</p></div>
+      <div class="note e">${ZHINT}<p class="small">${SAMPLE_SHORT}</p></div>
     </div>
   </section>
 
@@ -228,11 +266,11 @@ ${nav(true)}
       </div>
       <div class="tours rv">
 ${[
-  ["admin", "A", "For the business owner", "Admin tour", "See your leads, calls, deals and money in one place.", "/os/tour_admin.html", "The Leads Center screen of the Admin side, top left part"],
-  ["sales", "B", "For sales reps", "Sales Workspace tour", "The app lines up your next call and shows the numbers for it. You talk and save the result.", "/os/tour_sales.html", "The My Workspace screen of the Sales Workspace, top left part"],
-  ["investor", "C", "For investors", "Investor Portal tour", "Say what you buy. See only the deals that fit.", "/os/tour_investor.html", "The buy box screen of the Investor Portal, top left part"],
+  ["admin", "A", "For the business owner", "Admin tour", "See your leads, calls, deals and money in one place.", "/os/tour_admin.html", "The Leads Center screen of the Admin side"],
+  ["sales", "B", "For sales reps", "Sales Workspace tour", "The app lines up your next call and shows the numbers for it. You talk and save the result.", "/os/tour_sales.html", "The My Workspace screen of the Sales Workspace"],
+  ["investor", "C", "For investors", "Investor Portal tour", "Say what you buy. See only the deals that fit.", "/os/tour_investor.html", "The buy box screen of the Investor Portal"],
 ].map(([k, letter, who, name, text, href, alt], i) => `        <a class="tour r-card" href="${href}" data-tour="${k}" style="--i:${i}"><div class="tour-in">
-          <div class="tour-shot ph ph--screen" id="t-${k}"><div class="ph-w"><div class="ph-c">${pic({ base: S, slot: `card-${k}`, ws: [400, 800, 960, 1440], sizes: "(max-width:1000px) 480px, 400px", alt, w: 800, h: 500, fb: 800 })}</div></div><span class="tag tag--in">Sample data</span></div>
+          <div class="tour-shot ph ph--screen" id="t-${k}"><div class="ph-w"><div class="ph-c"><picture>${sources(S, `card-${k}-full`, [720, 1080], "calc(100vw - 76px)", 'media="(max-width:640px)" width="1280" height="800" ')}${sources(S, `card-${k}`, [400, 800, 960, 1440], "(max-width:1000px) 480px, 400px")}<img src="${S}card-${k}-800.webp${ver(S)}" alt="${alt}" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
           <div class="tour-body"><p class="label"><span class="num">${letter}</span> <b>· ${who}</b></p><h3 class="d-m">${name}</h3><p>${text}</p>
           <span class="tour-go">Start the ${name} ${ARROW}</span>
           <span class="tour-meta" data-tour-meta="${k}">${tourLine(k)}</span></div></div></a>`).join("\n")}
@@ -255,7 +293,7 @@ ${chapter({
   id: "lobby", label: "Lobby <b>· Admin</b>", h3: ["Your goals, and", "where you stand."], scene: "lobby",
   body: `<p class="r-rise" style="--i:5">The Lobby opens your day. It shows your goals for the day, the week and the month, the count so far and the time left.</p>`,
   cam: { lw: 1280, from: [0, 0, 1280], to: [268, 398, 656], phone: [596, 465, 328] },
-  base: { slot: "lobby", w: 1280, h: 1100 }, detail: { slot: "lobby-goal" }, phone: { slot: "lobby-goal-phone" },
+  base: { slot: "lobby", w: 1280, h: 1100 }, detail: { slot: "lobby-goal" }, phone: { slot: "lobby-goal-phone" }, zoom: "lobby",
   chip: "The goal, the count, the time left", addr: "ogdeals.company/admin", alt: "The Lobby screen, moving in on the goal cards",
 })}
 ${chapter({
@@ -270,7 +308,7 @@ ${chapter({
   /* the screen during a real run (Jacksonville, FL), shown whole since the app's wording change of 22.12. The camera lands on the seven steps:
      the same box as "run" of the Admin tour's new-city scene. Phones land on steps 1 to 6, inside the card. */
   cam: { lw: 1280, from: [0, 0, 1280], to: [250, 443, 640], phone: [267, 483.5, 474] },
-  base: { slot: "newcity", w: 1280, h: 910 }, detail: { slot: "newcity-steps" }, phone: { slot: "newcity-steps-phone" },
+  base: { slot: "newcity", w: 1280, h: 910 }, detail: { slot: "newcity-steps" }, phone: { slot: "newcity-steps-phone" }, zoom: "newcity",
   chip: "Each step names its source", addr: "ogdeals.company/admin/market/new-city", alt: "The Open a new city screen during a run, moving in on the seven steps, each with its source and its count",
 })}
 
@@ -289,8 +327,8 @@ ${chapter({
           <a class="go r-rise" style="--i:6" href="${sceneHref("fieldmap")}" data-scene="admin:fieldmap">See it in the Admin tour ${ARROW}</a>
         </div>
         <div class="feat-shot r-screen" style="--i:2">
-          <div class="frame" id="f-fieldmap">
-            ${bar("ogdeals.company/admin/map")}
+          <div class="frame" id="f-fieldmap"${zAttr("field", "ogdeals.company/admin/map")}>
+            ${bar("ogdeals.company/admin/map", undefined, "field")}
             <!-- four pictures of the same map view (slots field-research, field-leads, field-comps, field-investors), in the order of the
                  Admin tour. Each one keeps the layers before it and adds its own, so the map fills up and ends with everything on it.
                  Never zoomed: the map's credit line stays in the picture. -->
@@ -306,8 +344,10 @@ ${chapter({
 ${chapter({
   id: "followups", flip: true, label: "Team Follow-Ups <b>· Admin</b>", h3: ["Every call", "leaves a trail."], scene: "followups",
   body: `<p class="r-rise" style="--i:5">Who to call back today, what was said on the last call, and the next step.</p>`,
-  cam: { lw: 1280, from: [0, 0, 1280], to: [242, 623, 704], phone: [244, 630, 400] },
-  base: { slot: "followups", w: 1280, h: 1300 }, detail: { slot: "followups-call" }, phone: { slot: "followups-call-phone" },
+  /* phones: the same screen captured at phone width (pbase), so every line of the call note reads whole. The camera comes down
+     from the app's top bar to Dolores Whitcomb's card, which then stands whole in a taller frame. */
+  cam: { lw: 1280, from: [0, 0, 1280], to: [242, 623, 704], p: { lw: 390, from: [0, 0, 390], to: [0, 68, 390], ar: [390, 438] } },
+  base: { slot: "followups", w: 1280, h: 1300 }, pbase: { slot: "followups-pbase", w: 390, h: 506, ws: [780, 1170] }, detail: { slot: "followups-call" }, zoom: "followups",
   chip: "What happened on the last call", addr: "ogdeals.company/rep/follow-ups", alt: "The Team Follow-Ups screen, moving in on what happened on the last call",
 })}
       </div>
@@ -450,7 +490,7 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
     </div>
   </section>
 
-  <!-- WHERE YOU WORK. Picture slots reps-workspace, reps-workspace-phone (tools/site-map.json) -->
+  <!-- WHERE YOU WORK. Picture slot reps-workspace (tools/site-map.json): the whole screen at every width; a tap opens it large -->
   <section class="sec" id="work" style="padding-top:0">
     <div class="wrap">
       <div class="head rv">
@@ -461,12 +501,12 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
       </div>
       <div class="work rv">
         <div class="work-shot r-screen">
-          <div class="frame" id="f-work">
-            ${bar("ogdeals.company/rep")}
-            <div class="frame-view"><div class="settle"><picture>${sources(S, "reps-workspace-phone", [456, 912, 1368], "max(456px, 90vw)", 'media="(max-width:720px)" width="760" height="800" ')}${sources(S, "reps-workspace", [640, 800, 960, 1280, 1600, 1920], WORK_SIZES)}<img src="${S}reps-workspace-1280.webp?v=${PV}" alt="The My Workspace screen of the Sales Workspace: today's numbers and the next lead to call" width="1280" height="800" loading="lazy"></picture></div></div>
+          <div class="frame" id="f-work"${zAttr("workspace", "ogdeals.company/rep")}>
+            ${bar("ogdeals.company/rep", undefined, "workspace")}
+            <div class="frame-view"><div class="settle"><picture>${sources(S, "reps-workspace", [640, 800, 960, 1280, 1600, 1920], WORK_SIZES)}<img class="base" src="${S}reps-workspace-1280.webp?v=${PV}" alt="The My Workspace screen of the Sales Workspace: today's numbers and the next lead to call" width="1280" height="800" loading="lazy"></picture></div></div>
           </div>
         </div>
-        <div class="under r-fade" style="--i:8"><p class="small">${SAMPLE_SHORT}</p>
+        <div class="under r-fade" style="--i:8">${ZHINT}<p class="small">${SAMPLE_SHORT}</p>
           <a class="go" href="/os/tour_sales.html">Take the Sales Workspace tour ${ARROW}</a></div>
       </div>
     </div>
@@ -604,15 +644,19 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "")}
 ${chapter({
   id: "inv-buybox", label: "My Buy Box <b>· Investor Portal</b>", h3: ["Say what", "you buy."], go: invGo("buy-box"),
   body: `<p class="r-rise" style="--i:5">Your buy box is what you want to buy: the areas, the price range, the kind of house and your plan. You can change it whenever you like.</p>`,
-  cam: { lw: 1280, from: [0, 0, 1280], to: [140, 78, 1000], phone: [150, 140, 400] },
-  base: { slot: "inv-buybox", w: 1280, h: 800 }, detail: { slot: "inv-buybox-form" }, phone: { slot: "inv-buybox-form-phone" },
+  /* phones: the form captured at phone width (pbase): one field under the other, each whole. The camera comes down from the card's
+     top to the rows from ZIP codes to the price range. */
+  cam: { lw: 1280, from: [0, 0, 1280], to: [140, 78, 1000], p: { lw: 390, from: [0, 0, 390], to: [0, 156, 390], ar: [390, 438] } },
+  base: { slot: "inv-buybox", w: 1280, h: 800 }, pbase: { slot: "inv-buybox-pbase", w: 390, h: 594, ws: [780, 1170] }, detail: { slot: "inv-buybox-form" }, zoom: "inv-buybox",
   chip: "Areas, price range, kind of house, plan", addr: "ogdeals.company/portal/investor", alt: "The My Buy Box screen of the Investor Portal, moving in on the form: markets, ZIP codes, property types, strategy and price range, all filled in",
+  extra: `
+          ${ZHINT}`,
 })}
 ${chapter({
   id: "inv-deals", flip: true, label: "My Deals <b>· Investor Portal</b>", h3: ["Only deals", "that fit."], go: invGo("my-deals"),
   body: `<p class="r-rise" style="--i:5">Your home screen lists the deals that fit your buy box, each with its match score. Every approved deal is also on the Deal Board. OG's review is not a guarantee: check the deal yourself.</p>`,
   cam: { lw: 1280, from: [0, 0, 1280], to: [526, 216, 614], phone: [766, 217, 368] },
-  base: { slot: "inv-deals", w: 1280, h: 800 }, detail: { slot: "inv-deals-list" }, phone: { slot: "inv-deals-list-phone" },
+  base: { slot: "inv-deals", w: 1280, h: 800 }, detail: { slot: "inv-deals-list" }, phone: { slot: "inv-deals-list-phone" }, zoom: "inv-deals",
   chip: "Matched to your buy box", addr: "ogdeals.company/portal/investor", alt: "The My Deals screen of the Investor Portal: a market map beside three deals matched to the investor, moving in on the three deals",
   extra: `
           <p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
@@ -620,8 +664,10 @@ ${chapter({
 ${chapter({
   id: "inv-research", label: "Deal research <b>· Investor Portal</b>", h3: ["The numbers", "on one page."], go: invGo("deal-research"), tag: "Sample data · AI images",
   body: `<p class="r-rise" style="--i:5">The price, the estimated value after repairs (ARV), the repair estimate, photos and sold comps (similar houses sold nearby). Before you reserve you see the area and the ZIP code, not the exact address.</p>`,
-  cam: { lw: 1280, from: [0, 0, 1280], to: [142, 440, 600], phone: [146, 566, 400] },
-  base: { slot: "inv-research", w: 1280, h: 1060 }, detail: { slot: "inv-research-numbers" }, phone: { slot: "inv-research-numbers-phone" },
+  /* phones: the page captured at phone width (pbase). The camera comes down from the page's top to the photo, the photo strip and
+     the price and ARV, all whole. */
+  cam: { lw: 1280, from: [0, 0, 1280], to: [142, 440, 600], p: { lw: 390, from: [0, 0, 390], to: [0, 374, 390], ar: [390, 438] } },
+  base: { slot: "inv-research", w: 1280, h: 1060 }, pbase: { slot: "inv-research-pbase", w: 390, h: 812, ws: [780, 1170] }, detail: { slot: "inv-research-numbers" }, zoom: "inv-research",
   chip: "Every number is an estimate", addr: "ogdeals.company/portal/deals", alt: "A deal research page of the Investor Portal: photos of the house and a row of numbers, moving in on the price, the ARV and the repair estimate",
 })}
 ${chapter({
@@ -629,7 +675,7 @@ ${chapter({
   body: `<p class="r-rise" style="--i:5">Reserving holds the deal for you alone while you send the ${RESERVE_FEE} reservation fee. When the payment is confirmed you get the exact address and the wholesaler's contact. You have ${CANCEL_DAYS} days from your payment to cancel and get the fee back.</p>`,
   // the deal page in a 900 px window, taken tall: the camera travels from the sold comps down to the panel. Phones: their own capture (pbase)
   cam: { lw: 900, from: [0, 0, 900], to: [18, 459, 864], p: { lw: 390, from: [0, 0, 390], to: [0, 279, 390] } },
-  base: { slot: "inv-reserve", w: 900, h: 1000 }, pbase: { slot: "inv-reserve-pbase", w: 390, h: 523 }, detail: { slot: "inv-reserve-panel" },
+  base: { slot: "inv-reserve", w: 900, h: 1000 }, pbase: { slot: "inv-reserve-pbase", w: 390, h: 523 }, detail: { slot: "inv-reserve-panel" }, zoom: "inv-reserve",
   chip: `${RESERVE_FEE} to reserve · ${CANCEL_DAYS} days to cancel`, chipAt: "mid", addr: "ogdeals.company/portal/deals", alt: "A deal page: the sold comps on a map and in a list, and under them the panel Reserve this deal, with its fee and its refund line",
   extra: `<p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
 })}

@@ -7,7 +7,8 @@
  * Reads   tools/site-map.json   slot -> shot (<tour>/<id>), crop or box, output widths
  *         <capturesDir>/<tour>/<id>.png + <id>.json   the 4x master (preferred)
  *         <capturesDir>/<tour>/preview/<id>.jpg       1x draft with boxes drawn (stand-in until the master exists)
- * Writes  <outDir>/<slot>-<width>.avif and .webp      (AVIF 4:4:4 first, WebP as the fallback)
+ * Writes  <outDir>/<slot>-<width>.avif and .webp      (AVIF 4:4:4 first, WebP as the fallback; a slot's "skipWebp": [width] leaves
+ *                                                      that width AVIF only: the largest file of an enlarged view)
  *         <outDir>/index.json                          what every slot was made from, sizes in bytes, what still waits
  *
  * Run it again after new masters land: every picture is swapped, the pages do not change.
@@ -116,6 +117,7 @@ for (const [slot, def] of Object.entries(map.slots)) {
     if (w > px.width) upscaled++;
     entry.files[w] = { h };
     for (const fmt of ["avif", "webp"]) {
+      if (fmt === "webp" && (def.skipWebp || []).includes(w)) continue;   // an enlarged view's largest file is AVIF only
       const name = `${slot}-${w}.${fmt}`, f = path.join(OUT, name);
       wanted.add(name);
       const key = sha([srcKey, w, SET[fmt], SET.kernel, SET.v]);
@@ -134,7 +136,7 @@ for (const [slot, def] of Object.entries(map.slots)) {
   if (upscaled) entry.note = `${upscaled} of ${def.widths.length} widths are larger than the source crop (${px.width} px): enlarged, soft until the master lands`;
   index.slots[slot] = entry;
   const big = def.widths[def.widths.length - 1];
-  rows.push([slot, src.shot, state, `${crop[2]}x${crop[3]}`, `${px.width}px`, `${big}w avif ${(entry.files[big].avif / 1024).toFixed(0)} KB / webp ${(entry.files[big].webp / 1024).toFixed(0)} KB`]);
+  rows.push([slot, src.shot, state, `${crop[2]}x${crop[3]}`, `${px.width}px`, `${big}w avif ${(entry.files[big].avif / 1024).toFixed(0)} KB${entry.files[big].webp ? ` / webp ${(entry.files[big].webp / 1024).toFixed(0)} KB` : ""}`]);
 }
 
 let dropped = 0;
