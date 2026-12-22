@@ -279,8 +279,12 @@ reported. Calculated figures are "estimated" or "suggested" on first mention.
 ## Links and addresses (for the main page)
 
 - Tours: `/os/tour_admin.html`, `/os/tour_sales.html`, `/os/tour_investor.html`. Home: `/os/`. Rep page: `/os/reps.html`.
-  On `os.oggroupholdingsllc.com` the short addresses `/tour_admin`, `/tour_sales`, `/tour_investor`, `/reps` are rewrites in
-  `vercel.json` (same pattern as before).
+  On `os.oggroupholdingsllc.com` the bare address `/` and the short addresses `/tour_admin`, `/tour_sales`,
+  `/tour_investor`, `/reps`, `/investors` are temporary redirects in `vercel.json` to the `/os/...` addresses.
+  They must be redirects, not rewrites: Vercel serves an existing file before it looks at a rewrite (the seller site's
+  `index.html` sits at the root, so a rewrite of `/` never ran), and with `cleanUrls` a rewrite whose destination ends
+  in `.html` finds nothing. Found on the live host on 22.12.2026: `/` showed the seller site and the short addresses
+  gave 404. A host rule cannot be tried on a preview link (another host): check it on the live host after a merge.
 - **Deep links**: `/os/tour_admin.html#<scene id>` opens that screen at beat 1 without the intro card; `#<scene id>/2` opens
   beat 2; `#ch/<chapter id>` a chapter card; `#end` the end card. An unknown id opens the intro.
 - `tools/manifests/_tours.json` is rewritten by every build: per tour `screens`, `minutes`, the ready line

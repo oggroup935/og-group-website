@@ -294,22 +294,6 @@
           "h": 218
         }
       }
-    },
-    "10-open-deal-numbers": {
-      "boxes": {
-        "estimates": {
-          "x": 24,
-          "y": 299,
-          "w": 342,
-          "h": 138
-        },
-        "pageTop": {
-          "x": 190,
-          "y": 2,
-          "w": 4,
-          "h": 4
-        }
-      }
     }
   },
   "chapters": [
@@ -644,27 +628,6 @@
               "pad": 20,
               "phonePad": 14,
               "text": "Buyers see only that business's open deals, each with price, ARV and estimated repairs."
-            }
-          ]
-        },
-        {
-          "id": "open-deal",
-          "shot": "10-open-deal-numbers",
-          "frame": "phone",
-          "address": "ogdeals.company/invest/open",
-          "keep": "pageTop",
-          "name": "Open deal page",
-          "title": "A deal in one link",
-          "alt": "An open deal page on a phone under the name Your Business: a single-family house in Parma 44129 with its price, ARV, rehab estimate and spread.",
-          "beats": [
-            {
-              "text": "A business can send one deal as a link: the price, the ARV and the estimated repairs."
-            },
-            {
-              "box": "estimates",
-              "pad": 24,
-              "title": "Estimates show their range",
-              "text": "The ARV and the repairs are estimates. Each one shows its range."
             }
           ]
         }

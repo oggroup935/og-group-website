@@ -5,13 +5,13 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/index.html" },
-    { "source": "/tour_admin", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_admin.html" },
-    { "source": "/tour_sales", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_sales.html" },
-    { "source": "/tour_investor", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_investor.html" },
-    { "source": "/reps", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/reps.html" },
-    { "source": "/investors", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/investors.html" }
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os", "permanent": false },
+    { "source": "/tour_admin", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_admin", "permanent": false },
+    { "source": "/tour_sales", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_sales", "permanent": false },
+    { "source": "/tour_investor", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_investor", "permanent": false },
+    { "source": "/reps", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/reps", "permanent": false },
+    { "source": "/investors", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/investors", "permanent": false }
   ],
   "headers": [
     { "source": "/os/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
