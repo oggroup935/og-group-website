@@ -696,3 +696,76 @@ live in their own folder, `final/investors/` (`investors-hero`, `inv-band-main`,
 
 **Checks.** `tools/check/investor-page.cjs` (above). `page-checks.cjs` and `hero-fit.cjs` still know the main page
 and the rep page only.
+
+## The enlarged screen and the film (22 Dec 2026, evening)
+
+### One viewer for pages and tours: `os/assets/js/zoom.js`
+
+A screen picture opens whole and large in a dialog: it grows out of its frame and goes back into it; there it is
+dragged, pinched, wheeled, stepped with two buttons, and closed (button, Escape, a tap beside it, Back). The dialog's
+styles are inside the script, so a page needs nothing but the script tag. `window.OGZoom = { open(source, event),
+close(), isOpen() }`. A **source** says what opens and where it stands (the head of `zoom.js` lists every field):
+`z` (size of the capture, the file widths, the words of the two bars), `url(width)`, `seat()` (where the frame's own
+picture stands now), `pics(seat)` (the pictures the frame shows, which stand in until the large file is there),
+`inside(target)`, `hide(on)` (the frame stands empty while its picture is out).
+
+- **Pages** (`site.js`, `zoomViewer()`): every frame with `data-zoom` (table `Z` in `build-pages.mjs`). A click or tap
+  on the picture, or the small button in the frame's bar, opens it.
+- **Tours** (`tour.js`, `zoomSource()` / `openZoom()`): the button `#t-zoom` in the frame's bar (in the phone frame:
+  under the screen, beside the tag). The owner's rule (22.12): the button opens the whole screen, **a click on the
+  picture stays "next step"**. What the step shows is what opens (its phone capture where the step has one), from the
+  very view the camera holds. While it is open the tour does not listen to keys or the wheel and autoplay is stopped;
+  pressed during a move, it opens when the move has landed (`zoomWant`, read in `idle()`).
+
+What the viewer does by itself: the first file comes first and a larger one only when the size shown has more device
+pixels than it holds; a thin gold line under the top bar when a file takes more than 450 ms; an address that has no
+room in the bar shows its host alone (never cut with dots); the bars come when the dark backdrop is whole and go
+before it goes; on a tablet (the whole screen fits at 0.6 of its real size or more) it opens whole; slim bars on a
+phone held the wide way; with a map credit the narrow lower bar shows the credit, not the hint.
+
+### The film: `os/assets/film/`, `os/assets/js/film.js`
+
+The owner's decision (22.12): the narrated film (2:55) is the headline of the main page. The first screen keeps its
+photo (the film opens on the same photo); its first, gold button is "Watch the film · 2:55", then "See the three
+tours", then the plain link "How to join". The lede lost its second sentence.
+
+- **Files.** `og-os-film-1080p60.mp4` (computers and tablets, about 47 MB), `og-os-film-1080p30.mp4` (phones and small
+  windows, about 32 MB), `og-os-film.en.vtt` (the narration as captions, cut at sentence ends). Each mp4 stays under
+  50 MB (GitHub warns above that). The master (9 Mbit/s) is not in the repo: `/mnt/project-files/lior-video/
+  OG_OS_Film_v2_master_1080p60.mp4`, its sources in `lior-video/src/` (the caption times come from `timeline.json`).
+- **Encodes** (two passes, so the size is known beforehand; checked by eye against the master on the dark sky of the
+  first photo and on app text):
+
+  ```sh
+  C="-pix_fmt yuv420p -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -x264-params aq-mode=3"
+  ffmpeg -y -i master.mp4 -map 0:v:0 -an -c:v libx264 -preset slow -b:v 2000k -maxrate 4500k -bufsize 9000k -g 120 -keyint_min 60 -level 4.2 $C -pass 1 -passlogfile p60 -f null /dev/null
+  ffmpeg -y -i master.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -b:v 2000k -maxrate 4500k -bufsize 9000k -g 120 -keyint_min 60 -level 4.2 $C -pass 2 -passlogfile p60 -c:a aac -b:a 144k -ar 48000 -movflags +faststart og-os-film-1080p60.mp4
+  ffmpeg -y -i master.mp4 -map 0:v:0 -an -r 30 -c:v libx264 -preset slow -b:v 1300k -maxrate 3000k -bufsize 6000k -g 60 -keyint_min 30 -level 4.0 $C -pass 1 -passlogfile p30 -f null /dev/null
+  ffmpeg -y -i master.mp4 -map 0:v:0 -map 0:a:0 -r 30 -c:v libx264 -preset slow -b:v 1300k -maxrate 3000k -bufsize 6000k -g 60 -keyint_min 30 -level 4.0 $C -pass 2 -passlogfile p30 -c:a aac -b:a 128k -ar 48000 -movflags +faststart og-os-film-1080p30.mp4
+  ```
+- **The page** (`build-pages.mjs`, `FILM`): the button is a plain link to the 30 fps file and carries
+  `data-film = { hd, sd, cc }`. The film's length on the button is read from the captions file: its `NOTE` line must
+  hold it, like `(2:55)`. A new film = new files under the same names, a new `.vtt`, then `node tools/build-pages.mjs`
+  (the `?v=` of each file follows its bytes).
+- **The player** (`film.js`): a dialog on the film's own night colour with the browser's own controls. Nothing of the
+  film is fetched before the visitor reaches for the button (pointer, touch or focus: then only its first kB). A phone
+  gets the 30 fps file full screen, the wide way round where the browser allows (an iPhone opens its own player).
+  Closing: button, Escape, Back, a click beside the film, leaving full screen on a phone, the film's end. Opened again,
+  it goes on where it was left. Captions are off until the visitor turns them on.
+- `tools/serve.mjs` answers `Range` requests (a film is fetched in parts), as the live host does.
+
+### The first screen after the film button
+
+`tools/check/hero-fit.cjs` now measures the FIRST button (the film): it must be in the first view. Two rules came
+with it (`site.css`, main hero): in a short side-by-side window the words stand a little above the middle (1280 x 720:
+the headline's last line stays clear of the porch roof); on a short phone (up to 600 px high, an iPhone SE with the
+browser's bars) the band is 274 px, the gold line is left out and the steps are tighter. Still "to look at" there:
+windows that are wide and short at once (850 x 700, 700 x 500, a phone held the wide way): the photo band fills the
+first view and the film button is one scroll down.
+
+### Checks
+
+```sh
+node tools/check/phone-pages.cjs [outdir] [--sizes 430x719] [--pages index,reps,investors] [--no-desktop]   # the three pages at five phone windows + a laptop: whole screens, every frame's enlarged view (open, drag, pinch, buttons, X, Back)
+node tools/check/tour-zoom.cjs [outdir] [--tours admin] [--sizes 430x719,1440x900] [--all]                   # the tours' enlarge button: in the bar, opens the step's picture sharp, the tour stands still meanwhile, X / Back / Escape, a click on the picture is still "next"
+```

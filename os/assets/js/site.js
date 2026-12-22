@@ -120,12 +120,12 @@
         A(heroImg, [{ transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { delay: 0, duration: 1600 });
         A(navMarkImg, fade, { delay: 100, duration: 500 });
       }
-      // beat 4: the hero arrives in the fixed order: line, label, headline lines, text, buttons, header, the lit window
+      // beat 4: the hero arrives in the fixed order: line, label, headline lines, text, buttons (the film first), header, the lit window
       A($('.hero .rule'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { delay: T + K.rule[0], duration: K.rule[1] });
       A($('.hero .label'), rise(12), { delay: T + K.label[0], duration: K.label[1] });
       $$('.hero .line>span').forEach((el, i) => A(el, [{ transform: 'translateY(108%)' }, { transform: 'translateY(0%)' }], { delay: T + K.line[0] + i * K.line[1], duration: K.line[2] }));
       A($('.hero .lead'), rise(24), { delay: T + K.lead[0], duration: K.lead[1] });
-      $$('.hero .cta .btn').forEach((el, i) => A(el, rise(24), { delay: T + K.btn[0] + i * K.btn[1], duration: K.btn[2] }));
+      $$('.hero .cta .btn, .hero .cta .link').forEach((el, i) => A(el, rise(24), { delay: T + K.btn[0] + i * K.btn[1], duration: K.btn[2] }));
       $$('.nav .e-nav').forEach((el, i) => A(el, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0px)' }], { delay: T + K.nav[0] + i * K.nav[1], duration: K.nav[2] }));
       A($('.window .frame'), [{ opacity: 0, transform: `translateY(${PHONE.matches ? 40 : 64}px)` }, { opacity: 1, transform: 'translateY(0px)' }], { delay: T + K.win[0], duration: K.win[1] });
       A($('.window .settle'), [{ transform: 'scale(1.02)' }, { transform: 'scale(1)' }], { delay: T + K.win[0], duration: K.win[1] });
@@ -284,343 +284,53 @@
   }
 
   /* ---------------- a screen picture, enlarged ----------------
-     A frame with data-zoom opens its capture, whole and large, in a dialog. The picture grows out of the frame and goes back into it.
-     There it is dragged, pinched, wheeled, stepped with two buttons, and closed (button, Escape, a tap beside it, Back).
-     The large files (slots z-*) are loaded only here.
-     The picture's box always has the size it is shown at; a transform moves it only while a finger or an animation is at work,
-     so at rest every pixel is drawn sharp.
+     A frame with data-zoom opens its capture, whole and large: tap or click the picture, or the small button in the frame's bar.
+     The viewer itself is zoom.js (OGZoom), shared with the tours. This part only says which capture opens and where the frame's
+     own picture stands, so the large one can grow out of the frame and go back into it.
      data-zoom: src (first file), w x h (the capture, CSS px), ws (file widths), in / inp (the part of it that the frame's own picture
      shows: [x, y, width]; inp on phones), p (phones show a capture of their own in that frame: it replaces all of these there),
      rd (width to open at on a narrow screen, as a share of w), layers (one family per layer of the frame), addr, tag, credit. */
   function zoomViewer() {
     const hosts = $$('[data-zoom]');
-    if (!hosts.length || !window.HTMLDialogElement || !d.body.animate) return;
+    if (!hosts.length || !window.OGZoom) return;
     root.classList.add('can-zoom');
-    const svg = p => `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="${p}"/></svg>`;
-    const tf = (x, y, k) => `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${k.toFixed(5)})`;
-    const dpr = () => Math.min(window.devicePixelRatio || 1, 3), M = 10;
-    const FREE = 'inset(0px 0px 0px 0px round 10px 10px 10px 10px)';
-    let dlg, back, stage, pic, top, bot, say, bIn, bOut;
-    let S = null;                                        // the open picture, or null
-    let W0, H0, w, h, x, y, k, fitW, readW, maxW;        // its own size, its box as laid out, the passing scale on it, the three stops
-    let anim = null, raf = 0, g = null, lastTap = null, hiW = 0, wheelW = 0, wheelT = 0, rolling = false, tx = 0, ty = 0;
-    const pts = new Map();
-
-    function build() {
-      if (dlg) return;
-      dlg = d.createElement('dialog'); dlg.className = 'zv'; dlg.tabIndex = -1; dlg.setAttribute('aria-label', 'Screen picture, enlarged');
-      dlg.innerHTML = `<div class="zv-back"></div><div class="zv-stage"><div class="zv-pic"></div></div>
-<div class="zv-top"><span class="frame-addr"><span></span></span><span class="tag"></span><button class="zv-btn zv-x" type="button" aria-label="Close">${svg('M2.5 2.5l9 9M11.5 2.5l-9 9')}</button></div>
-<div class="zv-bot"><button class="zv-btn" type="button" data-step="-1" aria-label="Zoom out">${svg('M2.5 7h9')}</button><button class="zv-btn" type="button" data-step="1" aria-label="Zoom in">${svg('M2.5 7h9M7 2.5v9')}</button>
-<span class="zv-say"><span class="m-touch">Drag to move · pinch to zoom</span><span class="m-mouse">Scroll or drag to move · click to zoom</span></span><span class="zv-credit"></span></div>`;
-      d.body.appendChild(dlg);
-      back = $('.zv-back', dlg); stage = $('.zv-stage', dlg); pic = $('.zv-pic', dlg); top = $('.zv-top', dlg); bot = $('.zv-bot', dlg); say = $('.zv-say', dlg);
-      [bOut, bIn] = $$('[data-step]', dlg);
-      $('.zv-x', dlg).addEventListener('click', () => close());
-      $$('[data-step]', dlg).forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
-      dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-      dlg.addEventListener('close', () => { if (S) { reset(); if (history.state && history.state.ogz) history.back(); } });   // closed by the browser itself
-      dlg.addEventListener('keydown', keys);
-      stage.addEventListener('pointerdown', down);
-      stage.addEventListener('pointermove', move);
-      ['pointerup', 'pointercancel'].forEach(t => stage.addEventListener(t, up));
-      /* the page behind never scrolls or zooms while the picture is open */
-      dlg.addEventListener('wheel', wheel, { passive: false });
-      ['touchmove', 'gesturestart'].forEach(t => dlg.addEventListener(t, e => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
-      addEventListener('popstate', () => { if (S && !S.closing) close(true); });
-      addEventListener('resize', () => {
-        if (!S || S.busy) return;
-        halt(); commit();
-        const whole = w <= fitW + 1; stops();
-        w = whole ? fitW : Math.min(maxW, Math.max(fitW, w)); h = w * H0 / W0; [x, y] = clamp(x, y, w, h); commit();
-      });
-    }
-
-    /* the part of the dialog the picture may use: between the two bars */
-    const safe = () => { const t = top.offsetHeight, b = bot.offsetHeight; return { l: 0, t, w: dlg.clientWidth, h: Math.max(120, dlg.clientHeight - t - b) }; };
-    function stops() {
-      const s = safe(), z = S.z, wsTop = S.avif ? z.ws[z.ws.length - 1] : z.ws[0];
-      maxW = Math.min(1.5 * W0, wsTop / dpr());
-      const fitH = (s.h - 2 * M) * W0 / H0;
-      fitW = Math.min(s.w - 2 * M, fitH, maxW);
-      /* the size it opens at. A desktop screen opens at its real size where the window is wide enough for that (a tall one is then
-         moved up and down); on a narrow screen it opens at a size where the app's text reads, and is dragged. A phone capture opens
-         at the width of the screen. When the whole picture fits at nearly that size, it opens whole. */
-      const wide = s.w - 2 * M, tgt = z.rd ? Math.min(z.rd * W0, wide) : wide >= .75 * W0 ? Math.min(W0, wide) : .8 * W0;
-      readW = fitW >= .9 * tgt ? fitW : Math.max(fitW, Math.min(maxW, tgt));
-    }
-    const bounds = (bw, bh) => { const s = safe(), cx = s.l + (s.w - bw) / 2, cy = s.t + (s.h - bh) / 2;
-      return { x0: bw <= s.w ? cx : s.l + s.w - bw, x1: bw <= s.w ? cx : s.l, y0: bh <= s.h ? cy : s.t + s.h - bh, y1: bh <= s.h ? cy : s.t }; };
-    const clamp = (cx, cy, bw, bh) => { const b = bounds(bw, bh); return [Math.min(b.x1, Math.max(b.x0, cx)), Math.min(b.y1, Math.max(b.y0, cy))]; };
-    const mid = () => { const s = safe(); return [s.l + s.w / 2, s.t + s.h / 2]; };
-    const paint = () => { pic.style.transform = tf(x, y, k); };
-    const used = () => say.classList.add('is-used');
-    /* the passing scale becomes the box's own size: the picture is drawn again, sharp */
-    function commit() {
-      w *= k; h = w * H0 / W0; k = 1;
-      pic.style.width = w.toFixed(2) + 'px'; pic.style.height = h.toFixed(2) + 'px'; paint();
-      bOut.disabled = w <= fitW + .5; bIn.disabled = w >= maxW - .5;
-      need();
-    }
-    /* stop whatever is moving the picture, at the place it has reached */
-    function halt() {
-      if (raf) { cancelAnimationFrame(raf); raf = 0; rolling = false; }
-      if (anim) { const m = new DOMMatrixReadOnly(getComputedStyle(pic).transform); x = m.e; y = m.f; k = m.a; anim.cancel(); anim = null; paint(); }
-    }
-    function glide(to, ms = 300, ease = EASE.out) {
-      const k2 = to.w / w;
-      if (RM || (Math.abs(to.x - x) < .5 && Math.abs(to.y - y) < .5 && Math.abs(k2 - k) < .002)) { x = to.x; y = to.y; k = k2; commit(); return; }
-      const a = anim = pic.animate([{ transform: tf(x, y, k) }, { transform: tf(to.x, to.y, k2) }], { duration: ms, easing: ease, fill: 'forwards' });
-      a.finished.then(() => { if (anim !== a) return; x = to.x; y = to.y; k = k2; paint(); a.cancel(); anim = null; commit(); }, () => {});
-    }
-    /* a new width, keeping the point of the picture that is under (px, py) where it is */
-    function zoomAt(px, py, w2, ms) {
-      const u = (px - x) / (w * k), v = (py - y) / (h * k), h2 = w2 * H0 / W0, [x2, y2] = clamp(px - u * w2, py - v * h2, w2, h2);
-      glide({ w: w2, x: x2, y: y2 }, ms);
-    }
-    function step(dir) { if (!S || S.busy) return; halt(); used(); const [cx, cy] = mid(); zoomAt(cx, cy, Math.min(maxW, Math.max(fitW, w * k * (dir > 0 ? 1.5 : 1 / 1.5))), 280); }
-    function toggle(px, py) {
-      const big = readW > fitW * 1.04 ? readW : Math.min(maxW, Math.max(W0, fitW * 1.5));
-      if (w * k > fitW * 1.04) { const [cx, cy] = mid(); zoomAt(cx, cy, fitW, 340); } else if (big > fitW * 1.04) zoomAt(px, py, big, 340);
-    }
-
-    /* the file for the size shown. It is decoded first and then laid over what is there, so nothing blinks. */
-    function need() {
-      if (!S || S.fail > 2) return;
-      const ws = S.z.ws, wd = S.avif && ws[1] && w * dpr() > ws[0] * 1.25 ? ws[1] : ws[0];
-      if (wd <= hiW || S.loading === wd) return;
-      S.loading = wd;
-      const im = new Image(), mine = S; im.className = 'zv-hi'; im.alt = ''; im.decoding = 'async';
-      const put = () => {
-        if (S !== mine || im.isConnected) return;
-        const old = $$('.zv-hi', pic); pic.appendChild(im); hiW = wd; S.loading = 0;
-        requestAnimationFrame(() => requestAnimationFrame(() => { im.classList.add('is-in'); setTimeout(() => old.forEach(o => o.remove()), 400); }));
-        need();
+    function source(host) {
+      let z; try { z = JSON.parse(host.dataset.zoom); } catch (err) { return null; }
+      if (PHONE.matches && z.p) z = Object.assign({}, z, z.p);           // the frame shows a phone capture there: that capture is what opens
+      const m = /^(.*\/)([a-z0-9-]+)-(\d+)\.(?:avif|webp)(\?.*)?$/.exec(z.src); if (!m) return null;
+      /* where the frame's own picture stands on the screen, and with it where the large one would stand to cover it */
+      const seat = () => {
+        const view = $('.frame-view', host), layers = $$('.layer', host);
+        const li = Math.max(0, layers.findIndex(l => l.classList.contains('on') && !l.hasAttribute('aria-hidden')));
+        const img = layers.length ? $('img', layers[li]) : $('img.base', host) || $('img', view);
+        const R = view.getBoundingClientRect(), I = img.getBoundingClientRect();
+        const inn = (PHONE.matches && z.inp) || z.in || [0, 0, z.w];
+        const k0 = I.width / inn[2];
+        return { view, img, li, R, k0, scope: layers.length ? layers[li] : view, X: I.left - inn[0] * k0, Y: I.top - inn[1] * k0,
+          seen: I.width > 0 && R.bottom > 8 && R.top < innerHeight - 8, key: li + ':' + PHONE.matches,
+          round: host.getBoundingClientRect().bottom - R.bottom < 1.5 ? parseFloat(getComputedStyle(host).borderBottomLeftRadius) || 0 : 0 };
       };
-      const fail = () => { if (S === mine) { S.loading = 0; S.fail++; } };
-      im.src = S.url(S.slot, wd, S.avif ? 'avif' : 'webp');
-      if (im.decode) im.decode().then(put, () => { if (im.complete && im.naturalWidth) put(); else fail(); });
-      else { im.onload = put; im.onerror = fail; }
-    }
-
-    /* ---- fingers, mouse, wheel, keys ---- */
-    function pan(e, on) { g = { type: 'pan', px: e.clientX, py: e.clientY, x0: x, y0: y, moved: false, trail: [[e.timeStamp, e.clientX, e.clientY]], on }; stage.classList.add('is-drag'); }
-    function pinch() {
-      const [a, b] = [...pts.values()], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-      g = { type: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx, my, x0: x, y0: y, w0: w, lx: mx, ly: my }; used();
-    }
-    function down(e) {
-      if (!S || S.closing || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (S.busy) { g = { type: 'wait' }; return; }                 // still opening: the finger takes hold when the picture has arrived
-      halt(); commit();
-      if (pts.size === 1) pan(e, e.target === pic || pic.contains(e.target));
-      else if (pts.size === 2) pinch();
-    }
-    function move(e) {
-      if (!S || !g || !pts.has(e.pointerId)) return;
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (g.type === 'wait') { if (S.busy) return; if (pts.size === 1) { pan(e, true); g.moved = true; } else pinch(); return; }
-      if (g.type === 'pinch' && pts.size >= 2) {
-        const [a, b] = [...pts.values()], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, lo = fitW / g.w0, hi = maxW / g.w0;
-        let s = Math.hypot(a.x - b.x, a.y - b.y) / g.d0;
-        s = s < lo ? lo * Math.pow(s / lo, .5) : s > hi ? hi * Math.pow(s / hi, .5) : s;      // past a stop the picture resists
-        k = s; x = mx - (g.mx - g.x0) * s; y = my - (g.my - g.y0) * s; g.lx = mx; g.ly = my;
-      } else if (g.type === 'pan') {
-        const dx = e.clientX - g.px, dy = e.clientY - g.py, b = bounds(w, h), rub = (v, a, z) => v < a ? a - (a - v) * .35 : v > z ? z + (v - z) * .35 : v;
-        if (!g.moved && Math.hypot(dx, dy) > 6) { g.moved = true; used(); }
-        x = rub(g.x0 + dx, b.x0, b.x1); y = rub(g.y0 + dy, b.y0, b.y1);
-        g.trail.push([e.timeStamp, e.clientX, e.clientY]); if (g.trail.length > 6) g.trail.shift();
-      }
-      paint();
-    }
-    function up(e) {
-      if (!pts.has(e.pointerId)) return;
-      pts.delete(e.pointerId);
-      if (!S || !g) return;
-      if (g.type === 'wait') { if (!pts.size) g = null; return; }
-      if (g.type === 'pinch') {
-        if (pts.size >= 2) return;
-        /* the pinch ends: back inside the stops and the edges, around the place the two fingers held */
-        const w2 = Math.min(maxW, Math.max(fitW, w * k)), u = (g.lx - x) / (w * k), v = (g.ly - y) / (h * k), h2 = w2 * H0 / W0;
-        const [x2, y2] = clamp(g.lx - u * w2, g.ly - v * h2, w2, h2);
-        g = null; stage.classList.remove('is-drag'); pts.clear();
-        glide({ w: w2, x: x2, y: y2 }, 320);
-        return;
-      }
-      const p = g; g = null; stage.classList.remove('is-drag');
-      if (!p.moved) {
-        if (e.type === 'pointercancel') return;
-        if (!p.on) { close(); return; }                                         // a tap beside the picture closes it
-        if (e.pointerType === 'mouse') { toggle(e.clientX, e.clientY); return; }
-        if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 34) { lastTap = null; used(); toggle(e.clientX, e.clientY); }
-        else lastTap = { t: e.timeStamp, x: e.clientX, y: e.clientY };
-        return;
-      }
-      const [cx, cy] = clamp(x, y, w, h);
-      if (Math.abs(cx - x) > .5 || Math.abs(cy - y) > .5) { glide({ w, x: cx, y: cy }, 360); return; }   // let go past an edge: it comes back
-      const a = p.trail[0], z = p.trail[p.trail.length - 1], dt = z[0] - a[0];
-      if (e.timeStamp - z[0] > 90 || dt < 12 || RM) return;
-      let vx = (z[1] - a[1]) / dt, vy = (z[2] - a[2]) / dt; const sp = Math.hypot(vx, vy);
-      if (sp < .12) return;
-      if (sp > 3) { vx *= 3 / sp; vy *= 3 / sp; }
-      /* the picture keeps moving, slows down by itself, and stops at an edge */
-      const b = bounds(w, h); let t0 = performance.now();
-      const run = t => {
-        const ms = Math.max(0, Math.min(34, t - t0)), f = Math.exp(-ms / 320); t0 = t;
-        x += vx * ms; y += vy * ms; vx *= f; vy *= f;
-        if (x < b.x0) { x = b.x0; vx = 0; } else if (x > b.x1) { x = b.x1; vx = 0; }
-        if (y < b.y0) { y = b.y0; vy = 0; } else if (y > b.y1) { y = b.y1; vy = 0; }
-        paint();
-        raf = Math.hypot(vx, vy) > .02 ? requestAnimationFrame(run) : 0;
+      const now = seat(), avif = /\.avif(\?|$)/.test(now.img.currentSrc || ''), slot = z.layers ? z.layers[now.li] : m[2];
+      return {
+        z: Object.assign({}, z, { ws: avif ? z.ws : z.ws.slice(0, 1) }),      // the largest file exists as avif only
+        url: wd => `${m[1]}${slot}-${wd}.${avif ? 'avif' : 'webp'}${m[4] || ''}`,
+        seat,
+        /* every picture the frame is showing now: the whole screen, and the sharp close-up over it when the camera has landed */
+        pics: st => {
+          const shown = el => { let op = 1; for (let n = el; n && n !== st.view; n = n.parentElement) op *= +getComputedStyle(n).opacity; return op > .9; };
+          return $$('img', st.scope).map(im => {
+            const r = im.getBoundingClientRect(), src = im.currentSrc || im.src;
+            return r.width && src && shown(im) ? { src, alt: im === st.img ? im.alt || '' : '', left: r.left, top: r.top, width: r.width } : null;
+          }).filter(Boolean);
+        },
+        inside: t => $('.frame-view', host).contains(t),
+        hide: on => host.classList.toggle('zv-src', on)
       };
-      raf = requestAnimationFrame(run);
     }
-    /* the wheel moves the picture, as it would scroll the app's own page; with Ctrl or Cmd (and a pinch on a trackpad) it zooms */
-    function wheel(e) {
-      e.preventDefault();
-      if (!S || S.busy) return;
-      const unit = e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? safe().h * .9 : 1;
-      used();
-      if (e.ctrlKey || e.metaKey) {
-        halt();
-        /* steps that follow each other add up, and the picture glides to the sum */
-        wheelW = Math.min(maxW, Math.max(fitW, (e.timeStamp - wheelT < 220 ? wheelW : w * k) * Math.exp(-e.deltaY * unit * .01))); wheelT = e.timeStamp;
-        zoomAt(e.clientX, e.clientY, wheelW, 160);
-        return;
-      }
-      if (anim || (raf && !rolling)) halt();
-      if (k !== 1) commit();
-      if (!rolling) { tx = x; ty = y; }
-      [tx, ty] = clamp(tx - (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit, ty - (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit, w, h);
-      if (rolling) return;
-      rolling = true; let t0 = performance.now();
-      const run = t => {                                            // the picture follows the wheel without steps
-        const f = 1 - Math.exp(-Math.max(0, Math.min(50, t - t0)) / 60); t0 = t;
-        x += (tx - x) * f; y += (ty - y) * f;
-        if (Math.abs(tx - x) < .3 && Math.abs(ty - y) < .3) { x = tx; y = ty; raf = 0; rolling = false; } else raf = requestAnimationFrame(run);
-        paint();
-      };
-      raf = requestAnimationFrame(run);
-    }
-    function keys(e) {
-      if (!S || S.busy) return;
-      const by = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90], PageUp: [0, 320], PageDown: [0, -320] }[e.key];
-      if (by) { e.preventDefault(); halt(); const [x2, y2] = clamp(x + by[0], y + by[1], w * k, h * k); glide({ w: w * k, x: x2, y: y2 }, 200); }
-      else if (e.key === '+' || e.key === '=') { e.preventDefault(); step(1); }
-      else if (e.key === '-' || e.key === '_') { e.preventDefault(); step(-1); }
-      else if (e.key === '0') { e.preventDefault(); halt(); const [cx, cy] = mid(); zoomAt(cx, cy, fitW, 280); }
-      else if (e.key === 'Home' || e.key === 'End' || (e.key === ' ' && !e.target.closest('button'))) e.preventDefault();
-    }
-
-    /* ---- where the frame's own picture stands on the screen, and with it where the large one would stand to cover it ---- */
-    function seat(host, z) {
-      const view = $('.frame-view', host), layers = $$('.layer', host);
-      const li = Math.max(0, layers.findIndex(l => l.classList.contains('on') && !l.hasAttribute('aria-hidden')));
-      const img = layers.length ? $('img', layers[li]) : $('img.base', host) || $('img', view);
-      const R = view.getBoundingClientRect(), I = img.getBoundingClientRect();
-      const inn = (PHONE.matches && z.inp) || z.in || [0, 0, z.w];
-      const k0 = I.width / inn[2];
-      return { view, img, li, R, inn, k0, scope: layers.length ? layers[li] : view, X: I.left - inn[0] * k0, Y: I.top - inn[1] * k0,
-        seen: I.width > 0 && R.bottom > 8 && R.top < innerHeight - 8,
-        round: host.getBoundingClientRect().bottom - R.bottom < 1.5 ? parseFloat(getComputedStyle(host).borderBottomLeftRadius) || 0 : 0 };
-    }
-    /* the transform and the cut that lay the large picture exactly over the frame's own, inside the frame's window */
-    function over(st) {
-      const s0 = W0 * st.k0 / w, c = v => Math.max(0, v / s0).toFixed(2) + 'px', r = (st.round / s0).toFixed(2) + 'px';
-      return { transform: tf(st.X, st.Y, s0),
-        clipPath: `inset(${c(st.R.top - st.Y)} ${c(st.X + w * s0 - st.R.right)} ${c(st.Y + h * s0 - st.R.bottom)} ${c(st.R.left - st.X)} round 0px 0px ${r} ${r})` };
-    }
-    const fade = (el, a, b, ms, delay = 0) => el.animate([{ opacity: a }, { opacity: b }], { duration: ms, delay, easing: 'linear', fill: 'both' });
-
-    function open(host, e) {
-      if (S) return;
-      let z; try { z = JSON.parse(host.dataset.zoom); } catch (err) { return; }
-      const phone = PHONE.matches;
-      if (phone && z.p) z = Object.assign({}, z, z.p);           // the frame shows a phone capture there: that capture is what opens
-      const m = /^(.*\/)([a-z0-9-]+)-(\d+)\.(?:avif|webp)(\?.*)?$/.exec(z.src); if (!m) return;
-      build();
-      const st = seat(host, z), mine = S = { host, z, phone, li: st.li, busy: true, closing: false, backing: false, loading: 0, fail: 0, intro: null,
-        slot: z.layers ? z.layers[st.li] : m[2], url: (sl, wd, f) => `${m[1]}${sl}-${wd}.${f}${m[4] || ''}`, avif: /\.avif(\?|$)/.test(st.img.currentSrc || '') };
-      W0 = z.w; H0 = z.h; hiW = 0; k = 1; pts.clear(); g = null; lastTap = null; wheelT = 0;
-      $('.frame-addr span', dlg).textContent = z.addr || ''; $('.tag', dlg).textContent = z.tag || 'Sample data'; $('.zv-credit', dlg).textContent = z.credit || '';
-      say.classList.remove('is-used');
-      /* until the large file is there: every picture the frame is showing now (the whole screen, and the sharp close-up over it
-         when the camera has landed), each laid on the same place of the large one. The first frame is the frame itself. */
-      pic.textContent = '';
-      const shown = el => { let op = 1; for (let n = el; n && n !== st.view; n = n.parentElement) op *= +getComputedStyle(n).opacity; return op > .9; };
-      $$('img', st.scope).forEach(im => {
-        const r = im.getBoundingClientRect(), src = im.currentSrc || im.src;
-        if (!r.width || !src || !shown(im)) return;
-        const c = new Image(); c.className = 'zv-lo'; c.alt = im === st.img ? im.alt || '' : ''; c.src = src;
-        c.style.cssText = `left:${((r.left - st.X) / (W0 * st.k0) * 100).toFixed(4)}%;top:${((r.top - st.Y) / (H0 * st.k0) * 100).toFixed(4)}%;width:${(r.width / (W0 * st.k0) * 100).toFixed(4)}%`;
-        pic.appendChild(c);
-      });
-      dlg.showModal();
-      dlg.focus({ preventScroll: true });                          // the dialog itself, so no button wears a focus ring before a key is used
-      stops();
-      /* where it opens: at the size that reads, around the spot that was tapped */
-      w = readW; h = w * H0 / W0;
-      const inView = e && e.clientX > 0 && e.target && st.view.contains(e.target);
-      const px = inView ? e.clientX : st.R.left + st.R.width / 2, py = inView ? e.clientY : st.R.top + st.R.height / 2;
-      const u = Math.min(1, Math.max(0, (px - st.X) / (W0 * st.k0))), v = Math.min(1, Math.max(0, (py - st.Y) / (H0 * st.k0)));
-      const [cx, cy] = mid(); [x, y] = clamp(cx - u * w, cy - v * h, w, h);
-      commit();
-      try { history.pushState({ ogz: 1 }, ''); } catch (err) {}
-      dlg.classList.add('is-open');
-      /* it grows out of the frame: it starts exactly over the frame's own picture, cut to the frame's window */
-      const flip = st.seen && !RM, lift = flip ? fade(pic, 0, 1, 90) : null;
-      S.intro = RM ? [fade(back, 0, 1, 160), fade(pic, 0, 1, 160)]
-        : flip ? [fade(back, 0, 1, 560), lift, pic.animate([over(st), { transform: tf(x, y, 1), clipPath: FREE }], { duration: 560, easing: EASE.io, fill: 'both' })]
-        : [fade(back, 0, 1, 320), pic.animate([{ opacity: 0, transform: tf(x + w * .015, y + h * .015, .97) }, { opacity: 1, transform: tf(x, y, 1) }], { duration: 420, easing: EASE.out, fill: 'both' })];
-      /* once the large picture covers the frame's own, the frame is left empty: one picture travels, not a copy beside its source */
-      if (lift) lift.finished.then(() => { if (S === mine && !S.closing) host.classList.add('zv-src'); }, () => {});
-      const arr = S.intro;
-      Promise.all(arr.map(a => a.finished)).then(() => {
-        if (S !== mine || S.closing || S.intro !== arr) return;
-        arr.forEach(a => { if (a.effect.target === pic) a.cancel(); });          // the picture stands in its own styles from here
-        S.intro = null; S.busy = false;
-      }, () => {});
-    }
-
-    function reset() {
-      if (S) S.host.classList.remove('zv-src');
-      S = null; g = null; anim = null; pts.clear(); rolling = false;
-      if (raf) { cancelAnimationFrame(raf); raf = 0; }
-      [pic, back, stage].forEach(el => el.getAnimations().forEach(a => a.cancel()));
-      pic.textContent = ''; dlg.classList.remove('is-open'); stage.classList.remove('is-drag');
-      if (dlg.open) dlg.close();
-    }
-    function close(fromBack) {
-      if (!S || S.closing) return;
-      if (!fromBack) {
-        if (S.backing) return;
-        if (history.state && history.state.ogz) {                        // the Back step that opening added is taken back first
-          const mine = S; S.backing = true;
-          setTimeout(() => { if (S === mine && !S.closing) close(true); }, 350);
-          history.back(); return;
-        }
-      }
-      const mine = S, end = () => { if (S === mine) reset(); };
-      S.closing = S.busy = true; g = null; pts.clear(); stage.classList.remove('is-drag');
-      dlg.classList.remove('is-open');
-      const host = S.host, home = () => host.classList.remove('zv-src');
-      if (S.intro) { const arr = S.intro; S.intro = null; home(); arr.forEach(a => a.reverse()); Promise.all(arr.map(a => a.finished)).then(end, end); return; }   // closed while opening: it runs back
-      halt(); commit();
-      const st = seat(host, S.z), flip = st.seen && !RM && st.li === S.li && PHONE.matches === S.phone;
-      /* the frame gets its own picture back under the large one, just before that one lets go */
-      if (flip) stage.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 390 }).finished.then(home, home); else home();
-      const arr = RM ? [fade(back, 1, 0, 160), fade(pic, 1, 0, 160)]
-        : flip ? [fade(back, 1, 0, 480), fade(pic, 1, 0, 90, 390), pic.animate([{ transform: tf(x, y, 1), clipPath: FREE }, over(st)], { duration: 480, easing: EASE.io, fill: 'both' })]
-        : [fade(back, 1, 0, 300), pic.animate([{ opacity: 1, transform: tf(x, y, 1) }, { opacity: 0, transform: tf(x + w * .015, y + h * .015, .97) }], { duration: 300, easing: EASE.io, fill: 'both' })];
-      Promise.all(arr.map(a => a.finished)).then(end, end);
-    }
-
     hosts.forEach(host => {
       const view = $('.frame-view', host), btn = $('.zoom-btn', host);
-      if (view) view.addEventListener('click', e => open(host, e));
-      if (btn) btn.addEventListener('click', e => { e.preventDefault(); open(host, e); });
+      if (view) view.addEventListener('click', e => OGZoom.open(source(host), e));
+      if (btn) btn.addEventListener('click', e => { e.preventDefault(); OGZoom.open(source(host), e); });
     });
   }
 

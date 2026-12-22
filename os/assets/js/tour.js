@@ -78,7 +78,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     app: $('tour'), main: $('t-main'), stage: $('t-stage'), device: $('t-device'), screen: $('t-screen'), card: $('t-card'),
-    addr: $('t-addr-text'), tag: $('t-tag'), hl: $('t-hl'), under: $('t-under'), credit: $('t-credit'), cap: $('t-cap'),
+    addr: $('t-addr-text'), tag: $('t-tag'), zoom: $('t-zoom'), hl: $('t-hl'), under: $('t-under'), credit: $('t-credit'), cap: $('t-cap'),
     rail: $('t-rail'), auto: $('t-auto'), prev: $('t-prev'), next: $('t-next'), status: $('t-status'), bar: $('t-bar'),
     ctl: $('t-ctl'), hint: $('t-hint'), close: $('t-close'), notes: $('t-notes'), notesClose: $('t-notes-close'), notesX: $('t-notes-x'), notesBody: $('t-notes-body')
   };
@@ -639,6 +639,47 @@
     b.addEventListener('click', openNotes);
     return b;
   }
+  /* The whole screen of a step, enlarged (zoom.js, the viewer the pages use). The small button in the frame's bar opens it; a
+     click on the picture itself stays "next step". What the frame shows is what opens: the picture grows out of the frame,
+     from the very view the camera holds, and goes back into it. While it is open the tour does not listen to keys or the
+     wheel, and autoplay is stopped. Pressed during a move, it opens when the move has landed. */
+  var zoomWant = false;
+  function zoomOpen() { return !!(window.OGZoom && window.OGZoom.isOpen()); }
+  function zoomSource(st) {
+    var sc = D.scenes[st.scene], s = front, shot = s.shot, id = s.shotId, words = wordsOf(sc);
+    var ws = shot.widths.filter(function (w) { return shot.f[w] && shot.f[w][FI]; });
+    if (!ws.length) ws = shot.widths.slice();
+    /* the file that opens: the largest up to 2560 px. A larger one, where the tour has it, comes only when the size shown needs it. */
+    var lo = ws[0], top = ws[ws.length - 1];
+    ws.forEach(function (w) { if (w <= 2560) lo = w; });
+    return {
+      z: { w: shot.w, h: shot.h, ws: top > lo ? [lo, top] : [lo], rd: shot.w < 600 ? 1 : 0, addr: sc.address || '', tag: words.tag, credit: words.under },
+      url: function (w) { return fileUrl(id, shot, w); },
+      seat: function () {
+        var R = els.screen.getBoundingClientRect(), r = s.rect, k0 = R.width / r.w, cs = getComputedStyle(els.screen);
+        return { R: R, X: R.left - r.x * k0, Y: R.top - r.y * k0, k0: k0, seen: R.width > 0 && R.bottom > 0 && R.top < window.innerHeight,
+          round: parseFloat(cs.borderBottomLeftRadius) || 0, roundTop: parseFloat(cs.borderTopLeftRadius) || 0, key: cur + ':' + s.shotId };   // after a resize that gave the step its other picture, it does not fly home
+      },
+      pics: function (t) {
+        return [s.base, s.det].filter(function (im) { return im && im.parentNode; }).map(function (im) {
+          return { src: im.currentSrc || im.src, alt: im === s.base ? im.alt : '', left: t.X + (parseFloat(im.style.left) || 0) * t.k0, top: t.Y + (parseFloat(im.style.top) || 0) * t.k0, width: (parseFloat(im.style.width) || shot.w) * t.k0 };
+        });
+      },
+      inside: function () { return false; },                 // it opens around the middle of the view the camera holds
+      hide: function (on) { els.screen.classList.toggle('zv-src', !!on); }
+    };
+  }
+  function openZoom(e) {
+    if (e) e.stopPropagation();
+    var Z = window.OGZoom, st;
+    if (!Z || Z.isOpen() || notesOpen()) return;
+    stopAuto();
+    if (busy) { zoomWant = true; return; }
+    zoomWant = false; st = steps[cur];
+    if (!st || st.type !== 'beat' || front.step !== st || !front.shot || !front.rect) return;
+    Z.open(zoomSource(st), e);
+  }
+
   /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
   var PHOTO_MIN = 124, PHOTO_MIN_TIGHT = 112;
   /* the words of a card are taller than the room the card has (their own height: a child that is on its way in does not count) */
@@ -926,6 +967,7 @@
   function request(idx, o) {
     idx = clamp(idx, 0, steps.length - 1); o = o || {};
     if (!o.keepAuto) stopAuto();
+    if (!o.fromHistory) zoomWant = false;                    // a new step was asked for: the enlarge that waited for the last one is dropped
     if (busy) {
       if (idx === target) { pending = null; return; }
       pending = { idx: idx, o: o };
@@ -947,6 +989,7 @@
       if (P) keep[photoUrl(P)] = 1;
     });
     for (var u in cache) if (cache.hasOwnProperty(u) && !keep[u]) delete cache[u];
+    if (zoomWant) openZoom();                                // the enlarge button was pressed while this step was on its way
     if (auto.on) queueAuto();
   }
 
@@ -1045,7 +1088,7 @@
      climb again after they had clearly fallen, which is what a new push looks like. Everything else is dropped. */
   var wh = { t: 0, locked: false, lockT: 0, peak: 0, low: 0 };
   function onWheel(e) {
-    if (notesOpen()) return;                                  // the notes dialog scrolls by itself; the tour stays where it is
+    if (notesOpen() || zoomOpen()) return;                    // the notes dialog scrolls by itself, the enlarged screen moves with the wheel; the tour stays where it is
     if (e.ctrlKey) return;                                    // pinch zoom / browser zoom: leave it alone
     var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 600 : 1);
     if (Math.abs(e.deltaX) > Math.abs(dy)) { e.preventDefault(); return; }
@@ -1068,7 +1111,7 @@
     if (a > wh.peak) wh.peak = wh.low = a; else if (a < wh.low) wh.low = a;
   }
   function onKey(e) {
-    if (notesOpen()) return;                                  // the notes dialog has the keys (Escape closes it)
+    if (notesOpen() || zoomOpen()) return;                    // the notes dialog, or the enlarged screen, has the keys (Escape closes it)
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName, k = e.key, d = 0;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1163,6 +1206,10 @@
     els.next.addEventListener('click', function (e) { e.stopPropagation(); stepBy(1); });
     els.auto.addEventListener('click', function (e) { e.stopPropagation(); if (auto.on) stopAuto(); else { startAuto(); if (cur === 0) stepBy(1, { keepAuto: true }); } });
     if (els.close) els.close.addEventListener('click', onClose);
+    if (els.zoom) {
+      /* the viewer needs <dialog> and element.animate (zoom.js asks for the same): without them the button is not shown */
+      if (window.HTMLDialogElement && root.animate) els.zoom.addEventListener('click', openZoom); else els.zoom.hidden = true;
+    }
     if (els.notes) {
       els.notes.addEventListener('cancel', function (e) { e.preventDefault(); closeNotes(); });                  // Escape
       els.notes.addEventListener('click', function (e) { if (e.target === els.notes) closeNotes(); });            // a click beside the sheet

@@ -56,7 +56,7 @@ const ZP = { ws: [1170, 1560], rd: 1.06 };
 const Z = {
   lobby: { slot: "z-lobby", w: 1280, h: 1100, ws: [2560, 3840] },
   newcity: { slot: "z-newcity", w: 1280, h: 910, ws: [2560, 3840] },
-  field: { slot: "z-field-research", w: 1280, h: 800, ws: [2560, 3840], layers: ["z-field-research", "z-field-leads", "z-field-comps", "z-field-investors"], in: [0, 17, 1280], inp: [222.6, 104.5, 608.4] },
+  field: { slot: "z-field-research", w: 1280, h: 800, ws: [2560, 3840], layers: ["z-field-research", "z-field-leads", "z-field-comps", "z-field-investors"], in: [0, 17, 1280], inp: [178, 104.5, 653] },
   followups: { slot: "z-followups", w: 1280, h: 1300, ws: [2560, 3456], p: { slot: "z-followups-p", w: 390, h: 866, ...ZP } },
   workspace: { slot: "z-workspace", w: 1280, h: 1360, ws: [2560, 3456] },
   "inv-buybox": { slot: "z-inv-buybox", w: 1280, h: 800, ws: [2560, 3840], p: { slot: "z-inv-buybox-p", w: 390, h: 1300, ...ZP } },
@@ -195,7 +195,7 @@ const chapter = ({ id, flip, label, h3, body, cam, base, pbase, detail, phone, c
         </div>
       </div>`;
 
-const layer = (name, alt, on) => `<div class="layer${on ? " on" : ""}"${on ? "" : ' aria-hidden="true"'}><picture>${sources(S, `field-${name}-phone`, [700, 1050], "90vw", 'media="(max-width:640px)" width="554" height="590" ')}${sources(S, `field-${name}`, FEAT_W, FEAT_SIZES)}<img src="${S}field-${name}-1280.webp?v=${PV}" alt="${alt}" width="1280" height="736" loading="lazy"></picture></div>`;
+const layer = (name, alt, on) => `<div class="layer${on ? " on" : ""}"${on ? "" : ' aria-hidden="true"'}><picture>${sources(S, `field-${name}-phone`, [700, 1050], "90vw", 'media="(max-width:640px)" width="653" height="648" ')}${sources(S, `field-${name}`, FEAT_W, FEAT_SIZES)}<img src="${S}field-${name}-1280.webp?v=${PV}" alt="${alt}" width="1280" height="736" loading="lazy"></picture></div>`;
 
 /* =====================================================================  MAIN PAGE  */
 const heroW = [1440, 1920, 2880];
@@ -204,6 +204,14 @@ const PHONE_HERO_SIZES = "max(516px, 68vh)";
 /* a hero's 3840 file is optional: named only when tools/place-photos.mjs has written it (it adds or drops the entry in the page by itself too) */
 const has3840 = (slot) => ["avif", "webp"].every((f) => fs.existsSync(path.join(REPO, `os/assets/img/site/photos/${slot}-3840.${f}`)));
 const mainHeroW = has3840("hero") ? [...heroW, 3840] : heroW, repsHeroW = has3840("reps-hero") ? [...heroW, 3840] : heroW;
+/* The film (os/assets/film/): hd = 60 frames a second, sd = 30 frames for phones and small windows, cc = the narration as captions.
+   The length shown on the button is read from the captions' note line, so it cannot drift from the file. */
+const filmFile = (f) => `/os/assets/film/${f}?v=${hash(`os/assets/film/${f}`)}`;
+const FILM = { hd: filmFile("og-os-film-1080p60.mp4"), sd: filmFile("og-os-film-1080p30.mp4"), cc: filmFile("og-os-film.en.vtt") };
+const FILM_LEN = (/\((\d+:\d\d)\)/.exec(fs.readFileSync(path.join(REPO, "os/assets/film/og-os-film.en.vtt"), "utf8")) || [])[1];
+if (!FILM_LEN) throw new Error("os/assets/film/og-os-film.en.vtt: its NOTE line must give the film's length, like (2:55)");
+const FILM_SAY = `${+FILM_LEN.split(":")[0]} minutes ${+FILM_LEN.split(":")[1]} seconds, with sound`;
+const PLAY = `<svg class="film-ic" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.2 1.6v10.8L12.4 7z" fill="currentColor"/></svg>`;
 const index = `${head({
   title: "OG OS · One app to run your wholesale business",
   desc: "OG OS is one app for a wholesale real estate business: leads, calls, deals and buyers in one place. Take the three tours.",
@@ -234,10 +242,13 @@ ${nav(true)}
       <span class="rule e"></span>
       <p class="label e">OG OS <b>· by OG Group Holdings LLC</b></p>
       <h1 class="d-xl e"><span class="line"><span>One app</span></span><span class="line"><span>to run your</span></span><span class="line"><span>wholesale business.</span></span></h1>
-      <p class="lead e">Leads, calls, deals and buyers in one place. Built in Cleveland by a wholesale business, for its own daily work.</p>
-      <div class="cta">
-        <a class="btn btn--gold e" href="#tours">See the three tours ${ARROW}</a>
-        <a class="btn btn--ghost e" href="#join">How to join</a>
+      <p class="lead e">Leads, calls, deals and buyers in one place.</p>
+      <!-- THE FILM is the first thing to press (the owner's decision of 22 Dec 2026). film.js opens it in a dialog; without the
+           script the button is a link to the file. Files: os/assets/film/ (tools/README.md, "The film"). -->
+      <div class="cta cta--film">
+        <a class="btn btn--gold e film-btn" href="${FILM.sd}" data-film='${JSON.stringify(FILM)}' aria-haspopup="dialog"><span class="film-l">${PLAY}Watch the film</span><span class="film-dur" aria-label="${FILM_SAY}">${FILM_LEN}</span></a>
+        <a class="btn btn--ghost e" href="#tours">See the three tours ${ARROW}</a>
+        <a class="link e" href="#join">How to join</a>
       </div>
       <span class="tag tag--in e"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
     </div>
@@ -270,7 +281,7 @@ ${[
   ["sales", "B", "For sales reps", "Sales Workspace tour", "The app lines up your next call and shows the numbers for it. You talk and save the result.", "/os/tour_sales.html", "The My Workspace screen of the Sales Workspace"],
   ["investor", "C", "For investors", "Investor Portal tour", "Say what you buy. See only the deals that fit.", "/os/tour_investor.html", "The buy box screen of the Investor Portal"],
 ].map(([k, letter, who, name, text, href, alt], i) => `        <a class="tour r-card" href="${href}" data-tour="${k}" style="--i:${i}"><div class="tour-in">
-          <div class="tour-shot ph ph--screen" id="t-${k}"><div class="ph-w"><div class="ph-c"><picture>${sources(S, `card-${k}-full`, [720, 1080], "calc(100vw - 76px)", 'media="(max-width:640px)" width="1280" height="800" ')}${sources(S, `card-${k}`, [400, 800, 960, 1440], "(max-width:1000px) 480px, 400px")}<img src="${S}card-${k}-800.webp${ver(S)}" alt="${alt}" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
+          <div class="tour-shot ph ph--screen" id="t-${k}"><div class="ph-w"><div class="ph-c"><picture>${sources(S, `card-${k}-full`, [720, 1080, 1600], "(max-width:640px) calc(100vw - 76px), 532px", 'media="(max-width:1000px)" width="1280" height="800" ')}${sources(S, `card-${k}`, [400, 800, 960, 1440], "400px")}<img src="${S}card-${k}-800.webp${ver(S)}" alt="${alt}" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
           <div class="tour-body"><p class="label"><span class="num">${letter}</span> <b>· ${who}</b></p><h3 class="d-m">${name}</h3><p>${text}</p>
           <span class="tour-go">Start the ${name} ${ARROW}</span>
           <span class="tour-meta" data-tour-meta="${k}">${tourLine(k)}</span></div></div></a>`).join("\n")}
@@ -433,7 +444,9 @@ ${footer(true)}
   "investor": { "screens": ${tourNum("investor", "screens")}, "minutes": ${tourNum("investor", "minutes")} }
 }
 </script>
+<script src="/os/assets/js/zoom.js?v=${hash("os/assets/js/zoom.js")}"></script>
 <script src="/os/assets/js/site.js?v=${hash("os/assets/js/site.js")}"></script>
+<script src="/os/assets/js/film.js?v=${hash("os/assets/js/film.js")}" defer></script>
 </body>
 </html>
 `;
@@ -566,6 +579,7 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
 
 ${footer(false)}
 
+<script src="/os/assets/js/zoom.js?v=${hash("os/assets/js/zoom.js")}"></script>
 <script src="/os/assets/js/site.js?v=${hash("os/assets/js/site.js")}"></script>
 </body>
 </html>
@@ -780,6 +794,7 @@ ${chapter({
 
 ${footer(false)}
 
+<script src="/os/assets/js/zoom.js?v=${hash("os/assets/js/zoom.js")}"></script>
 <script src="/os/assets/js/site.js?v=${hash("os/assets/js/site.js")}"></script>
 </body>
 </html>

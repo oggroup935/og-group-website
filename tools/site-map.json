@@ -208,17 +208,17 @@
       ]
     },
     "field-comps-phone": {
-      "use": "chapter 4c on phones, layer 'comps': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "use": "chapter 4c on phones, layer 'comps': the map only, from x 178 to its right edge (map box 13, 104.5, 818 x 648): the '44134' label whole at the left, the zoom buttons whole at the right, at about 0.54 scale, with the line 'Map data ©2026 Google' inside. CSS expects 653:648 (.layers on phones).",
       "shot": "admin-a/04-field-full-comps",
-      "ratio": "554:590",
+      "ratio": "653:648",
       "widths": [
         700,
         1050
       ],
       "crop": [
-        222.6,
+        178,
         104.5,
-        608.4,
+        653,
         648
       ]
     },
@@ -241,17 +241,17 @@
       ]
     },
     "field-leads-phone": {
-      "use": "chapter 4c on phones, layer 'leads': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "use": "chapter 4c on phones, layer 'leads': the map only, from x 178 to its right edge (map box 13, 104.5, 818 x 648): the '44134' label whole at the left, the zoom buttons whole at the right, at about 0.54 scale, with the line 'Map data ©2026 Google' inside. CSS expects 653:648 (.layers on phones).",
       "shot": "admin-a/04-field-full-leads",
-      "ratio": "554:590",
+      "ratio": "653:648",
       "widths": [
         700,
         1050
       ],
       "crop": [
-        222.6,
+        178,
         104.5,
-        608.4,
+        653,
         648
       ]
     },
@@ -274,17 +274,17 @@
       ]
     },
     "field-investors-phone": {
-      "use": "chapter 4c on phones, layer 'investors': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "use": "chapter 4c on phones, layer 'investors': the map only, from x 178 to its right edge (map box 13, 104.5, 818 x 648): the '44134' label whole at the left, the zoom buttons whole at the right, at about 0.54 scale, with the line 'Map data ©2026 Google' inside. CSS expects 653:648 (.layers on phones).",
       "shot": "admin-a/04-field-full-all",
-      "ratio": "554:590",
+      "ratio": "653:648",
       "widths": [
         700,
         1050
       ],
       "crop": [
-        222.6,
+        178,
         104.5,
-        608.4,
+        653,
         648
       ]
     },
@@ -307,17 +307,17 @@
       ]
     },
     "field-research-phone": {
-      "use": "chapter 4c on phones, layer 'research': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "use": "chapter 4c on phones, layer 'research': the map only, from x 178 to its right edge (map box 13, 104.5, 818 x 648): the '44134' label whole at the left, the zoom buttons whole at the right, at about 0.54 scale, with the line 'Map data ©2026 Google' inside. CSS expects 653:648 (.layers on phones).",
       "shot": "admin-a/04-field-full-research",
-      "ratio": "554:590",
+      "ratio": "653:648",
       "widths": [
         700,
         1050
       ],
       "crop": [
-        222.6,
+        178,
         104.5,
-        608.4,
+        653,
         648
       ]
     },
@@ -449,25 +449,25 @@
       "widths": [780, 1170]
     },
     "card-admin-full": {
-      "use": "tour card A on PHONES: the whole Leads Center screen. A phone card is too narrow for the half-scale crop, which was cut at its right edge there.",
+      "use": "tour card A on PHONES AND TABLETS (one column, up to 1000 px): the whole Leads Center screen. The half-scale crop was cut at its right edge there. 1600 = a 532 px card on a 3x screen.",
       "shot": "admin-a/03-leads-center",
       "crop": [0, 0, 1280, 800],
       "ratio": "16:10",
-      "widths": [720, 1080]
+      "widths": [720, 1080, 1600]
     },
     "card-sales-full": {
-      "use": "tour card B on PHONES: the whole My Workspace screen",
+      "use": "tour card B on PHONES AND TABLETS: the whole My Workspace screen",
       "shot": "sales/01-workspace",
       "crop": [0, 0, 1280, 800],
       "ratio": "16:10",
-      "widths": [720, 1080]
+      "widths": [720, 1080, 1600]
     },
     "card-investor-full": {
-      "use": "tour card C on PHONES: the whole buy box screen (no map on it)",
+      "use": "tour card C on PHONES AND TABLETS: the whole buy box screen (no map on it)",
       "shot": "investors/02-buybox",
       "crop": [0, 0, 1280, 800],
       "ratio": "16:10",
-      "widths": [720, 1080]
+      "widths": [720, 1080, 1600]
     },
     "z-lobby": {
       "use": "ENLARGED VIEW (site.js zoomViewer; the frames' data-zoom in the pages): the whole Lobby capture. A visitor opens it by tapping or clicking the lit window or the Lobby chapter. These z-* files are loaded only then. skipWebp: the largest width is AVIF only (a browser without AVIF stops at the first width).",

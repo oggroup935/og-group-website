@@ -38,7 +38,8 @@ const viewer = (page) => page.evaluate(() => {
   return { open: true, x: r.left, y: r.top, w: r.width, h: r.height, layout: parseFloat(p.style.width), y0: scrollY, vw: innerWidth, vh: innerHeight,
     file: hi ? hi.currentSrc.split("/").pop().split("?")[0] : "", px: hi ? hi.naturalWidth : 0, shown: hi ? hi.classList.contains("is-in") : false,
     top: dg.querySelector(".zv-top").getBoundingClientRect().bottom, bot: dg.querySelector(".zv-bot").getBoundingClientRect().top,
-    addr: dg.querySelector(".zv-top .frame-addr").textContent.trim(), tag: dg.querySelector(".zv-top .tag").textContent.trim() };
+    addr: dg.querySelector(".zv-top .zv-addr").textContent.trim(), tag: dg.querySelector(".zv-top .zv-tag").textContent.trim(),
+    cut: ((a) => a.scrollWidth > a.clientWidth + 1)(dg.querySelector(".zv-top .zv-addr span")) };
 });
 const center = async (page, id) => { await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (innerHeight - r.height) / 2), behavior: "instant" }); }, id); };
 const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[data-zoom]")].map((f) => ({ id: f.id, z: JSON.parse(f.dataset.zoom) })));
@@ -110,7 +111,8 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
         const before = view.iw / (own ? 390 : (f.z.inp ? f.z.inp[2] : (f.z.in ? f.z.in[2] : f.z.w))), now = v.w / z.w;
         ok(now >= Math.min(before, own ? 0.99 : 0.78) - 0.005 && v.w >= vw - 21, `${name}: the screen is shown at ${now.toFixed(2)} of its size (the frame showed ${before.toFixed(2)})`);
         ok(v.y <= v.top + 10.5 + Math.max(0, (v.bot - v.top - v.h) / 2) && v.y + v.h >= v.bot - 10.5 - Math.max(0, (v.bot - v.top - v.h) / 2), `${name}: the picture fills the space between the two bars or stands in its middle (${v.y.toFixed(0)} to ${(v.y + v.h).toFixed(0)} between ${v.top.toFixed(0)} and ${v.bot.toFixed(0)})`);
-        ok(v.addr === f.z.addr && /sample data/i.test(v.tag), `${name}: the bar names the screen (${v.addr}) and says "${v.tag}"`);
+        /* the whole address, or its host alone where the bar has no room for all of it: never cut with dots */
+        ok((v.addr === f.z.addr || v.addr === f.z.addr.split("/")[0]) && !v.cut && /sample data/i.test(v.tag), `${name}: the bar names the screen (${v.addr}${v.cut ? ", CUT" : ""}) and says "${v.tag}"`);
         await page.screenshot({ path: `${OUT}/${vw}x${vh}-${f.id}.jpg`, type: "jpeg", quality: 80 });
         /* one finger */
         const cx = vw / 2, cy = (v.top + v.bot) / 2;
