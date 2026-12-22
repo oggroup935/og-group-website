@@ -50,22 +50,6 @@
         2360
       ]
     },
-    "window-phone": {
-      "use": "the lit window on phones: top left of the Lobby, shown at 0.6 scale (456 CSS px wide)",
-      "shot": "admin-a/01-lobby-goals",
-      "crop": [
-        0,
-        0,
-        760,
-        800
-      ],
-      "ratio": "760:800",
-      "widths": [
-        456,
-        912,
-        1368
-      ]
-    },
     "card-admin": {
       "use": "tour card A: top left of the Leads Center at half scale (400 CSS px), 0.6 scale on phones",
       "shot": "admin-a/03-leads-center",
@@ -366,21 +350,6 @@
         1520
       ]
     },
-    "followups-call-phone": {
-      "use": "chapter 4d sharp crop on phones: one callback card, whole in height (the note's lines still run past the right edge: a phone-wide capture of this screen would be the full answer). Same numbers as data-cam 'phone'.",
-      "shot": "admin-a/07-follow-ups",
-      "crop": [
-        244,
-        630,
-        400,
-        250
-      ],
-      "ratio": "16:10",
-      "widths": [
-        720,
-        1080
-      ]
-    },
     "reps-workspace": {
       "use": "sales rep page, 'Where you work': the Sales Workspace home screen. Frame widths stepped in CSS (960, 800, 640).",
       "shot": "sales/01-workspace",
@@ -400,22 +369,6 @@
         1920
       ]
     },
-    "reps-workspace-phone": {
-      "use": "the same on phones: top left at 0.6 scale (456 CSS px wide)",
-      "shot": "sales/01-workspace",
-      "crop": [
-        0,
-        0,
-        760,
-        800
-      ],
-      "ratio": "760:800",
-      "widths": [
-        456,
-        912,
-        1368
-      ]
-    },
     "inv-buybox": {
       "use": "investor page, step 1 base picture: the My Buy Box screen of the portal (1280 x 800).",
       "shot": "investors/02-buybox",
@@ -427,13 +380,6 @@
       "crop": [140, 78, 1000, 625],
       "ratio": "16:10",
       "widths": [640, 760, 1040, 1280, 1520]
-    },
-    "inv-buybox-form-phone": {
-      "use": "investor page, step 1 sharp crop on phones: the first rows of the left column (fields run past the right edge). Same numbers as data-cam 'phone'.",
-      "shot": "investors/02-buybox",
-      "crop": [150, 140, 400, 250],
-      "ratio": "16:10",
-      "widths": [720, 1080]
     },
     "inv-deals": {
       "use": "investor page, step 2 base picture: the My Deals screen (1280 x 800). The map runs past the bottom of the window, so its credit is printed under the frame.",
@@ -466,13 +412,6 @@
       "ratio": "16:10",
       "widths": [640, 760, 1040, 1280, 1520]
     },
-    "inv-research-numbers-phone": {
-      "use": "investor page, step 3 sharp crop on phones: the photo strip, price and ARV. Same numbers as data-cam 'phone'.",
-      "shot": "investors/05-research-top",
-      "crop": [146, 566, 400, 250],
-      "ratio": "16:10",
-      "widths": [720, 1080]
-    },
     "inv-reserve": {
       "use": "investor page, step 4 base picture: the deal page in a 900 px window, taken tall (900 x 1000): the sold comps on the map above, the reserve panel below. In this narrower window the panel's long lines wrap, so the close-up holds them whole. The map's own credit line is in the picture.",
       "shot": "investors/07-reserve-open-n900t",
@@ -490,6 +429,66 @@
       "shot": "investors/07-reserve-open-phone",
       "crop": [0, 256, 390, 523],
       "widths": [720, 1080]
-    }
+    },
+    "followups-pbase": {
+      "use": "main page, Follow-Ups chapter on PHONES: a base picture of its own, from the phone capture of the same screen (390 px wide): the app's top bar and Dolores Whitcomb's card whole, every line wrapped. Camera framings: data-cam 'p' of the chapter (the frame is 390:438 there).",
+      "shot": "admin-a/07-follow-ups-phone",
+      "crop": [0, 0, 390, 506],
+      "widths": [780, 1170]
+    },
+    "inv-buybox-pbase": {
+      "use": "investor page, step 1 on PHONES: the phone capture of the buy box form (390 px wide), from the card's top down to the price range. Camera framings: data-cam 'p' (frame 390:438).",
+      "shot": "investors/02-buybox-phone",
+      "crop": [0, 72, 390, 594],
+      "widths": [780, 1170]
+    },
+    "inv-research-pbase": {
+      "use": "investor page, step 3 on PHONES: the phone capture of the deal research page (390 px wide), from its top down to the price and the ARV. Camera framings: data-cam 'p' (frame 390:438).",
+      "shot": "investors/05-research-phone",
+      "crop": [0, 0, 390, 812],
+      "widths": [780, 1170]
+    },
+    "card-admin-full": {
+      "use": "tour card A on PHONES: the whole Leads Center screen. A phone card is too narrow for the half-scale crop, which was cut at its right edge there.",
+      "shot": "admin-a/03-leads-center",
+      "crop": [0, 0, 1280, 800],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "card-sales-full": {
+      "use": "tour card B on PHONES: the whole My Workspace screen",
+      "shot": "sales/01-workspace",
+      "crop": [0, 0, 1280, 800],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "card-investor-full": {
+      "use": "tour card C on PHONES: the whole buy box screen (no map on it)",
+      "shot": "investors/02-buybox",
+      "crop": [0, 0, 1280, 800],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "z-lobby": {
+      "use": "ENLARGED VIEW (site.js zoomViewer; the frames' data-zoom in the pages): the whole Lobby capture. A visitor opens it by tapping or clicking the lit window or the Lobby chapter. These z-* files are loaded only then. skipWebp: the largest width is AVIF only (a browser without AVIF stops at the first width).",
+      "shot": "admin-a/01-lobby-goals",
+      "widths": [2560, 3840],
+      "skipWebp": [3840]
+    },
+    "z-newcity": { "use": "enlarged view: the Open a new city screen during a run, whole", "shot": "admin-b/07-newcity-midrun", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-field-research": { "use": "enlarged view: the Field Intel screen, research layer, whole (the map's credit line is in the picture)", "shot": "admin-a/04-field-full-research", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-field-leads": { "use": "enlarged view: Field Intel with the leads added", "shot": "admin-a/04-field-full-leads", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-field-comps": { "use": "enlarged view: Field Intel with the sold comps added", "shot": "admin-a/04-field-full-comps", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-field-investors": { "use": "enlarged view: Field Intel with every layer on", "shot": "admin-a/04-field-full-all", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-followups": { "use": "enlarged view: the Team Follow-Ups screen, whole (1280 x 1300: the largest file is 3456 wide to stay near 12 megapixels)", "shot": "admin-a/07-follow-ups", "widths": [2560, 3456], "skipWebp": [3456] },
+    "z-workspace": { "use": "enlarged view (sales rep page): the My Workspace screen, whole (1280 x 1360)", "shot": "sales/01-workspace", "widths": [2560, 3456], "skipWebp": [3456] },
+    "z-inv-buybox": { "use": "enlarged view (investor page): the buy box screen, whole", "shot": "investors/02-buybox", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-inv-deals": { "use": "enlarged view (investor page): the My Deals screen, whole. The map's credit is printed in the viewer.", "shot": "investors/03-my-deals", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-inv-research": { "use": "enlarged view (investor page): the deal research page, whole (1280 x 1060)", "shot": "investors/05-research-top", "widths": [2560, 3840], "skipWebp": [3840] },
+    "z-inv-reserve": { "use": "enlarged view (investor page): the deal page in a 900 px window, whole (900 x 1000)", "shot": "investors/07-reserve-open-n900t", "widths": [1800, 2700], "skipWebp": [2700] },
+    "z-followups-p": { "use": "enlarged view on PHONES, where the Follow-Ups chapter shows the phone capture (followups-pbase): that same capture from its top down to the end of the second card (390 x 866: cut in the gap between two cards). The viewer always opens the picture that was tapped (data-zoom 'p').", "shot": "admin-a/07-follow-ups-phone", "crop": [0, 0, 390, 866], "widths": [1170, 1560], "skipWebp": [1560] },
+    "z-inv-buybox-p": { "use": "enlarged view on phones (investor page): the phone capture of the buy box form, the whole card down to its Save button (390 x 1300; the same origin as inv-buybox-pbase)", "shot": "investors/02-buybox-phone", "crop": [0, 72, 390, 1300], "widths": [1170, 1560], "skipWebp": [1560] },
+    "z-inv-research-p": { "use": "enlarged view on phones (investor page): the phone capture of the deal research page from its top down to the price and the ARV (390 x 812: cut in the gap under that row)", "shot": "investors/05-research-phone", "crop": [0, 0, 390, 812], "widths": [1170, 1560], "skipWebp": [1560] },
+    "z-inv-reserve-p": { "use": "enlarged view on phones (investor page): the phone capture of the deal page from just under the map: the sold comps, the reserve panel and the two buttons (390 x 802; inv-reserve-pbase is its part from y 214). No map in this picture.", "shot": "investors/07-reserve-open-phone", "crop": [0, 42, 390, 802], "widths": [1170, 1560], "skipWebp": [1560] }
   }
 }

@@ -435,6 +435,53 @@ fieldset.field{border:0;padding:0;min-width:0}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 
+/* ---------- the enlarged view: a screen frame opens its whole capture, large (site.js zoomViewer; data-zoom in the pages)
+   The button in the frame's bar is a plain link to the picture file when there is no JavaScript. */
+.zoom-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border:1px solid var(--line-gold);border-radius:var(--r-1);color:var(--gold-300);
+  transition:background-color var(--dur-1) linear,color var(--dur-1) linear}
+.zoom-btn::after{content:"";position:absolute;inset:-10px -8px}   /* a finger-sized target around the small mark */
+.zoom-btn svg{width:10px;height:10px}
+@media (hover:hover){
+  .zoom-btn:hover{background:var(--gold-300);color:var(--night-900)}
+  .can-zoom [data-zoom]:has(.frame-view:hover) .zoom-btn{background:var(--gold-300);color:var(--night-900)}   /* the mark lights up while the pointer is on the picture */
+}
+.can-zoom [data-zoom] .frame-view{cursor:zoom-in}
+.zv-src .frame-view{background:var(--night-800)}   /* while its picture is out, enlarged, the frame stands empty */
+.zv-src .frame-view>*{visibility:hidden}
+.zoom-hint{display:none;align-items:center;gap:8px;flex:1 1 100%;font:600 10px/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300)}
+.zoom-hint svg{width:11px;height:11px;flex:none}
+.feat-shot .zoom-hint{position:relative;margin-top:12px}
+@media (max-width:720px),(hover:none){.can-zoom .zoom-hint{display:flex}}
+.zv{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--mist-50);overflow:hidden;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain;outline:0}
+.zv::backdrop{background:transparent}
+.zv-back{position:absolute;inset:0;background:var(--night-950);opacity:0}
+.zv-stage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+.zv-stage.is-drag{cursor:grabbing}
+.zv-pic{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;border-radius:10px;overflow:hidden;background:#E4E6EA;box-shadow:0 0 0 1px rgba(242,238,228,.08),0 40px 90px -40px rgba(0,0,0,.8)}
+.zv-pic img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-drag:none}   /* the first one (.zv-lo) is the frame's own picture, placed by site.js on the part it shows */
+.zv-pic .zv-hi{height:100%;opacity:0;transition:opacity 220ms linear}
+.zv-pic .zv-hi.is-in{opacity:1}
+.zv-top,.zv-bot{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;background:var(--night-900);opacity:0;pointer-events:none;transition:opacity var(--dur-1) linear}
+.zv-top{top:0;padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line-night)}
+.zv-bot{bottom:0;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid var(--line-night)}
+.zv.is-open .zv-top,.zv.is-open .zv-bot{opacity:1;transition:opacity 240ms linear 320ms}   /* the two bars come in when the page behind has gone dark, and leave first */
+.zv.is-open .zv-top>*,.zv.is-open .zv-bot>*{pointer-events:auto}
+.zv-top .frame-addr{flex:0 1 auto;margin:0;justify-content:flex-start}
+.zv-top .tag{flex:none;background:transparent;border-color:var(--line-gold);color:var(--gold-300);padding:5px 7px 4px;font-size:10px}
+.zv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line-night-strong);background:var(--night-800);color:var(--mist-50);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color var(--dur-1) linear,color var(--dur-1) linear}
+.zv-btn svg{width:14px;height:14px}
+.zv-btn:disabled{opacity:.38;cursor:default}
+@media (hover:hover){.zv-btn:not(:disabled):hover{border-color:var(--gold-300);color:var(--gold-200)}}
+.zv-btn:focus-visible,.zoom-btn:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
+.zv-x{margin-left:auto}
+.zv-say{flex:1 1 auto;min-width:0;font:600 10px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist-300);transition:opacity var(--dur-3) linear}
+.zv-say.is-used{opacity:0}
+.zv-credit{flex:none;font:600 10px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist-400)}
+.zv-say .m-touch{display:none}
+@media (hover:none){.zv-say .m-touch{display:inline} .zv-say .m-mouse{display:none}}
+
 /* ---------- phone and tablet */
 @media (max-width:1000px){
   .nav-links .link{display:none}
@@ -449,10 +496,8 @@ fieldset.field{border:0;padding:0;min-width:0}
   .again .label{flex-basis:100%}
 }
 @media (max-width:720px){
-  /* the lit window and the rep page screen on phones: a readable crop at 0.6 scale, anchored top left */
+  /* the lit window and the rep page screen on phones: the whole screen, as the tours show it. A tap opens it large (site.js zoomViewer). */
   .window .frame,.note,.work-shot,.work .under{width:100%}
-  .window .frame-view,.work-shot .frame-view{aspect-ratio:1/1.05}
-  .window .frame-view img,.work-shot .frame-view img{width:max(456px,100%);max-width:none}
 }
 @media (max-width:640px){
   :root{--nav-h:64px;--peek:64px;--rise-screen:40px}
@@ -478,6 +523,9 @@ fieldset.field{border:0;padding:0;min-width:0}
   .field-row{grid-template-columns:1fr}
   .tg{flex:1 1 calc(50% - var(--s-2));justify-content:flex-start}
   .frame-view.layers{aspect-ratio:554/590}   /* phones show only the map itself (slots field-*-phone), with its credit line */
+  .frame-view[style*="--p-ar"]{aspect-ratio:var(--p-ar)}   /* a chapter with a phone capture as its base picture: a taller frame, so the feature stands whole */
+  .tour-shot img{width:100%}                 /* the whole screen (slots card-*-full): a phone card is too narrow for the half-scale crop */
+  .zoom-btn{width:26px;height:22px}
   .foot-base{flex-direction:column}
 }
 /* ---------- main hero: the house and the words never share a spot
