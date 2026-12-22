@@ -28,6 +28,8 @@ const SIZES = (arg("--sizes", "") || [
   "1920x950,1920x1080,1920x1200,2048x1152,2560x1300,2560x1440,3440x1440,3840x2160",
   // tablets on their side, small or squarish windows
   "1024x650,1024x768,1112x834,1180x750,1180x820,1366x1024,1000x800,1100x860,1024x500,1536x650",
+  // the same, where the film row takes two or three rows (site.css, "main hero"): tablets as their browsers show them, small windows
+  "1024x704,1080x810,1133x744,1194x834,1024x850,1000x760,940x600,900x680,800x600",
   // tablets upright, half-screen windows, upright monitors
   "820x1180,768x1024,834x1194,810x1080,744x1133,1024x1366,800x1280,912x1368,960x950,1280x1300,720x790,900x900,1000x900,1000x1000,800x800,900x850,850x700,700x700,650x900,700x500,1080x1920,1440x2560",
   // phones on their side

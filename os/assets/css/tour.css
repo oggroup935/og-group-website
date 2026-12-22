@@ -182,6 +182,8 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 .t-addr { flex: 0 1 380px; min-width: 0; height: var(--frame-addr-h); padding: 0 12px; border-radius: var(--frame-addr-radius); background: var(--frame-addr-bg); display: flex; align-items: center; justify-content: center; gap: 7px; font: var(--frame-addr-font); letter-spacing: .03em; color: var(--frame-addr-color); white-space: nowrap; overflow: hidden; }
 .t-addr svg { width: 9px; height: 10px; flex: none; opacity: .7; }
 .t-addr span { overflow: hidden; text-overflow: ellipsis; }
+.t-addr[hidden] { display: none; }      /* a bar too narrow even for the site's name goes without the address (tour.js addrOf) */
+.t-addr[hidden] + .t-tagbox { margin-left: auto; }      /* and its tag stays at the right */
 .t-tagbox { flex: 1 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .t-tag { display: inline-block; flex: none; padding: var(--tag-pad); border: 1px solid var(--tag-border); border-radius: var(--tag-radius); color: var(--tag-color); font: var(--tag-font); letter-spacing: var(--tag-tracking); text-transform: uppercase; white-space: nowrap; }
 .t-screen { position: absolute; overflow: hidden; background: var(--frame-screen-bg); border-radius: 0 0 var(--frame-radius) var(--frame-radius); }

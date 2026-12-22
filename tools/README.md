@@ -421,7 +421,7 @@ node tools/check/tour-shot.cjs --url http://localhost:4480/os/tour_admin.html --
 node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/smooth [--mobile]     # every step change at quarter speed, a frame per 100 ms; flags jumps
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
-node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
+node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 74 window sizes: is the house clear of the words?
 node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
 node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
 node tools/check/tour-phone-edges.mjs --all                                              # every phone close-up, read on the masters: fails when a word is cut at an edge of the view (no browser)
@@ -719,9 +719,32 @@ picture stands now), `pics(seat)` (the pictures the frame shows, which stand in 
 
 What the viewer does by itself: the first file comes first and a larger one only when the size shown has more device
 pixels than it holds; a thin gold line under the top bar when a file takes more than 450 ms; an address that has no
-room in the bar shows its host alone (never cut with dots); the bars come when the dark backdrop is whole and go
+room in the bar shows its host alone (never cut with dots, see below); the bars come when the dark backdrop is whole and go
 before it goes; on a tablet (the whole screen fits at 0.6 of its real size or more) it opens whole; slim bars on a
 phone held the wide way; with a map credit the narrow lower bar shows the credit, not the hint.
+
+**The address in a bar is never cut with dots.** Three bars show where a screen lives: the frame's bar on a page
+(`site.js`, `fitBars()`), the frame's bar in a tour (`tour.js`, `addrOf()`), and the viewer's top bar (`zoom.js`,
+`fitAddr()`). All three follow one rule: the whole address; where it has no room beside the tag, the site's name alone
+(`ogdeals.company`); where even that has no room, no address (the pill is left out with `hidden`, the tag stays whole
+at the right). The tag is never shortened. In practice only a bar with the long tag "Sample data · AI images" goes
+without an address, and only on a phone under about 400 px wide.
+The fit is measured in fractions of a pixel: the width the words get (`getComputedStyle(span).width`) against the
+width they need when nothing shrinks them (the same, with `flex: none` for that one read). Do not go back to
+`scrollWidth` and `clientWidth`: they are whole numbers, so an address one pixel too long counted as a fit and the
+browser cut it ("ogdeals.company/admin/disqualifi…" in the Admin tour on a phone, found 22.12 in a walk sheet). In a
+tour the address is measured beside the tag it will stand next to, also while the old tag is still fading out.
+Without the script a page's bar falls back to its style, which shortens the address with dots.
+`tools/check/bar-fit.cjs` is the same measure for the checks: `phone-pages.cjs` (every page frame and every viewer
+bar), `tour-zoom.cjs`, and `tour-walk.cjs`, which marks a step `ADDR-CUT` (cut) or `ADDR-SHORT` (the bar has room for
+more than it shows).
+
+**The chapter line of a tour is never cut with dots either** (`tour.js`, `fitChapter()`). On a phone, and in a tight
+desktop window, the count and the chapter share one line ("03 / 12  Chapter 2 · Look before you pay"). Up to 22.12
+that line ended in dots where it had no room: every step on a phone 360 px wide, the first chapter of the Investor
+tour up to 390 px. Now a line without room shows the chapter's name alone ("Look before you pay"); the count stays.
+Same measure as the bars. `tour-walk.cjs` marks a step `CHAPTER-CUT` when the line is cut, and prints on how many
+steps the name stands alone (430 px wide: none).
 
 **One more width for tour screens: 3840 px, AVIF only** (`SETTINGS.zoomPx` in `encode-shots.mjs`). On a phone a desktop
 screen opens at 0.8 of its real size, 1024 CSS px. On a phone with 3 device px per CSS px that is 3072 px, more than
@@ -770,6 +793,15 @@ the headline's last line stays clear of the porch roof); on a short phone (up to
 browser's bars) the band is 274 px, the gold line is left out and the steps are tighter. Still "to look at" there:
 windows that are wide and short at once (850 x 700, 700 x 500, a phone held the wide way): the photo band fills the
 first view and the film button is one scroll down.
+
+**The film row beside the house.** Side by side, the film button, the tours button and the link to the join section in
+one row are about 530 px wide, and in a window narrower than 1240 px that row reached the porch (a tablet held the wide way:
+the link stood on the porch post). The row is now kept too narrow for all three there (`site.css`, "main hero"):
+from 1024 px the two buttons with the link under them; narrower, or nearly square up to 1100 px, the two buttons one
+under the other, equally wide, with the link last; narrower and short as well (up to 760 px high), the film button in the
+first row, the tours button and the link in the second. Stacked, the row is as everywhere. `hero-fit.cjs` has nine sizes
+for it. One size stays "to look at": at 800 x 600 the photo's tag ends over the dark bushes at the house's lower left
+(the outline counts them), not over the house.
 
 ### Checks
 

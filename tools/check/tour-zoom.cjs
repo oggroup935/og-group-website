@@ -18,6 +18,7 @@
  */
 const { chromium } = require("playwright");
 const fs = require("fs");
+const { BAR_FIT } = require("./bar-fit.cjs");
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const OUT = args[0] && !args[0].startsWith("--") ? args[0] : "/tmp/og-tour-zoom";
@@ -38,19 +39,20 @@ const go = async (page, i) => { await page.evaluate((i) => window.OGTour.go(i, {
 const frame = (page) => page.evaluate(() => {
   const R = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; };
   const $ = (id) => document.getElementById(id), z = $("t-zoom"), a = $("t-addr-text"), s = window.OGTour.state();
+  const D = window.__td || (window.__td = JSON.parse($("tour-data").textContent)), st = window.OGTour.steps[s.cur], full = st && st.type === "beat" ? D.scenes[st.scene].address || "" : "";
   const slot = [...document.querySelectorAll(".t-slot")].find((e) => getComputedStyle(e).visibility === "visible" && +getComputedStyle(e).opacity > 0.5);
   const img = slot && slot.querySelector(".t-pic");
   return { cur: s.cur, busy: s.busy, kind: $("t-device").getAttribute("data-frame"), dev: R($("t-device")), scr: R($("t-screen")), zoom: R(z), zoomShown: !!z && !z.hidden && getComputedStyle(z).display !== "none" && getComputedStyle($("t-device")).visibility === "visible",
-    tag: R($("t-tag")), addr: R(a.parentElement), addrText: a.textContent, addrCut: a.scrollWidth > a.clientWidth + 1, src: $("t-screen").classList.contains("zv-src"),
+    tag: R($("t-tag")), addr: R(a.parentElement), bar: window.__barFit(a.parentElement, full), src: $("t-screen").classList.contains("zv-src"),
     file: img ? (img.currentSrc || img.src).split("/").pop() : "", rect: s.rect, url: location.href, auto: $("t-auto").getAttribute("aria-pressed"), vw: innerWidth, vh: innerHeight };
 });
-const viewer = (page) => page.evaluate(() => {
+const viewer = (page, full = "") => page.evaluate((full) => {
   const dg = document.querySelector("dialog.zv"); if (!dg || !dg.open) return { open: false };
-  const p = dg.querySelector(".zv-pic"), r = p.getBoundingClientRect(), hi = [...p.querySelectorAll(".zv-hi")].pop(), a = dg.querySelector(".zv-top .zv-addr span");
+  const p = dg.querySelector(".zv-pic"), r = p.getBoundingClientRect(), hi = [...p.querySelectorAll(".zv-hi")].pop();
   return { open: true, x: r.left, y: r.top, w: r.width, h: r.height, file: hi ? hi.currentSrc.split("/").pop() : "", px: hi ? hi.naturalWidth : 0, shown: hi ? hi.classList.contains("is-in") : false,
     top: dg.querySelector(".zv-top").getBoundingClientRect().bottom, bot: dg.querySelector(".zv-bot").getBoundingClientRect().top,
-    addr: a.textContent.trim(), cut: a.scrollWidth > a.clientWidth + 1, tag: dg.querySelector(".zv-top .zv-tag").textContent.trim(), credit: dg.querySelector(".zv-credit").textContent.trim() };
-});
+    bar: window.__barFit(dg.querySelector(".zv-top .zv-addr"), full), tag: dg.querySelector(".zv-top .zv-tag").textContent.trim(), credit: dg.querySelector(".zv-credit").textContent.trim() };
+}, full);
 
 (async () => {
   const browser = await chromium.launch();
@@ -59,6 +61,7 @@ const viewer = (page) => page.evaluate(() => {
     const phone = vw < 700;
     const dpr = phone ? DPR : 1;
     const ctx = await browser.newContext(phone ? { viewport: { width: vw, height: vh }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, userAgent: UA } : { viewport: { width: vw, height: vh } });
+    await ctx.addInitScript(BAR_FIT);
     const press = async (page, sel) => { if (phone) await page.locator(sel).tap(); else await page.locator(sel).click(); };
     for (const tour of TOURS) {
       const page = await ctx.newPage();
@@ -86,22 +89,22 @@ const viewer = (page) => page.evaluate(() => {
         const inBar = f.kind === "phone" ? f.zoom.y >= f.scr.b - 1 && f.zoom.b <= f.dev.b + 1 : f.zoom.b <= f.scr.y + 1 && f.zoom.y >= f.dev.y - 1;
         ok(inBar && f.zoom.x >= f.dev.x && f.zoom.r <= f.dev.r + 0.5, `${name}: the button stands whole in the frame's bar (${f.zoom.x.toFixed(0)}, ${f.zoom.y.toFixed(0)}, ${f.zoom.w.toFixed(0)} x ${f.zoom.h.toFixed(0)})`);
         ok(f.tag.r <= f.zoom.x - 4 && (f.kind === "phone" || f.addr.r <= f.tag.x - 4), `${name}: address, tag and button stand beside each other (address to ${f.addr.r.toFixed(0)}, tag ${f.tag.x.toFixed(0)} to ${f.tag.r.toFixed(0)}, button from ${f.zoom.x.toFixed(0)})`);
-        ok(!f.addrCut && f.addrText.length > 3, `${name}: the address is not cut (${f.addrText})`);
+        ok(f.bar.ok && f.bar.text.length > 3, `${name}: the address stands whole, or as the site's name alone, and is not cut (shows "${f.bar.text}"${f.bar.cut ? ", CUT" : ""}; room for "${f.bar.want}")`);
         /* 2. it opens */
         const id = f.file.replace(/-\d+\.[0-9a-f]+\.(avif|jpg)$/, ""), shot = data.shots[id];
         const before = f.scr.w / f.rect.w;                       // screen px per layout px, as the step shows the picture
         await press(page, "#t-zoom"); await page.waitForTimeout(1700);
-        let v = await viewer(page);
+        let v = await viewer(page, s.address);
         if (!ok(v.open, `${name}: the button opens the enlarged view`)) continue;
         /* the file holds the device pixels of the size shown, or it is the largest there is (the larger file follows the first one) */
         const top = shot.widths[shot.widths.length - 1], enough = (q) => q.shown && q.px >= Math.min(q.w * dpr / 1.05, top) - 1;
-        for (let i = 0; i < 30 && !enough(v); i++) { await page.waitForTimeout(200); v = await viewer(page); }
+        for (let i = 0; i < 30 && !enough(v); i++) { await page.waitForTimeout(200); v = await viewer(page, s.address); }
         ok(v.file.startsWith(id + "-") && v.shown && v.px >= Math.min(2560, top) * 0.7, `${name}: it opens the picture the step shows, sharp (${v.file}, ${v.px} px; the step shows ${f.file})`);
         ok(enough(v), `${name}: the file holds the pixels of the size shown (${v.px} px for ${v.w.toFixed(0)} CSS px at ${dpr}x; the largest file is ${top} px)`);
         const whole = v.w <= f.vw - 19 && v.h <= v.bot - v.top - 19;
         ok(whole || v.w / shot.w >= Math.min(before, phone ? 0.6 : 0.9) - 0.01, `${name}: the screen is shown ${whole ? "whole" : "large"} (${(v.w / shot.w).toFixed(2)} of its size; the step showed ${before.toFixed(2)})`);
         ok(v.w >= Math.min(f.vw - 21, shot.w * 0.6) && v.x <= 10.5 + Math.max(0, (f.vw - v.w) / 2) && v.y >= v.top - 0.5 + (v.h > v.bot - v.top ? -1e4 : 0), `${name}: it uses the screen (${v.w.toFixed(0)} x ${v.h.toFixed(0)} px at ${v.x.toFixed(0)}, ${v.y.toFixed(0)})`);
-        ok((v.addr === s.address || v.addr === s.address.split("/")[0]) && !v.cut && /^sample data/i.test(v.tag), `${name}: its bar names the screen (${v.addr}) and says "${v.tag}"`);
+        ok(v.bar.ok && v.bar.text.length > 3 && /^sample data/i.test(v.tag), `${name}: its bar names the screen, not cut (shows "${v.bar.text}"${v.bar.cut ? ", CUT" : ""}; room for "${v.bar.want}") and says "${v.tag}"`);
         f = await frame(page);
         ok(f.src, `${name}: the frame stands empty while its picture is out`);
         await page.screenshot({ path: `${OUT}/${vw}x${vh}-${tour}-${String(s.i + 1).padStart(2, "0")}.jpg`, type: "jpeg", quality: 80 });

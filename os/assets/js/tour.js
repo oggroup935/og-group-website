@@ -437,7 +437,7 @@
     if (!st || st.type !== 'beat') return null;
     var sc = D.scenes[st.scene], b = sc.beats[st.beat], ch = D.chapters[sc.ch], name = b.name || sc.name || ch.title;
     return {
-      count: pad2(st.scene + 1) + ' / ' + pad2(D.scenes.length), chapter: 'Chapter ' + (sc.ch + 1) + ' · ' + ch.title,
+      count: pad2(st.scene + 1) + ' / ' + pad2(D.scenes.length), chapter: 'Chapter ' + (sc.ch + 1) + ' · ' + ch.title, chname: ch.title,
       label: name + ' · ' + (b.label || (st.beat === 0 ? 'What it is for' : 'Its main feature')),
       lname: name, lrole: b.label || (st.beat === 0 ? 'What it is for' : 'Its main feature'),
       title: b.title || sc.title, body: b.text || '', bars: sc.id + ':' + sc.beats.length, beat: st.beat, n: sc.beats.length
@@ -452,7 +452,20 @@
       el.textContent = ''; el.appendChild(h('span', 't-beat__name', c.lname)); el.appendChild(h('span', 't-beat__dot', ' · ')); el.appendChild(h('span', 't-beat__role', c.lrole));
       fitLabel(el);
     }
+    else if (k === 'chapter') { el.textContent = c.chapter; if (!map) fitChapter(el, c); }
     else el.textContent = c[k];
+  }
+  /* Where the count and the chapter share one line (a phone, a tight desktop window), a chapter line that has no room shows
+     the chapter's name alone: "Look before you pay" for "Chapter 2 · Look before you pay". It is not cut with dots. The
+     measure is the one of the bar's address: the width the words get against the width they need, in fractions of a pixel.
+     (Where the chapter has a line of its own, the two widths are equal and the whole line stays.) */
+  function fitChapter(el, c) {
+    el = el || capEl.chapter; c = c || capNow;
+    if (!c) return;
+    var room, need;
+    el.textContent = c.chapter; room = parseFloat(getComputedStyle(el).width);
+    el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';
+    if (need > room + 0.01) el.textContent = c.chname;
   }
   /* the screen's name and the step's role share one line; when they do not fit, the role takes a line of its own (never one orphan word) */
   function fitLabel(el) {
@@ -524,29 +537,41 @@
      own style makes the browser work its style out afresh, so every fade starts with one and every step ends with one. */
   var nudges = 0;
   function nudge(el) { el.style.setProperty('--n', String(++nudges)); }
+  function putText(el, txt) { el.textContent = txt; if (el === els.addr) el.parentNode.hidden = !txt; }      // a bar without an address has no empty pill
   function swapText(tl, el, txt) {
     if (el.textContent === txt) return Promise.resolve();
-    if (!tl) { el.textContent = txt; return Promise.resolve(); }
+    if (!tl) { putText(el, txt); return Promise.resolve(); }
     nudge(el);
-    return fin(tl.add(el, fadeFrames(1, 0), { duration: T.dur2 / 2 })).then(function () { el.textContent = txt; nudge(el); tl.add(el, fadeFrames(0, 1), { duration: T.dur2 / 2 }); });
+    return fin(tl.add(el, fadeFrames(1, 0), { duration: T.dur2 / 2 })).then(function () { putText(el, txt); nudge(el); tl.add(el, fadeFrames(0, 1), { duration: T.dur2 / 2 }); });
   }
   /* A narrow stage has room in its bar for the address and one short tag. So the note about AI pictures stands under the
-     frame there, and an address that would not fit whole shows the site's name alone: nothing in the bar is ever cut. */
+     frame there, and an address that would not fit whole shows the site's name alone (on a bar too narrow even for that,
+     the bar goes without it): nothing in the bar is ever cut. */
   function wordsOf(sc) {
     var nar = isNarrow(sc.frame), ai = sc.ai ? 'AI images' : '';
     return { nar: nar, tag: ai && !nar ? 'Sample data · ' + ai : 'Sample data', under: [sc.credit, ai && nar ? 'Photos are ' + ai : ''].filter(Boolean).join(' · ') };
   }
-  function addrOf(sc) {
-    var a = sc.address || '', i = a.indexOf('/'), el = els.addr, was = el.textContent, fits;
-    if (i < 1) return a;
-    el.textContent = a; fits = el.scrollWidth <= el.clientWidth + 1; el.textContent = was;      // measured and put back before anything is painted
-    return fits ? a : a.slice(0, i);
+  function addrOf(sc, tag) {
+    var a = sc.address || '', i = a.indexOf('/'), el = els.addr, chip = el.parentNode, was = el.textContent, off = chip.hidden, tagWas = els.tag.textContent, out;
+    /* the width the words get against the width they need, both as the layout has them, in fractions of a pixel. (The
+       rounded scrollWidth and clientWidth called an address that was a pixel too long a fit, and the browser then cut it
+       with dots.) Where nothing can be measured, the words stay whole. */
+    function fits(t) {
+      var room, need;
+      el.textContent = t; room = parseFloat(getComputedStyle(el).width);
+      el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';      // not shrunk: the width its words need
+      return !(room >= 0 && need >= 0) || need <= room + 0.01;
+    }
+    chip.hidden = false; els.tag.textContent = tag;          // measured beside the tag it will stand next to
+    out = !a ? '' : fits(a) ? a : i > 0 && fits(a.slice(0, i)) ? a.slice(0, i) : '';
+    el.textContent = was; chip.hidden = off; els.tag.textContent = tagWas;      // all put back before anything is painted
+    return out;
   }
   function setFrameWords(tl, sc) {
     var w = wordsOf(sc);
     els.under.setAttribute('data-credit', !w.under ? '0' : w.nar ? '2' : '1');
-    if (!tl) els.tag.textContent = w.tag;                  // the address is measured beside the tag it will stand next to
-    return Promise.all([swapText(tl, els.addr, addrOf(sc)), swapText(tl, els.tag, w.tag), swapText(tl, els.credit, w.under)]);
+    if (!tl) els.tag.textContent = w.tag;
+    return Promise.all([swapText(tl, els.addr, addrOf(sc, w.tag)), swapText(tl, els.tag, w.tag), swapText(tl, els.credit, w.under)]);
   }
 
   /* ── the lit window: when the camera has landed, everything outside the main feature dims one step ── */
@@ -997,7 +1022,7 @@
   var upTimer = 0;
   function relayout() {
     measure();
-    if (capNow) fitLabel();
+    if (capNow) { fitLabel(); fitChapter(); }
     var st = steps[busy ? target : cur];
     if (!st) return;
     if (st.type === 'beat') {

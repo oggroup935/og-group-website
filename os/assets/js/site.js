@@ -334,7 +334,34 @@
     });
   }
 
-  tourData(); setCams(); zoomViewer();
+  /* ---------------- frame bars: an address stands whole, or as the site's name alone, never cut with dots ----------------
+     On a narrow bar the whole address has no room beside the tag. Then the site's name alone says where the screen lives, and
+     a bar too narrow even for that goes without it. The width the words get is compared with the width they need as the
+     layout has them, in fractions of a pixel. Without this script the bar's own style shortens the address. */
+  function fitBars() {
+    const chips = $$('.frame-addr').map(chip => ({ chip, el: $('span', chip) })).filter(c => c.el);
+    if (!chips.length) return;
+    chips.forEach(c => { c.full = c.el.textContent; });
+    const fit = () => chips.forEach(({ chip, el, full }) => {
+      const i = full.indexOf('/');
+      const fits = t => {
+        el.textContent = t;
+        const room = parseFloat(getComputedStyle(el).width);
+        el.style.flex = 'none';                                // not shrunk: the width its words need
+        const need = parseFloat(getComputedStyle(el).width);
+        el.style.flex = '';
+        return !(room >= 0 && need >= 0) || need <= room + .01;
+      };
+      chip.hidden = false;
+      if (fits(full) || (i > 0 && fits(full.slice(0, i)))) return;
+      el.textContent = full; chip.hidden = true;
+    });
+    let due = 0;
+    fit(); fontsLoaded().then(fit);
+    addEventListener('resize', () => { cancelAnimationFrame(due); due = requestAnimationFrame(fit); });
+  }
+
+  tourData(); setCams(); zoomViewer(); fitBars();
   PHONE.addEventListener && PHONE.addEventListener('change', setCams);
   runEntry(); fieldMap(); if (qs.get('manual') !== '1') watchReveals(); watchNav(); tourLinks(); repForm(); inviteForm();
 })();

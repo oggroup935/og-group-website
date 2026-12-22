@@ -52,6 +52,7 @@
 .zv-addr{flex:0 1 auto;min-width:0;margin:0;height:22px;padding:0 12px;border-radius:6px;background:rgba(242,238,228,.06);display:flex;align-items:center;justify-content:flex-start;gap:7px;
   font:600 11px/1 ${MONO};letter-spacing:.03em;color:var(--mist-300,#B9BFCC);white-space:nowrap;overflow:hidden}
 .zv-addr span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.zv-addr[hidden]{display:none}
 .zv-tag{flex:none;display:inline-block;font:600 10px/1 ${MONO};letter-spacing:.14em;text-transform:uppercase;color:var(--gold-300,#D6B876);background:transparent;
   border:1px solid var(--line-gold,rgba(214,184,118,.38));border-radius:4px;padding:5px 7px 4px;white-space:nowrap}
 .zv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line-night-strong,rgba(242,238,228,.18));
@@ -110,11 +111,23 @@
       w = whole ? fitW : Math.min(maxW, Math.max(fitW, w)); h = w * H0 / W0; [x, y] = clamp(x, y, w, h); commit();
     });
   }
-  /* the bar never cuts an address with dots: when the whole address has no room, the host alone says where the screen lives */
+  /* the bar never cuts an address with dots: when the whole address has no room, the host alone says where the screen lives,
+     and a bar too narrow even for that goes without it. The width the words get is compared with the width they need as the
+     layout has them, in fractions of a pixel (the rounded scrollWidth and clientWidth let an address through that was a
+     pixel too long, and the browser then cut it with dots). Where nothing can be measured, the words stay whole. */
   function fitAddr() {
-    const el = $('.zv-addr span', dlg), full = (S && S.z.addr) || '', i = full.indexOf('/');
-    el.textContent = full;
-    if (i > 0 && el.scrollWidth > el.clientWidth + 1) el.textContent = full.slice(0, i);
+    const chip = $('.zv-addr', dlg), el = $('span', chip), full = (S && S.z.addr) || '', i = full.indexOf('/');
+    const fits = t => {
+      el.textContent = t;
+      const room = parseFloat(getComputedStyle(el).width);
+      el.style.flex = 'none';                                  // not shrunk: the width its words need
+      const need = parseFloat(getComputedStyle(el).width);
+      el.style.flex = '';
+      return !(room >= 0 && need >= 0) || need <= room + .01;
+    };
+    chip.hidden = false;
+    if (full && (fits(full) || (i > 0 && fits(full.slice(0, i))))) return;
+    chip.hidden = true;
   }
 
   /* the part of the dialog the picture may use: between the two bars */

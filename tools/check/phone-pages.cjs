@@ -18,6 +18,7 @@
  */
 const { chromium } = require("playwright");
 const fs = require("fs");
+const { BAR_FIT } = require("./bar-fit.cjs");
 const args = process.argv.slice(2);
 const opt = (n) => (args.includes(n) ? args[args.indexOf(n) + 1] : null);
 const OUT = args[0] && !args[0].startsWith("--") ? args[0] : "/tmp/og-phone-pages";
@@ -32,15 +33,14 @@ const ok = (cond, msg) => { if (cond) good++; else { bad++; console.log("FAIL " 
 const near = (a, b, t) => Math.abs(a - b) <= t;
 
 /* what the open viewer shows */
-const viewer = (page) => page.evaluate(() => {
+const viewer = (page, full = "") => page.evaluate((full) => {
   const dg = document.querySelector("dialog.zv"); if (!dg || !dg.open) return { open: false, y0: scrollY };
   const p = dg.querySelector(".zv-pic"), r = p.getBoundingClientRect(), hi = [...p.querySelectorAll(".zv-hi")].pop();
   return { open: true, x: r.left, y: r.top, w: r.width, h: r.height, layout: parseFloat(p.style.width), y0: scrollY, vw: innerWidth, vh: innerHeight,
     file: hi ? hi.currentSrc.split("/").pop().split("?")[0] : "", px: hi ? hi.naturalWidth : 0, shown: hi ? hi.classList.contains("is-in") : false,
     top: dg.querySelector(".zv-top").getBoundingClientRect().bottom, bot: dg.querySelector(".zv-bot").getBoundingClientRect().top,
-    addr: dg.querySelector(".zv-top .zv-addr").textContent.trim(), tag: dg.querySelector(".zv-top .zv-tag").textContent.trim(),
-    cut: ((a) => a.scrollWidth > a.clientWidth + 1)(dg.querySelector(".zv-top .zv-addr span")) };
-});
+    bar: window.__barFit(dg.querySelector(".zv-top .zv-addr"), full), tag: dg.querySelector(".zv-top .zv-tag").textContent.trim() };
+}, full);
 const center = async (page, id) => { await page.evaluate((id) => { const r = document.getElementById(id).getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + r.top - (innerHeight - r.height) / 2), behavior: "instant" }); }, id); };
 const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[data-zoom]")].map((f) => ({ id: f.id, z: JSON.parse(f.dataset.zoom) })));
 
@@ -51,6 +51,7 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
 
   for (const [vw, vh] of SIZES) {
     const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA });
+    await ctx.addInitScript(BAR_FIT);
     const cdp = async (page) => { const c = await ctx.newCDPSession(page); return (type, pts) => c.send("Input.dispatchTouchEvent", { type, touchPoints: pts.map((p, i) => ({ x: p[0], y: p[1], id: i + 1, radiusX: 8, radiusY: 8, force: 1 })) }); };
     for (const key of WANT) {
       const page = await ctx.newPage(); watch(page);
@@ -90,6 +91,15 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
       const hint = await page.evaluate(() => { const h = document.querySelector(".zoom-hint"); if (!h) return null; const r = h.getBoundingClientRect(); return { shown: getComputedStyle(h).display !== "none" && r.height > 0, text: h.textContent.trim() }; });
       ok(hint && hint.shown && /enlarge/i.test(hint.text), `${at}: the line "${hint ? hint.text : ""}" is shown`);
 
+      /* 3b. the frames' own bars: the address whole, or the site's name alone, never cut with dots; the tag always whole */
+      const bars = await page.evaluate(() => [...document.querySelectorAll("[data-zoom] > .frame-bar")].map((bar) => {
+        const host = bar.parentElement, chip = bar.querySelector(".frame-addr"), tag = bar.querySelector(".tag"), t = tag.getBoundingClientRect(), r = bar.getBoundingClientRect();
+        return { id: host.id, tag: tag.textContent.trim(), tagIn: t.width > 20 && t.left >= r.left - 0.5 && t.right <= r.right + 0.5, ...window.__barFit(chip, JSON.parse(host.dataset.zoom).addr) };
+      }));
+      ok(bars.length === (await frames(page)).length, `${at}: every frame that opens has a bar (${bars.length})`);
+      for (const b of bars) ok(b.ok && b.tagIn && /sample data/i.test(b.tag), `${at} ${b.id}: the frame's bar shows its address as far as it has room, not cut (shows "${b.text}"${b.cut ? ", CUT" : ""}; room for "${b.want}") and says "${b.tag}"`);
+      if (vw >= 360) ok(bars.filter((b) => !b.text).length <= bars.filter((b) => /AI images/i.test(b.tag)).length, `${at}: only a bar with the long tag goes without an address (${bars.filter((b) => !b.text).map((b) => b.id).join(", ") || "none does"})`);
+
       /* 4. the enlarged view */
       const touch = await cdp(page);
       for (const f of await frames(page)) {
@@ -101,7 +111,7 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
         const own = !!f.z.p, z = own ? { ...f.z, ...f.z.p } : f.z;
         await page.touchscreen.tap(view.x + view.w * 0.5, view.y + view.h * 0.5);
         await page.waitForTimeout(1500);
-        let v = await viewer(page);
+        let v = await viewer(page, f.z.addr);
         if (!ok(v.open, `${name}: a tap opens the enlarged view`)) continue;
         const fam = z.src.split("/").pop().replace(/-\d+\.webp.*$/, "");
         ok(z.layers ? z.layers.some((l) => v.file.startsWith(l + "-")) : v.file.startsWith(fam + "-"), `${name}: it opens ${own ? "the phone capture the frame shows" : "the whole screen"} (${v.file}, family ${fam})`);
@@ -111,8 +121,8 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
         const before = view.iw / (own ? 390 : (f.z.inp ? f.z.inp[2] : (f.z.in ? f.z.in[2] : f.z.w))), now = v.w / z.w;
         ok(now >= Math.min(before, own ? 0.99 : 0.78) - 0.005 && v.w >= vw - 21, `${name}: the screen is shown at ${now.toFixed(2)} of its size (the frame showed ${before.toFixed(2)})`);
         ok(v.y <= v.top + 10.5 + Math.max(0, (v.bot - v.top - v.h) / 2) && v.y + v.h >= v.bot - 10.5 - Math.max(0, (v.bot - v.top - v.h) / 2), `${name}: the picture fills the space between the two bars or stands in its middle (${v.y.toFixed(0)} to ${(v.y + v.h).toFixed(0)} between ${v.top.toFixed(0)} and ${v.bot.toFixed(0)})`);
-        /* the whole address, or its host alone where the bar has no room for all of it: never cut with dots */
-        ok((v.addr === f.z.addr || v.addr === f.z.addr.split("/")[0]) && !v.cut && /sample data/i.test(v.tag), `${name}: the bar names the screen (${v.addr}${v.cut ? ", CUT" : ""}) and says "${v.tag}"`);
+        /* the whole address, its host alone where the bar has no room for all of it, or no address where even the host has none: never cut with dots */
+        ok(v.bar.ok && /sample data/i.test(v.tag), `${name}: the bar names the screen as far as it has room, not cut (shows "${v.bar.text}"${v.bar.cut ? ", CUT" : ""}; room for "${v.bar.want}") and says "${v.tag}"`);
         await page.screenshot({ path: `${OUT}/${vw}x${vh}-${f.id}.jpg`, type: "jpeg", quality: 80 });
         /* one finger */
         const cx = vw / 2, cy = (v.top + v.bot) / 2;
@@ -165,18 +175,22 @@ const frames = (page) => page.evaluate(() => [...document.querySelectorAll("[dat
   /* laptop */
   if (!args.includes("--no-desktop")) {
     const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await ctx.addInitScript(BAR_FIT);
     for (const key of WANT) {
       const page = await ctx.newPage(); watch(page);
       await page.goto(BASE + PAGES[key], { waitUntil: "load" });
       await page.waitForTimeout(1200);
       ok(await page.evaluate(() => { const h = document.querySelector(".zoom-hint"); return !h || getComputedStyle(h).display === "none"; }), `laptop ${key}: the phone hint line is not shown`);
+      const bars = await page.evaluate(() => [...document.querySelectorAll("[data-zoom] > .frame-bar")].map((bar) => { const z = JSON.parse(bar.parentElement.dataset.zoom); return { id: bar.parentElement.id, addr: z.addr, ...window.__barFit(bar.querySelector(".frame-addr"), z.addr) }; }));
+      for (const b of bars) ok(b.ok && b.text === b.addr, `laptop ${key} ${b.id}: the frame's bar shows the whole address (shows "${b.text}"${b.cut ? ", CUT" : ""})`);
       for (const f of await frames(page)) {
         const name = `laptop ${key} ${f.id}`;
         await center(page, f.id); await page.waitForTimeout(4300);
         const view = await page.evaluate((id) => { const r = document.querySelector("#" + id + " .frame-view").getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, y0: scrollY }; }, f.id);
         await page.mouse.click(view.x + view.w * 0.5, view.y + view.h * 0.5); await page.waitForTimeout(1500);
-        let v = await viewer(page);
+        let v = await viewer(page, f.z.addr);
         if (!ok(v.open, `${name}: a click opens the enlarged view`)) continue;
+        ok(v.bar.ok && v.bar.text === f.z.addr && /sample data/i.test(v.tag), `${name}: the bar shows the whole address (shows "${v.bar.text}"${v.bar.cut ? ", CUT" : ""}) and says "${v.tag}"`);
         ok(v.file.startsWith((f.z.layers ? "z-field" : f.z.src.split("/").pop().replace(/-\d+\.webp.*$/, "")) ) && v.px >= f.z.ws[0], `${name}: the whole desktop screen opens, sharp (${v.file}, ${v.px} px)`);
         ok(v.w >= Math.min(f.z.w, 1420) * 0.9 - 1 || v.h >= v.bot - v.top - 21, `${name}: it opens at about its real size (${v.w.toFixed(0)} of ${f.z.w} px)`);
         await page.screenshot({ path: `${OUT}/laptop-${f.id}.jpg`, type: "jpeg", quality: 80 });

@@ -3,6 +3,7 @@
 //   node tools/check/tour-walk.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/walk/admin [--vw 1440 --vh 900] [--mobile] [--tile 640 --cols 3 --rows 4] [--from 0 --to 999] [--full dir]
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
+const { BAR_FIT } = require("./bar-fit.cjs");
 let sharp; try { sharp = require("sharp"); } catch { sharp = require("/home/user/demo-env/node_modules/sharp"); }
 const a = process.argv.slice(2), o = {};
 for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].slice(2); o[k] = a[i + 1] && !a[i + 1].startsWith("--") ? a[++i] : true; }
@@ -13,6 +14,7 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
   if (o.full) fs.mkdirSync(o.full, { recursive: true });
   const browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: +(o.dpr || 1), hasTouch: !!o.mobile, isMobile: !!o.mobile });
+  await context.addInitScript(BAR_FIT);
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   const errors = [];
@@ -23,14 +25,20 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
   const idle = async () => { await page.waitForFunction(() => window.OGTour && OGTour.state().cur >= 0 && !OGTour.state().busy, null, { timeout: 45000 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))); };
   await idle();
   const n = await page.evaluate(() => OGTour.steps.length), from = +(o.from || 0), to = Math.min(n - 1, +(o.to || 9999));
-  const tiles = [], bad = [];
+  const tiles = [], bad = []; let shortChap = 0;
   for (let i = from; i <= to; i++) {
     if (i > 0 || from > 0) { await page.evaluate((i) => OGTour.go(i), i); await idle(); }
     await page.waitForTimeout(+(o.wait || 900));
     const st = await page.evaluate(() => {
       const s = OGTour.steps[OGTour.state().cur], q = (id) => document.getElementById(id), cs = (el) => el ? getComputedStyle(el).visibility : "none";
       const ad = q("t-addr-text");
-      return { hash: s.hash || "intro", type: s.type, addr: ad ? ad.textContent : "", vis: cs(ad), tag: cs(q("t-tag")), credit: cs(q("t-credit")), creditTxt: q("t-credit") ? q("t-credit").textContent : "" };
+      const D = window.__td || (window.__td = JSON.parse(q("tour-data").textContent)), full = s.type === "beat" ? D.scenes[s.scene].address || "" : "";
+      const bar = ad && s.type === "beat" ? window.__barFit(ad.parentElement, full) : null;
+      /* the chapter line over the caption: whole, or the chapter's name alone where the line has no room, never cut with dots */
+      const chEl = q("t-chapter"), chName = s.type === "beat" ? D.chapters[D.scenes[s.scene].ch].title : "";
+      const cutOf = (el) => { if (!el || !el.getClientRects().length) return false; const room = parseFloat(getComputedStyle(el).width), f = el.style.flex; el.style.flex = "none"; const need = parseFloat(getComputedStyle(el).width); el.style.flex = f; return need > room + 0.01 || el.scrollWidth > el.clientWidth; };
+      const chap = s.type === "beat" && chEl ? { text: chEl.textContent, cut: cutOf(chEl), short: chEl.textContent === chName, ok: chEl.textContent === chName || chEl.textContent === "Chapter " + (D.scenes[s.scene].ch + 1) + " · " + chName } : null;
+      return { hash: s.hash || "intro", type: s.type, addr: ad ? ad.textContent : "", bar, chap, vis: cs(ad), tag: cs(q("t-tag")), credit: cs(q("t-credit")), creditTxt: q("t-credit") ? q("t-credit").textContent : "" };
     });
     const r = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 90 });
     const buf = Buffer.from(r.data, "base64");
@@ -39,6 +47,10 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
     if (st.type === "beat") {
       if (st.vis !== "visible") flag += " ADDR-" + st.vis;
       if (!st.addr) flag += " ADDR-EMPTY";
+      if (st.bar && st.bar.cut) flag += " ADDR-CUT";                       // cut with dots: the bar shows it whole, or its host alone
+      else if (st.bar && !st.bar.ok) flag += " ADDR-SHORT";                // the bar has room for more than it shows
+      if (st.chap && (st.chap.cut || !st.chap.ok)) flag += " CHAPTER-" + (st.chap.cut ? "CUT" : "WORDS");
+      if (st.chap && st.chap.short) shortChap++;
       if (st.tag !== "visible") flag += " TAG-" + st.tag;
       if (st.creditTxt && st.credit !== "visible") flag += " CREDIT-" + st.credit;
     }
@@ -62,6 +74,7 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
     console.log(f, part.length, "steps", W + "x" + H);
   }
   console.log("steps walked:", tiles.length, "of", n, "| words problems:", bad.length ? "\n  " + bad.join("\n  ") : "none");
+  console.log("chapter line: the chapter's name alone on", shortChap, "steps (no room for the whole line there)");
   console.log(errors.length ? "ERRORS:\n " + [...new Set(errors)].slice(0, 12).join("\n ") : "no page errors, no failed requests");
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
