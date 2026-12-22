@@ -96,8 +96,8 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
 | `address` | yes for browser frames | The address pill: `"ogdeals.company/admin/leads"`. No ids, no query strings. |
 | `frame` | no | `"browser"` (default) or `"phone"` (for 390 px wide captures). |
 | `aiPhotos` | no | `true` when the screen itself shows AI photos (deal photos, lead photos): the frame's tag reads `SAMPLE DATA · AI IMAGES` instead of `SAMPLE DATA` (decision B3). |
-| `mapCredit` | map scenes | The map's credit as text, for example `"Map data ©2026 Google"`. Shown under the frame on every beat (on phones it replaces the "A real screen..." line). |
-| `keep` | map scenes | Box name (or a list of names, or a box written in place) that must stay inside the view on **every** beat: the box of the map's own credit line. The camera of a push-in is widened to include it; the check fails a whole-screen or glide beat that leaves it out. |
+| `mapCredit` | map scenes | The map's credit as text, for example `"Map data ©2026 Google"`. Shown under the frame on every beat (on phones it replaces the "A real screen..." line). `false` = looked at: the page has a map, but no map is in this picture (a close-up of a panel), so no credit line is shown. |
+| `keep` | map scenes | Box name (or a list of names, or a box written in place) that must stay inside the view on **every** beat: the box of the map's own credit line. The camera of a push-in is widened to include it; the check fails a whole-screen or glide beat that leaves it out. `false` = looked at: the map's own credit line is not in this picture (the window cuts the map) or a push-in has to leave it out, and the credit under the frame is the scene's credit. |
 | `beats` | yes | At least one. |
 
 ### Beat
@@ -408,7 +408,8 @@ node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html 
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
 node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
-node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 25 window sizes: Next whole and reachable, words fit, card button in the first view
+node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
+node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
 ```
 
 ## What was measured in round 2
@@ -580,11 +581,32 @@ What the player does now (`measure()` in `tour.js`, sizes in `tour.css` under `[
   shorter of the two frames is the one on screen: nothing is covered and nothing hops. With reduced motion they leave
   with the old frame and come back with the new one.
 - **Cards.** In one column the card's photo takes the room that is left over, so the card's main button is in the first
-  view (`fitCardPhoto`). In `data-tight="2"` the photo stands beside the words at the window's height.
+  view (`fitCardPhoto`); the fold falls in the gap under that button, so the next button never shows as a sliver. In
+  `data-tight="2"` the photo stands beside the words at the window's height. In two columns a window too short for a
+  card at full size gets the tighter card sizes first (`data-tall="1"` on the card: at 1366x625 every card then fits
+  whole). Only if the words still do not fit (`data-tall="2"`) do they scroll, and the photo then stands still beside
+  them, whole (it used to slide down and be cut by the window). A card that scrolls has a soft lower edge
+  (`data-scroll`, a mask shorter than the card's bottom padding), so a line of words is never cut through.
 - **The rail** closes its gaps when the window is too short (or too narrow) for all the ticks of a long tour.
 
-`node tools/check/tour-fit.cjs` walks every step at 25 window sizes (phones with and without the browser's bars, phones on
+`node tools/check/tour-fit.cjs` walks every step at 26 window sizes (phones with and without the browser's bars, phones on
 their side, tablets, laptops down to a 600 px high window) and fails when Next is cut or covered, the frame leaves the
 window or touches the words, a line runs out of its column, or a card's main button is below the first view. It also
-lists where words scroll. Run one browser check at a time: two at once made one hang.
+lists where words scroll, and reports a step that never comes to rest.
+
+### A tour that froze (found 22 Dec 2026, fixed)
+
+The walk at 26 sizes sometimes reported "step N never came to rest". It was a real freeze, and an old one: when a frame
+came late during a zoom (a busy laptop, a phone waking up), the tour stopped for good and no button brought it back.
+
+Cause: a step waits for all its animations (`Timeline.end()`). The gold marker's ride (`spotRiding`) is one of them, and
+`spotIn()` cancels it when the marker's own fade ends first. `end()` asked each animation for its `finished` promise
+only at that moment. A cancelled animation hands out a new promise that never settles, so the step waited for ever.
+
+Fix: `Timeline.add()` takes the promise when the animation is made (`an._fin`) and `end()` waits for that one. A
+cancelled animation then counts as done.
+
+`node tools/check/tour-stall.cjs` plays every step change with every frame 400 ms late, forward and with `--back`
+backward, and fails if a step never comes to rest. Keep it in the list of checks after any change to the player's
+timing.
 

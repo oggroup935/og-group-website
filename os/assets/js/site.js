@@ -165,7 +165,8 @@
   /* ---------------- the Field Map chapter: four pictures of one map view. They play once on arrival, then the toggles take over ---------------- */
   function fieldMap() {
     $$('[data-layers]').forEach(block => {
-      const layers = $$('.layer', block), tgs = $$('.tg', block), MS = +block.dataset.layers || 2200;
+      /* data-stack: each picture keeps the layers before it and adds its own, so every layer up to the one shown is lit */
+      const layers = $$('.layer', block), tgs = $$('.tg', block), MS = +block.dataset.layers || 2200, STACK = block.hasAttribute('data-stack');
       if (layers.length < 2) return;
       let cur = 0, z = 1, timer = 0, auto = false;
       block.style.setProperty('--layer-ms', MS + 'ms');
@@ -177,7 +178,7 @@
         prev.setAttribute('aria-hidden', 'true');
         setTimeout(() => { if (layers[cur] !== prev) prev.classList.remove('on'); }, 360);   // the old picture leaves only when the new one covers it
         cur = i;
-        tgs.forEach((t, k) => t.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+        tgs.forEach((t, k) => t.setAttribute('aria-pressed', (STACK ? k <= i : k === i) ? 'true' : 'false'));
       };
       const play = () => {
         auto = true; let i = 0;

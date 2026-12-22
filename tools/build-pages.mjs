@@ -16,6 +16,16 @@ const PHOTOS = keep("os/index.html", /data-photos="(temp|ai)"/, "temp");
 const PV = keep("os/index.html", /screens\/window-1280\.webp\?v=([a-z0-9]+)/, "0");   // picture version stamps are owned by the tools
 const QV = keep("os/index.html", /photos\/hero-1920\.webp\?v=([a-z0-9]+)/, "0");
 
+/* Numbers and deep links of the tours. tools/build-tours.mjs writes them (tools/manifests/_tours.json): build the tours first.
+   A missing file, tour or scene leaves the line empty and the link at the tour's start: nothing is ever invented here. */
+const TOURS = (() => { try { return JSON.parse(fs.readFileSync(path.join(REPO, "tools/manifests/_tours.json"), "utf8")); } catch { return {}; } })();
+const tourNum = (k, f) => (TOURS[k] && TOURS[k][f] > 0 ? TOURS[k][f] : null);
+const tourLine = (k) => (tourNum(k, "screens") && tourNum(k, "minutes") ? `${tourNum(k, "screens")} screens · about ${tourNum(k, "minutes")} ${tourNum(k, "minutes") === 1 ? "minute" : "minutes"}` : "");
+/* the scene of the Admin tour that each chapter of the main page opens */
+const SCENES = { lobby: "lobby", newcity: "new-city", fieldmap: "field-map", followups: "follow-ups" };
+const sceneId = (key) => (TOURS.admin && (TOURS.admin.scenes || []).some((x) => x.id === SCENES[key]) ? SCENES[key] : null);
+const sceneHref = (key) => `/os/tour_admin.html${sceneId(key) ? "#" + sceneId(key) : ""}`;
+
 const ARROW = `<svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg>`;
 const LOCK = `<svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>`;
 const ver = (base) => (base === S ? `?v=${PV}` : base === P ? `?v=${QV}` : "");
@@ -124,7 +134,7 @@ const chapter = ({ id, flip, label, h3, body, cam, base, detail, phone, chip, ad
           <p class="label r-rise" style="--i:1">${label}</p>
           <h3><span class="line" style="--i:2"><span>${h3[0]}</span></span><span class="line" style="--i:3"><span>${h3[1]}</span></span></h3>
           ${body}
-          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:${scene}">See it in the Admin tour ${ARROW}</a>
+          <a class="go r-rise" style="--i:6" href="${sceneHref(scene)}" data-scene="admin:${scene}">See it in the Admin tour ${ARROW}</a>
         </div>
         <div class="feat-shot r-screen" style="--i:2">
           <div class="frame" id="f-${id}">
@@ -198,7 +208,7 @@ ${nav(true)}
     </div>
   </section>
 
-  <!-- 01 THE TOURS. The line "N screens · about M minutes" is filled from the data block #tour-data at the end of this file. -->
+  <!-- 01 THE TOURS. The line "N screens · about M minutes" comes from the tours themselves (tools/manifests/_tours.json, written by build-tours). -->
   <section class="sec" id="tours">
     <div class="wrap">
       <div class="head rv">
@@ -216,7 +226,7 @@ ${[
           <div class="tour-shot ph ph--screen" id="t-${k}"><div class="ph-w"><div class="ph-c">${pic({ base: S, slot: `card-${k}`, ws: [400, 800, 960, 1440], sizes: "(max-width:1000px) 480px, 400px", alt, w: 800, h: 500, fb: 800 })}</div></div><span class="tag tag--in">Sample data</span></div>
           <div class="tour-body"><p class="label"><span class="num">${letter}</span> <b>· ${who}</b></p><h3 class="d-m">${name}</h3><p>${text}</p>
           <span class="tour-go">Start the ${name} ${ARROW}</span>
-          <span class="tour-meta" data-tour-meta="${k}"></span></div></div></a>`).join("\n")}
+          <span class="tour-meta" data-tour-meta="${k}">${tourLine(k)}</span></div></div></a>`).join("\n")}
       </div>
     </div>
   </section>
@@ -254,29 +264,31 @@ ${chapter({
   chip: "Each step names its source", addr: "ogdeals.company/admin/market/new-city", alt: "The Open a new city screen, moving in on the city box and the first steps, each with its source",
 })}
 
-      <div class="feat rv" data-layers="2200">
+      <div class="feat rv" data-layers="2200" data-stack="1">
         <div class="feat-text">
           <span class="rule r-draw"></span>
           <p class="label r-rise" style="--i:1">Field Map <b>· Admin</b></p>
           <h3><span class="line" style="--i:2"><span>One map</span></span><span class="line" style="--i:3"><span>for everything.</span></span></h3>
           <p class="r-rise" style="--i:5">Sold comps, your leads, your investors and the market research, on one map of your area.</p>
           <div class="toggles r-rise" style="--i:6" role="group" aria-label="What the map shows">
-            <button class="tg" type="button" aria-pressed="true">Comps</button>
+            <button class="tg" type="button" aria-pressed="true">Research</button>
             <button class="tg" type="button" aria-pressed="false">Leads</button>
+            <button class="tg" type="button" aria-pressed="false">Comps</button>
             <button class="tg" type="button" aria-pressed="false">Investors</button>
-            <button class="tg" type="button" aria-pressed="false">Research</button>
           </div>
-          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:fieldmap">See it in the Admin tour ${ARROW}</a>
+          <a class="go r-rise" style="--i:6" href="${sceneHref("fieldmap")}" data-scene="admin:fieldmap">See it in the Admin tour ${ARROW}</a>
         </div>
         <div class="feat-shot r-screen" style="--i:2">
           <div class="frame" id="f-fieldmap">
             ${bar("ogdeals.company/admin/map")}
-            <!-- four pictures of the same map view (slots field-comps, field-leads, field-investors, field-research). Never zoomed: the map's credit line stays in the picture. -->
+            <!-- four pictures of the same map view (slots field-research, field-leads, field-comps, field-investors), in the order of the
+                 Admin tour. Each one keeps the layers before it and adds its own, so the map fills up and ends with everything on it.
+                 Never zoomed: the map's credit line stays in the picture. -->
             <div class="frame-view layers">
-              ${layer("comps", "The Field Map showing sold comps", true)}
-              ${layer("leads", "The Field Map showing your leads", false)}
-              ${layer("investors", "The Field Map showing where your investors buy", false)}
-              ${layer("research", "The Field Map showing the market research by area", false)}
+              ${layer("research", "The Field Map showing the market research by area", true)}
+              ${layer("leads", "The same map with your leads added", false)}
+              ${layer("comps", "The same map with sold comps added", false)}
+              ${layer("investors", "The same map with every layer on: research, leads, sold comps and where your investors buy", false)}
             </div>
           </div>
         </div>
@@ -361,14 +373,14 @@ ${chapter({
 
 ${footer(true)}
 
-<!-- TOUR DATA: the one place for the numbers on the tour cards and for the deep links of the chapters.
-     screens / minutes: real numbers from tools/manifests (null hides the line; never invent them).
+<!-- TOUR DATA: the numbers on the tour cards and the deep links of the chapters, as the tours were last built
+     (tools/manifests/_tours.json). The same values are already written into the page above; site.js keeps them in step.
      scenes: the scene id of the Admin tour that each chapter links to (the part after # in the tour address; null = the tour's start). -->
 <script type="application/json" id="tour-data">
 {
-  "admin":    { "screens": null, "minutes": null, "scenes": { "lobby": null, "newcity": null, "fieldmap": null, "followups": null } },
-  "sales":    { "screens": null, "minutes": null },
-  "investor": { "screens": null, "minutes": null }
+  "admin":    { "screens": ${tourNum("admin", "screens")}, "minutes": ${tourNum("admin", "minutes")}, "scenes": ${JSON.stringify(Object.fromEntries(Object.keys(SCENES).map((k) => [k, sceneId(k)])))} },
+  "sales":    { "screens": ${tourNum("sales", "screens")}, "minutes": ${tourNum("sales", "minutes")} },
+  "investor": { "screens": ${tourNum("investor", "screens")}, "minutes": ${tourNum("investor", "minutes")} }
 }
 </script>
 <script src="/os/assets/js/site.js?v=${hash("os/assets/js/site.js")}"></script>
@@ -412,8 +424,8 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
         <p class="label r-rise" style="--i:1"><span class="num">01</span> <b>/ 03 ·</b> The role</p>
         <h2 class="d-l"><span class="line" style="--i:2"><span>In plain words.</span></span></h2>
       </div>
-      <div class="plain rv">
-        <div class="plain-text">
+      <div class="inwords rv">
+        <div class="inwords-text">
           <p class="lead r-rise" style="--i:0">You call owners of houses in the Cleveland area, learn about the house and the owner's plans, and keep in touch. You work in the OG OS Sales Workspace, with a script on screen.</p>
           <p class="lead r-rise" style="--i:1">You are an independent contractor, not an employee. There is no salary and no hourly pay. You earn a commission only when a deal you worked on closes. Some deals never close, and we cannot promise any income.</p>
           <p class="lead r-rise" style="--i:2">OG Group is a new business. We read every application and reply by email.</p>

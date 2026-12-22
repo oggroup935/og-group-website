@@ -385,9 +385,9 @@ html[data-photos="temp"] .t-ai{display:none}
 @media (hover:hover){.foot-links a:hover{color:var(--gold-200)}}
 
 /* ---------- the sales rep page */
-.plain{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s-8);align-items:start;margin-top:var(--s-8)}
-.plain-text{grid-column:1/span 7;display:grid;gap:var(--s-5)}
-.plain-text .lead{color:var(--mist-50);max-width:34em}
+.inwords{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s-8);align-items:start;margin-top:var(--s-8)}
+.inwords-text{grid-column:1/span 7;display:grid;gap:var(--s-5)}
+.inwords-text .lead{color:var(--mist-50);max-width:34em}
 .facts{grid-column:9/span 4;list-style:none;margin:0;padding:0;border-top:1px solid var(--line-night)}
 .facts li{display:flex;align-items:baseline;gap:var(--s-4);padding:15px 0;border-bottom:1px solid var(--line-night);font:600 16px/1.4 var(--font-sans);color:var(--mist-50)}
 .facts li .num{font-size:13px;color:var(--gold-300);flex:none;width:1.6em}
@@ -442,7 +442,7 @@ fieldset.field{border:0;padding:0;min-width:0}
   .band-line{grid-column:1/-1;grid-row:3;padding:var(--s-4) 0 0}
   .foot-brand,.foot-notes{grid-column:1/-1}
   .sources li{grid-template-columns:1fr auto} .sources span{grid-column:1/-1;grid-row:2}
-  .plain-text,.facts{grid-column:1/-1}
+  .inwords-text,.facts{grid-column:1/-1}
   .again .label{flex-basis:100%}
 }
 @media (max-width:720px){

@@ -30,7 +30,7 @@
       "id": "day", "title": "Start the day", "text": "The first screen a sales rep opens.", "card": false,
       "scenes": [
         {
-          "id": "workspace", "shot": "01-workspace", "address": "ogdeals.company/rep",
+          "id": "workspace", "shot": "01-workspace", "address": "ogdeals.company/rep", "mapCredit": false,
           "name": "My Workspace", "title": "Your day in one look",
           "alt": "My Workspace: a greeting, five counts for today, the next best lead, hot leads and follow-ups due.",
           "beats": [
@@ -86,7 +86,7 @@
       "photo": { "src": "/os/assets/img/site/photos/ch-calls-1600.avif", "fallback": "/os/assets/img/site/photos/ch-calls-1600.webp", "alt": "AI-generated image: a desk by a window at night with a lamp on, a phone and a notepad.", "position": "50% 60%" },
       "scenes": [
         {
-          "id": "call-screen", "shot": "04-call-top", "address": "ogdeals.company/leads/call", "keep": "frame",
+          "id": "call-screen", "shot": "04-call-top", "address": "ogdeals.company/leads/call", "keep": "frame", "mapCredit": false,
           "name": "Call screen", "title": "One page for one call",
           "alt": "The call screen for one owner: the card Why this call matters with five figures, the house and the owner, and an offer calculator.",
           "beats": [

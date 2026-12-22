@@ -170,8 +170,10 @@ export function resolveTour(m, load) {
       if (!sc.alt) err(sw, `no "alt" (what the screen is, in one sentence)`);
       if (!sc.address && frame === "browser") warn(sw, `no "address" for the address pill (for example "ogdeals.company/admin")`);
       const out = { id: sc.id, ch: ci, frame, address: sc.address || "", credit: sc.mapCredit || undefined, name: name || undefined, title: sc.title || "", alt: sc.alt || "", ai: sc.aiPhotos ? true : undefined, beats: [] };
-      const keepNames = sc.keep == null ? [] : [].concat(sc.keep);
-      if (sc.mapCredit && !keepNames.length) warn(sw, `a map scene ("mapCredit") without "keep": name the box of the map's own credit line and add "keep": "<box>", so no beat crops it`);
+      /* "keep": false = looked at and decided: the map's own credit line is not in this picture, or a push-in leaves it out, and the
+         credit under the frame ("mapCredit") is the credit of the scene. Without that word a map scene with no "keep" is a warning. */
+      const keepNames = sc.keep == null || sc.keep === false ? [] : [].concat(sc.keep);
+      if (sc.mapCredit && sc.keep == null) warn(sw, `a map scene ("mapCredit") without "keep": name the box of the map's own credit line and add "keep": "<box>", so no beat crops it (or "keep": false when the credit under the frame has to do)`);
       let cur = sc.shot, w0 = null;
       if (!(sc.beats || []).length) err(sw, "no beats");
       (sc.beats || []).forEach((b, bi) => {
@@ -185,7 +187,8 @@ export function resolveTour(m, load) {
         const o = { shot: cur, text: b.text || "", title: b.title, name: b.name || b.kicker, label: b.label, alt: b.alt, mode: "full" };
         out.beats.push(o);
         if (s.missing) return;
-        if (s.meta && s.meta.needsMaps && !sc.mapCredit && bi === 0) warn(where, `the capture says it shows a map (needsMaps): add "mapCredit" and "keep"`);
+        /* "mapCredit": false = looked at and decided: the page has a map, this picture of it shows none */
+        if (s.meta && s.meta.needsMaps && sc.mapCredit == null && bi === 0) warn(where, `the capture says it shows a map (needsMaps): add "mapCredit" and "keep" (or "mapCredit": false when no map is in this picture)`);
         if (w0 != null && s.w !== w0) err(where, `shot "${cur}" is ${s.w} px wide but the scene started ${w0} px wide (pictures of one scene share a layout width)`);
         w0 = s.w;
         const env = frame === "phone" ? Cam.REF_ENVS.phoneFrame : Cam.REF_ENVS.desktop, needPx = frame === "phone" ? 1170 : 2560;

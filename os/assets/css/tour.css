@@ -209,6 +209,26 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 /* ── cards: intro, chapter, end (text on the left, a 4:5 photo on the right) ── */
 .t-card { position: absolute; inset: 0 var(--tour-rail) 0 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; padding: var(--s-7) var(--s-6) var(--s-7) clamp(32px, 7vw, 120px); overflow-y: auto; visibility: hidden; opacity: 0; touch-action: pan-y; }
 .t-card[data-photo="0"] { grid-template-columns: minmax(0, 720px); }
+/* a window too short for a card at full size (a short laptop window; the player sets data-tall): tighter sizes first.
+   If the words still do not fit ("2") they scroll, and the photo stays where it is, whole. */
+.t-card[data-tall] { padding-top: var(--s-6); padding-bottom: var(--s-6); }
+.t-card[data-tall] .t-ph { max-height: min(640px, calc(100svh - var(--tour-top) - 2 * var(--s-6))); }
+.t-card[data-tall] .t-card__in > .t-label { margin-top: var(--s-4); }
+.t-card[data-tall] .t-card__title { margin-top: var(--s-3); font-size: clamp(30px, 3.5vw, 50px); }
+.t-card[data-tall] .t-card__lead { margin-top: var(--s-4); }
+.t-card[data-tall] .t-small { margin-top: var(--s-2); }
+.t-card[data-tall] .t-card__meta { margin-top: var(--s-5); }
+.t-card[data-tall] .t-card__row { margin-top: var(--s-6); }
+.t-card[data-tall] .t-card__notice { margin-top: var(--s-5); }
+.t-card[data-tall] .t-others { margin-top: var(--s-5); }
+.t-card[data-tall] .t-others a { padding: 15px 16px 13px; }
+.t-card[data-tall] .t-others + .t-card__row { margin-top: var(--s-4); }
+.t-card[data-tall="2"] { align-items: start; }
+.t-card[data-tall="2"] .t-ph { position: sticky; top: 0; align-self: start; }
+/* a card that scrolls (the player sets data-scroll): in two columns its lower edge fades out, so a line of words is never
+   cut through. The fade is shorter than the card's own bottom padding, so at the end of the scroll nothing is under it.
+   One column needs none: there the fold falls in the gap under the main button (fitCardPhoto). */
+html[data-layout="desktop"] .t-card[data-scroll] { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--card-fade, 28px)), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--card-fade, 28px)), transparent); }
 .t-card__in { min-width: 0; }
 .t-card__in > * { will-change: transform, opacity; }
 .t-card .t-rule { margin-top: 0; }
@@ -345,7 +365,7 @@ html[data-layout="desktop"][data-tight="2"] .t-beats { margin-top: 10px; }
 html[data-layout="desktop"][data-tight="2"] .t-ctl { position: sticky; bottom: 0; z-index: 1; padding-top: 10px; padding-bottom: var(--s-3); background: linear-gradient(to bottom, transparent, var(--tour-bg) 14px); }
 html[data-layout="desktop"][data-tight="2"] .t-btn { height: 40px; padding: 0 18px; }
 html[data-layout="desktop"][data-tight="2"] .t-btn--prev { width: 40px; padding: 0; }
-html[data-layout="desktop"][data-tight="2"] .t-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; padding: var(--s-4) 20px var(--s-4) var(--s-5); }
+html[data-layout="desktop"][data-tight="2"] .t-card { --card-fade: 14px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; padding: var(--s-4) 20px var(--s-4) var(--s-5); }
 html[data-layout="desktop"][data-tight="2"] .t-card[data-photo="0"] { grid-template-columns: minmax(0, 560px); }
 html[data-layout="desktop"][data-tight="2"] .t-card .t-label { margin-top: var(--s-3); }
 html[data-layout="desktop"][data-tight="2"] .t-card__title { margin-top: var(--s-2); font-size: clamp(24px, 3.6vw, 32px); }
@@ -353,7 +373,7 @@ html[data-layout="desktop"][data-tight="2"] .t-card__lead { margin-top: var(--s-
 html[data-layout="desktop"][data-tight="2"] .t-card__meta { margin-top: var(--s-3); }
 html[data-layout="desktop"][data-tight="2"] .t-card__row { margin-top: var(--s-4); }
 html[data-layout="desktop"][data-tight="2"] .t-card__row .t-btn { height: 42px; }
-html[data-layout="desktop"][data-tight="2"] .t-ph { position: sticky; top: 0; align-self: start; justify-self: stretch; width: 100%; height: calc(100svh - var(--tour-top) - 2 * var(--s-4)); max-height: none; aspect-ratio: auto; }
+html[data-layout="desktop"][data-tight="2"] .t-card .t-ph { position: sticky; top: 0; align-self: start; justify-self: stretch; width: 100%; height: calc(100svh - var(--tour-top) - 2 * var(--s-4)); max-height: none; aspect-ratio: auto; }
 
 /* ── one column on a wide window (an upright tablet): larger words, the buttons keep a hand's width ── */
 @media (min-width: 600px) {

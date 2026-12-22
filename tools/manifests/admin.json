@@ -1301,7 +1301,7 @@
           "name": "Data sources",
           "title": "Every number names its source",
           "address": "ogdeals.company/admin/market",
-          "mapCredit": "Map data ©2026 Google, INEGI",
+          "mapCredit": false,
           "alt": "A close view of the ZIP panel: twelve rent numbers and six home value numbers, each with its source (U.S. Census, HUD or Zillow) and the month of its data.",
           "beats": [
             {

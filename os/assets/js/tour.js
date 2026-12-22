@@ -580,14 +580,33 @@
   function link(cls, text, href) { var a = h('a', cls, text); a.href = href; return a; }
   /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
   var PHOTO_MIN = 124, PHOTO_MIN_TIGHT = 112;
+  /* the words of a card are taller than the room the card has (their own height: a child that is on its way in does not count) */
+  function cardOver() {
+    var inn = els.card.querySelector('.t-card__in'), cs = getComputedStyle(els.card);
+    return !!inn && inn.offsetHeight > els.card.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) + 1;
+  }
   function fitCardPhoto() {
     var fig = els.card.querySelector('.t-ph'), cta = els.card.querySelector('.t-cta');
+    /* two columns, a window too short for the card at full size: first the tighter card sizes (1); if the words still do not
+       fit they scroll, and the photo stands still beside them, whole (2). Both live in tour.css. */
+    els.card.removeAttribute('data-tall');
+    if (L.mode !== 'phone' && cardOver()) {
+      els.card.setAttribute('data-tall', '1');
+      if (cardOver()) els.card.setAttribute('data-tall', '2');
+    }
     if (!fig) return;
     fig.style.height = '';
     if (L.mode !== 'phone' || !cta) return;
     els.card.scrollTop = 0;
-    var over = cta.getBoundingClientRect().bottom + 14 - els.card.getBoundingClientRect().bottom;
+    /* the fold falls in the gap under the main button: the button is whole and the next one starts below the fold */
+    var gap = parseFloat(getComputedStyle(cta.parentNode).rowGap) || 12;
+    var over = cta.getBoundingClientRect().bottom + Math.max(8, gap - 1) - els.card.getBoundingClientRect().bottom;
     if (over > 0) fig.style.height = Math.max(L.tight ? PHOTO_MIN_TIGHT : PHOTO_MIN, Math.round(fig.getBoundingClientRect().height - over)) + 'px';
+  }
+  /* everything a card needs once it is filled or the window changed. A card that still scrolls gets a soft lower edge (tour.css) */
+  function fitCard() {
+    fitCardPhoto();
+    if (els.card.scrollHeight > els.card.clientHeight + 1) els.card.setAttribute('data-scroll', '1'); else els.card.removeAttribute('data-scroll');
   }
   function fillCard(st, A) {
     var c = els.card, inner = h('div', 't-card__in'), P = photoOf(st), row, n = D.scenes.length;
@@ -709,7 +728,7 @@
     els.device.style.visibility = els.under.style.visibility = 'hidden'; els.device.style.opacity = els.under.style.opacity = '0';
     fillCard(st, A);
     els.card.style.visibility = 'visible'; els.card.style.opacity = '1'; els.card.scrollTop = 0;
-    fitCardPhoto();
+    fitCard();
     cardParts().forEach(function (el, i) {
       var d = Math.min(i, 5) * T.stagger;
       if (i === 0) { if (!reduced()) tl.add(el, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: T.dur4, easing: T.easeOut }); return; }
@@ -873,7 +892,7 @@
         if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
       }
       clearTimeout(upTimer); upTimer = setTimeout(upgrade, 260);
-    } else { applyFrame(L.kind || 'browser'); fitCardPhoto(); }
+    } else { applyFrame(L.kind || 'browser'); fitCard(); }
   }
   /* the window changed size during a move: glide the short distance to the new layout's camera instead of snapping */
   function resettle() {
