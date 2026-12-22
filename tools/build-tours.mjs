@@ -60,8 +60,14 @@ function build(tour, capArg) {
     if (!s) throw new Error(`${sc.id} beat ${bi + 1}: shot "${b.shot}" is not encoded; run encode-shots again`);
     if (s.w !== R.shots.get(b.shot).w) throw new Error(`shot "${b.shot}" changed since it was encoded; run encode-shots again`);
     shots[b.shot] = { w: s.w, h: s.h, dpr: s.dpr, widths: [...s.widths].sort((a, b) => a - b), f: files(s) };
+    if (b.pshot) {                                               // the picture a phone shows on this beat
+      const ps = idx.shots[b.pshot];
+      if (!ps) throw new Error(`${sc.id} beat ${bi + 1}: phone shot "${b.pshot}" is not encoded; run encode-shots again`);
+      if (ps.w !== R.shots.get(b.pshot).w) throw new Error(`shot "${b.pshot}" changed since it was encoded; run encode-shots again`);
+      shots[b.pshot] = { w: ps.w, h: ps.h, dpr: ps.dpr, widths: [...ps.widths].sort((a, b) => a - b), f: files(ps) };
+    }
     if (b.mode === "box") {
-      const d = det(`${b.shot}--${sc.id}-${bi + 1}d`), p = det(`${b.shot}--${sc.id}-${bi + 1}p`);
+      const d = det(`${b.shot}--${sc.id}-${bi + 1}d`), p = b.pshot ? undefined : det(`${b.shot}--${sc.id}-${bi + 1}p`);
       if (d || p) b.det = { d, p };
       const dd = idx.details[`${b.shot}--${sc.id}-${bi + 1}d`];
       if (dd && dd.dpr && dd.dpr !== s.dpr) b.dpr = dd.dpr;      // a denser capture allows a deeper push-in
@@ -75,6 +81,7 @@ function build(tour, capArg) {
     others: m.others || [], chapters: R.chapters, shots, scenes: R.scenes,
   };
   const css = fs.readFileSync(path.join(ROOT, "os/assets/css/tour.css"), "utf8"), js = fs.readFileSync(path.join(ROOT, "os/assets/js/tour.js"), "utf8");
+  const zoomJs = fs.readFileSync(path.join(ROOT, "os/assets/js/zoom.js"), "utf8");      // the enlarged screen: the viewer the pages use, opened by the button in the frame's bar
   const json = JSON.stringify(data).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, "");
   const title = m.pageTitle || `${name} · OG OS`;
   const fontCss = FONTS.map(([f, w, id]) => `@font-face{font-family:"${f}";font-style:normal;font-weight:${w};font-display:swap;src:url(/os/assets/fonts/${id}.woff2) format("woff2")}`).join("");
@@ -110,6 +117,7 @@ ${PRELOAD.map((id) => `<link rel="preload" href="/os/assets/fonts/${id}.woff2" a
 <link rel="stylesheet" href="/os/assets/css/tour.css?v=${hash(css)}">
 <script>(function(){var h=location.hash.replace(/^#\\/?/,"");if(h&&h!=="end"&&h.indexOf("ch/")!==0)document.documentElement.setAttribute("data-enter","scene")})()</script>
 <script src="/os/assets/js/tour.js?v=${hash(js)}" defer blocking="render"></script>
+<script src="/os/assets/js/zoom.js?v=${hash(zoomJs)}" defer></script>
 </head>
 <body class="t-body">
 <a class="t-skip" href="#t-cap">Skip to the tour text</a>
@@ -143,7 +151,7 @@ ${PRELOAD.map((id) => `<link rel="preload" href="/os/assets/fonts/${id}.woff2" a
     </aside>
     <div class="t-stage" id="t-stage">
       <div class="t-device" id="t-device" data-frame="browser">
-        <div class="t-chrome"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg><span id="t-addr-text"></span></span><span class="t-tagbox"><span class="t-tag" id="t-tag">Sample data</span></span></div>
+        <div class="t-chrome"><span class="t-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg><span id="t-addr-text"></span></span><span class="t-tagbox"><span class="t-tag" id="t-tag">Sample data</span><button class="t-zoom" id="t-zoom" type="button" title="Enlarge this screen" aria-label="Enlarge this screen" aria-haspopup="dialog"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M7.4 1H11v3.6M4.6 11H1V7.4M11 1 7.2 4.8M1 11l3.8-3.8"/></svg></button></span></div>
         <div class="t-screen" id="t-screen">
           <div class="t-slot" id="t-slot-a"><div class="t-fit"><div class="t-world"></div></div></div>
           <div class="t-slot" id="t-slot-b"><div class="t-fit"><div class="t-world"></div></div></div>

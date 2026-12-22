@@ -15,6 +15,9 @@
     phoneL:     { sw: 479, sh: 299.375, maxScale: MAX_PHONE, minScale: MIN_PHONE, pad: PAD_PHONE },
     phoneFrame: { sw: 390, sh: 844, maxScale: 99, pad: PAD_PHONE }
   };
+  /* The phone stage every narrow screen copies. A close-up is framed once, for this stage; a narrower or wider phone shows
+     that same part of the picture, smaller or larger, never less of it. So a framing that was checked holds on every phone. */
+  var REF_PHONE = { sw: 406, sh: 253.75, maxScale: MAX_PHONE, minScale: MIN_PHONE, pad: PAD_PHONE };
 
   /**
    * The camera rectangle (picture layout px) for one beat.
@@ -22,11 +25,15 @@
    * box: the box plus padding (and every "keep" box), grown to the screen's shape, never closer than the picture's real
    * pixels allow on a 2x display (scale <= dpr / 2), kept inside the picture. On a narrow screen (env.minScale) the view
    * is never wider than sw / minScale: a feature larger than that is shown from its top-left corner.
+   * view: exactly this part of the picture (its width; the height follows the screen's shape, about the box's middle).
    */
   function camRect(shot, t, env) {
     var A = env.sw / env.sh, fullW = shot.w, fullH = fullW / A, r, b = t && t.box;
     if (!t || !b || t.mode === 'full') {
       r = { x: 0, y: (t && t.y) || 0, w: fullW, h: fullH };
+    } else if (t.mode === 'view') {
+      var vw = Math.min(b.w, fullW), vh = vw / A;
+      r = { x: b.x + (b.w - vw) / 2, y: b.h == null ? b.y : b.y + (b.h - vh) / 2, w: vw, h: vh };
     } else if (t.mode === 'glide') {
       var m = t.pad == null ? 32 : t.pad;
       r = { x: 0, w: fullW, h: fullH, y: b.h + 2 * m <= fullH ? b.y + b.h / 2 - fullH / 2 : b.y - m };
@@ -52,7 +59,13 @@
     return r;
   }
 
-  var Cam = { rect: camRect, REF_ENVS: REF_ENVS, NARROW: NARROW, clamp: clamp };
+  /* The part of the picture a close-up shows on a phone: the view the beat names ("view"), else the phone box framed on the
+     reference phone stage. t {view, box, pad, keep}. */
+  function phoneView(shot, t) {
+    return t.view || camRect(shot, { mode: 'box', box: t.box, pad: t.pad, keep: t.keep }, REF_PHONE);
+  }
+
+  var Cam = { rect: camRect, phoneView: phoneView, REF_ENVS: REF_ENVS, REF_PHONE: REF_PHONE, NARROW: NARROW, clamp: clamp };
   if (typeof module === 'object' && module.exports) module.exports = Cam;
   if (typeof document === 'undefined') return;
 
@@ -65,7 +78,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var els = {
     app: $('tour'), main: $('t-main'), stage: $('t-stage'), device: $('t-device'), screen: $('t-screen'), card: $('t-card'),
-    addr: $('t-addr-text'), tag: $('t-tag'), hl: $('t-hl'), under: $('t-under'), credit: $('t-credit'), cap: $('t-cap'),
+    addr: $('t-addr-text'), tag: $('t-tag'), zoom: $('t-zoom'), hl: $('t-hl'), under: $('t-under'), credit: $('t-credit'), cap: $('t-cap'),
     rail: $('t-rail'), auto: $('t-auto'), prev: $('t-prev'), next: $('t-next'), status: $('t-status'), bar: $('t-bar'),
     ctl: $('t-ctl'), hint: $('t-hint'), close: $('t-close'), notes: $('t-notes'), notesClose: $('t-notes-close'), notesX: $('t-notes-x'), notesBody: $('t-notes-body')
   };
@@ -263,10 +276,20 @@
 
   /* ── camera for a step, snapped so the picture sits on whole device pixels ── */
   function beatOf(st) { return D.scenes[st.scene].beats[st.beat]; }
-  function boxFor(sc, b) { return isNarrow(sc.frame) && b.pbox ? b.pbox : b.box; }
+  /* The picture a step shows. On a narrow stage a beat may have a picture of its own ("pshot"): the same screen of the app in a
+     narrow window, where long lines wrap instead of running out of the view. Its view and its lit box are read on that picture. */
+  function shotIdOf(sc, b) { return b.pshot && isNarrow(sc.frame) ? b.pshot : b.shot; }
+  /* the box the light falls on. On a phone: the phone box; a beat that names its phone view and no phone box has no lit window there */
+  function boxFor(sc, b) { return !isNarrow(sc.frame) ? b.box : b.pbox || (b.pview ? null : b.box); }
+  /* the light's margin around the lit window, in screen px: [top, right, bottom, left]. A phone beat can set its own ("phoneAir"). */
+  function airOf(sc, b) { var o = T.spotAir; return b.pair && isNarrow(sc.frame) ? b.pair : [o, o, o, o]; }
   function rectFor(st) {
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot], env = envOf(sc.frame), nar = isNarrow(sc.frame);
-    var r = camRect({ w: shot.w, h: shot.h, dpr: b.dpr || shot.dpr }, { mode: b.mode, box: boxFor(sc, b), pad: nar && b.ppad != null ? b.ppad : b.pad, y: b.y, keep: b.keep }, env);
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), shot = D.shots[id], env = envOf(sc.frame), nar = isNarrow(sc.frame);
+    var info = { w: shot.w, h: shot.h, dpr: id !== b.shot ? shot.dpr : b.dpr || shot.dpr }, t;
+    if (id !== b.shot) t = { mode: 'view', box: b.pview };
+    else if (nar && b.mode === 'box') t = { mode: 'view', box: phoneView(info, { view: b.pview, box: b.pbox || b.box, pad: b.ppad != null ? b.ppad : b.pad, keep: b.keep }) };
+    else t = { mode: b.mode, box: b.box, pad: b.pad, y: b.y, keep: b.keep };
+    var r = camRect(info, t, env);
     var u = env.sw / r.w * L.dpr;
     r.x = Math.round(r.x * u) / u; r.y = Math.round(r.y * u) / u;
     if (shot.w >= r.w && r.x + r.w > shot.w) r.x = Math.floor((shot.w - r.w) * u) / u;
@@ -320,10 +343,11 @@
   function photoUrl(P) { return FI && P.fallback ? P.fallback : P.src; }
   function need(st) {
     if (!st || st.type !== 'beat') return null;
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot], f = L.frames[sc.frame], r = rectFor(st);
-    var det = b.det ? ((isNarrow(sc.frame) && b.det.p) || b.det.d || null) : null;
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), own = id !== b.shot, shot = D.shots[id], f = L.frames[sc.frame], r = rectFor(st);
+    var det = b.det && !own ? ((isNarrow(sc.frame) && b.det.p) || b.det.d || null) : null;
     if (det && !covers(det, r)) det = b.det.d && covers(b.det.d, r) ? b.det.d : null;      // a crop is used only when it fills the whole view
-    var out = { base: fileUrl(b.shot, shot, f.sw * L.dpr), det: null, detInfo: det, rect: r };
+    /* a phone's own picture has no sharp crop: its file is chosen for the part in view (the whole picture is small) */
+    var out = { base: fileUrl(id, shot, f.sw * L.dpr * (own ? shot.w / r.w : 1)), det: null, detInfo: det, rect: r };
     if (det) out.det = fileUrl(det.name, det, det.w * (f.sw / r.w) * L.dpr);
     return out;
   }
@@ -387,9 +411,9 @@
     this.fit.style.transform = 'scale(' + (f.sw / s.w) + ')';
   };
   Slot.prototype.build = function (st, A) {
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot];
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), shot = D.shots[id];
     this.world.textContent = '';
-    this.shotId = b.shot; this.shot = shot; this.step = st;
+    this.shotId = id; this.shot = shot; this.step = st;
     this.fitTo(sc.frame);
     this.world.style.width = shot.w + 'px'; this.world.style.height = shot.h + 'px';
     place(A.base, 0, 0, shot.w, shot.h, 't-pic');
@@ -413,7 +437,7 @@
     if (!st || st.type !== 'beat') return null;
     var sc = D.scenes[st.scene], b = sc.beats[st.beat], ch = D.chapters[sc.ch], name = b.name || sc.name || ch.title;
     return {
-      count: pad2(st.scene + 1) + ' / ' + pad2(D.scenes.length), chapter: 'Chapter ' + (sc.ch + 1) + ' · ' + ch.title,
+      count: pad2(st.scene + 1) + ' / ' + pad2(D.scenes.length), chapter: 'Chapter ' + (sc.ch + 1) + ' · ' + ch.title, chname: ch.title,
       label: name + ' · ' + (b.label || (st.beat === 0 ? 'What it is for' : 'Its main feature')),
       lname: name, lrole: b.label || (st.beat === 0 ? 'What it is for' : 'Its main feature'),
       title: b.title || sc.title, body: b.text || '', bars: sc.id + ':' + sc.beats.length, beat: st.beat, n: sc.beats.length
@@ -428,7 +452,20 @@
       el.textContent = ''; el.appendChild(h('span', 't-beat__name', c.lname)); el.appendChild(h('span', 't-beat__dot', ' · ')); el.appendChild(h('span', 't-beat__role', c.lrole));
       fitLabel(el);
     }
+    else if (k === 'chapter') { el.textContent = c.chapter; if (!map) fitChapter(el, c); }
     else el.textContent = c[k];
+  }
+  /* Where the count and the chapter share one line (a phone, a tight desktop window), a chapter line that has no room shows
+     the chapter's name alone: "Look before you pay" for "Chapter 2 · Look before you pay". It is not cut with dots. The
+     measure is the one of the bar's address: the width the words get against the width they need, in fractions of a pixel.
+     (Where the chapter has a line of its own, the two widths are equal and the whole line stays.) */
+  function fitChapter(el, c) {
+    el = el || capEl.chapter; c = c || capNow;
+    if (!c) return;
+    var room, need;
+    el.textContent = c.chapter; room = parseFloat(getComputedStyle(el).width);
+    el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';
+    if (need > room + 0.01) el.textContent = c.chname;
   }
   /* the screen's name and the step's role share one line; when they do not fit, the role takes a line of its own (never one orphan word) */
   function fitLabel(el) {
@@ -500,25 +537,50 @@
      own style makes the browser work its style out afresh, so every fade starts with one and every step ends with one. */
   var nudges = 0;
   function nudge(el) { el.style.setProperty('--n', String(++nudges)); }
+  function putText(el, txt) { el.textContent = txt; if (el === els.addr) el.parentNode.hidden = !txt; }      // a bar without an address has no empty pill
   function swapText(tl, el, txt) {
     if (el.textContent === txt) return Promise.resolve();
-    if (!tl) { el.textContent = txt; return Promise.resolve(); }
+    if (!tl) { putText(el, txt); return Promise.resolve(); }
     nudge(el);
-    return fin(tl.add(el, fadeFrames(1, 0), { duration: T.dur2 / 2 })).then(function () { el.textContent = txt; nudge(el); tl.add(el, fadeFrames(0, 1), { duration: T.dur2 / 2 }); });
+    return fin(tl.add(el, fadeFrames(1, 0), { duration: T.dur2 / 2 })).then(function () { putText(el, txt); nudge(el); tl.add(el, fadeFrames(0, 1), { duration: T.dur2 / 2 }); });
+  }
+  /* A narrow stage has room in its bar for the address and one short tag. So the note about AI pictures stands under the
+     frame there, and an address that would not fit whole shows the site's name alone (on a bar too narrow even for that,
+     the bar goes without it): nothing in the bar is ever cut. */
+  function wordsOf(sc) {
+    var nar = isNarrow(sc.frame), ai = sc.ai ? 'AI images' : '';
+    return { nar: nar, tag: ai && !nar ? 'Sample data · ' + ai : 'Sample data', under: [sc.credit, ai && nar ? 'Photos are ' + ai : ''].filter(Boolean).join(' · ') };
+  }
+  function addrOf(sc, tag) {
+    var a = sc.address || '', i = a.indexOf('/'), el = els.addr, chip = el.parentNode, was = el.textContent, off = chip.hidden, tagWas = els.tag.textContent, out;
+    /* the width the words get against the width they need, both as the layout has them, in fractions of a pixel. (The
+       rounded scrollWidth and clientWidth called an address that was a pixel too long a fit, and the browser then cut it
+       with dots.) Where nothing can be measured, the words stay whole. */
+    function fits(t) {
+      var room, need;
+      el.textContent = t; room = parseFloat(getComputedStyle(el).width);
+      el.style.flex = 'none'; need = parseFloat(getComputedStyle(el).width); el.style.flex = '';      // not shrunk: the width its words need
+      return !(room >= 0 && need >= 0) || need <= room + 0.01;
+    }
+    chip.hidden = false; els.tag.textContent = tag;          // measured beside the tag it will stand next to
+    out = !a ? '' : fits(a) ? a : i > 0 && fits(a.slice(0, i)) ? a.slice(0, i) : '';
+    el.textContent = was; chip.hidden = off; els.tag.textContent = tagWas;      // all put back before anything is painted
+    return out;
   }
   function setFrameWords(tl, sc) {
-    els.under.setAttribute('data-credit', sc.credit ? '1' : '0');
-    return Promise.all([
-      swapText(tl, els.addr, sc.address || ''), swapText(tl, els.tag, sc.ai ? 'Sample data · AI images' : 'Sample data'), swapText(tl, els.credit, sc.credit || '')
-    ]);
+    var w = wordsOf(sc);
+    els.under.setAttribute('data-credit', !w.under ? '0' : w.nar ? '2' : '1');
+    if (!tl) els.tag.textContent = w.tag;
+    return Promise.all([swapText(tl, els.addr, addrOf(sc, w.tag)), swapText(tl, els.tag, w.tag), swapText(tl, els.credit, w.under)]);
   }
 
   /* ── the lit window: when the camera has landed, everything outside the main feature dims one step ── */
   function placeSpot(st) {
     var b = st && st.type === 'beat' ? beatOf(st) : null;
     if (!b || !b.hl || b.mode !== 'box' || front.step !== st) return false;
-    var box = boxFor(D.scenes[st.scene], b), r = front.rect, s = L.frame.sw / r.w, o = T.spotAir, W = L.frame.sw, H = L.frame.sh;
-    var x = (box.x - r.x) * s - o, y = (box.y - r.y) * s - o, w = box.w * s + 2 * o, hh = box.h * s + 2 * o;
+    var sc = D.scenes[st.scene], box = boxFor(sc, b), r = front.rect, s = L.frame.sw / r.w, a = airOf(sc, b), W = L.frame.sw, H = L.frame.sh;
+    if (!box) return false;
+    var x = (box.x - r.x) * s - a[3], y = (box.y - r.y) * s - a[0], w = box.w * s + a[1] + a[3], hh = box.h * s + a[0] + a[2];
     var vw = Math.min(W, x + w) - Math.max(0, x), vh = Math.min(H, y + hh) - Math.max(0, y);
     if (vw <= 0 || vh <= 0 || vw * vh > W * H * 0.86) return false;       // the feature fills the screen: nothing to dim
     els.hl.style.left = Math.round(x) + 'px'; els.hl.style.top = Math.round(y) + 'px';
@@ -543,12 +605,13 @@
   function spotRide(tl, from, ra, rb, fn, dur) {
     var b = from && from.type === 'beat' ? beatOf(from) : null;
     if (!spotLit || !b || !b.hl || b.mode !== 'box') return;
-    var box = boxFor(D.scenes[from.scene], b), sw = L.frame.sw, o = T.spotAir, n = 48, out = [], same = Math.abs(ra.w - rb.w) < 0.01;
-    var s0 = sw / ra.w, x0 = (box.x - ra.x) * s0 - o, y0 = (box.y - ra.y) * s0 - o, w0 = box.w * s0 + 2 * o, h0 = box.h * s0 + 2 * o;
+    var sc = D.scenes[from.scene], box = boxFor(sc, b), sw = L.frame.sw, a = airOf(sc, b), n = 48, out = [], same = Math.abs(ra.w - rb.w) < 0.01;
+    if (!box) return;
+    var s0 = sw / ra.w, x0 = (box.x - ra.x) * s0 - a[3], y0 = (box.y - ra.y) * s0 - a[0], w0 = box.w * s0 + a[1] + a[3], h0 = box.h * s0 + a[0] + a[2];
     for (var i = 0; i <= n; i++) {
       var e = fn(i / n), w = same ? ra.w : ra.w * Math.pow(rb.w / ra.w, e), u = same ? e : (w - ra.w) / (rb.w - ra.w), s = sw / w;
-      var x = (box.x - (ra.x + (rb.x - ra.x) * u)) * s - o, y = (box.y - (ra.y + (rb.y - ra.y) * u)) * s - o;
-      out.push({ offset: i / n, easing: 'linear', transform: 'translate3d(' + (x - x0).toFixed(3) + 'px,' + (y - y0).toFixed(3) + 'px,0) scale(' + ((box.w * s + 2 * o) / w0).toFixed(5) + ',' + ((box.h * s + 2 * o) / h0).toFixed(5) + ')' });
+      var x = (box.x - (ra.x + (rb.x - ra.x) * u)) * s - a[3], y = (box.y - (ra.y + (rb.y - ra.y) * u)) * s - a[0];
+      out.push({ offset: i / n, easing: 'linear', transform: 'translate3d(' + (x - x0).toFixed(3) + 'px,' + (y - y0).toFixed(3) + 'px,0) scale(' + ((box.w * s + a[1] + a[3]) / w0).toFixed(5) + ',' + ((box.h * s + a[0] + a[2]) / h0).toFixed(5) + ')' });
     }
     spotRiding = tl.add(els.hl, out, { duration: dur });
   }
@@ -601,6 +664,47 @@
     b.addEventListener('click', openNotes);
     return b;
   }
+  /* The whole screen of a step, enlarged (zoom.js, the viewer the pages use). The small button in the frame's bar opens it; a
+     click on the picture itself stays "next step". What the frame shows is what opens: the picture grows out of the frame,
+     from the very view the camera holds, and goes back into it. While it is open the tour does not listen to keys or the
+     wheel, and autoplay is stopped. Pressed during a move, it opens when the move has landed. */
+  var zoomWant = false;
+  function zoomOpen() { return !!(window.OGZoom && window.OGZoom.isOpen()); }
+  function zoomSource(st) {
+    var sc = D.scenes[st.scene], s = front, shot = s.shot, id = s.shotId, words = wordsOf(sc);
+    var ws = shot.widths.filter(function (w) { return shot.f[w] && shot.f[w][FI]; });
+    if (!ws.length) ws = shot.widths.slice();
+    /* the file that opens: the largest up to 2560 px. A larger one, where the tour has it, comes only when the size shown needs it. */
+    var lo = ws[0], top = ws[ws.length - 1];
+    ws.forEach(function (w) { if (w <= 2560) lo = w; });
+    return {
+      z: { w: shot.w, h: shot.h, ws: top > lo ? [lo, top] : [lo], rd: shot.w < 600 ? 1 : 0, addr: sc.address || '', tag: words.tag, credit: words.under },
+      url: function (w) { return fileUrl(id, shot, w); },
+      seat: function () {
+        var R = els.screen.getBoundingClientRect(), r = s.rect, k0 = R.width / r.w, cs = getComputedStyle(els.screen);
+        return { R: R, X: R.left - r.x * k0, Y: R.top - r.y * k0, k0: k0, seen: R.width > 0 && R.bottom > 0 && R.top < window.innerHeight,
+          round: parseFloat(cs.borderBottomLeftRadius) || 0, roundTop: parseFloat(cs.borderTopLeftRadius) || 0, key: cur + ':' + s.shotId };   // after a resize that gave the step its other picture, it does not fly home
+      },
+      pics: function (t) {
+        return [s.base, s.det].filter(function (im) { return im && im.parentNode; }).map(function (im) {
+          return { src: im.currentSrc || im.src, alt: im === s.base ? im.alt : '', left: t.X + (parseFloat(im.style.left) || 0) * t.k0, top: t.Y + (parseFloat(im.style.top) || 0) * t.k0, width: (parseFloat(im.style.width) || shot.w) * t.k0 };
+        });
+      },
+      inside: function () { return false; },                 // it opens around the middle of the view the camera holds
+      hide: function (on) { els.screen.classList.toggle('zv-src', !!on); }
+    };
+  }
+  function openZoom(e) {
+    if (e) e.stopPropagation();
+    var Z = window.OGZoom, st;
+    if (!Z || Z.isOpen() || notesOpen()) return;
+    stopAuto();
+    if (busy) { zoomWant = true; return; }
+    zoomWant = false; st = steps[cur];
+    if (!st || st.type !== 'beat' || front.step !== st || !front.shot || !front.rect) return;
+    Z.open(zoomSource(st), e);
+  }
+
   /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
   var PHOTO_MIN = 124, PHOTO_MIN_TIGHT = 112;
   /* the words of a card are taller than the room the card has (their own height: a child that is on its way in does not count) */
@@ -814,10 +918,10 @@
   }
   /* inside a scene: the camera travels; a second picture of the same screen cross-fades in place */
   function travel(from, to, A) {
-    var tl = tlNow = new Timeline(), s = front, b = beatOf(to), shot = D.shots[b.shot];
+    var tl = tlNow = new Timeline(), s = front, b = beatOf(to), id = shotIdOf(D.scenes[to.scene], b), shot = D.shots[id];
     var ra = s.rect, rb = A.rect, tok = camToken(ra, rb), dur = tok.d, moves = Math.abs(ra.x - rb.x) + Math.abs(ra.y - rb.y) + Math.abs(ra.w - rb.w) > 0.01;
     spotOut(tl);
-    var oldDet = s.det, oldBase = s.base, swap = b.shot !== s.shotId;
+    var oldDet = s.det, oldBase = s.base, swap = id !== s.shotId;
     if (!moves) dur = swap ? T.sceneIn.d : T.detail.d;
     if (swap) {
       place(A.base, 0, 0, shot.w, shot.h, 't-pic'); A.base.alt = b.alt || D.scenes[to.scene].alt || ''; A.base.dataset.u = A.baseUrl;
@@ -826,7 +930,7 @@
     }
     var keepDet = oldDet && A.det && oldDet.dataset.u === A.detUrl && !swap;
     if (A.det && !keepDet) { s.addDet(A, 0.001); } else if (keepDet) { A.det = null; s.det = oldDet; } else s.det = null;
-    s.step = to; s.shotId = b.shot; s.shot = shot; s.rect = rb;
+    s.step = to; s.shotId = id; s.shot = shot; s.rect = rb;
     var cap = captionTo(tl, capOf(to));
     return frames2().then(function () {
       if (moves) { s.world.style.transform = camCss(shot, rb); tl.add(s.world, camFrames(shot, ra, rb, tok.fn), { duration: dur }); spotRide(tl, from, ra, rb, tok.fn, dur); }
@@ -846,6 +950,18 @@
     });
   }
 
+  /* A camera move needs the old picture and the new one in one layout: the same picture, or another capture of the same width.
+     A step whose picture is laid out differently (a phone's own picture after the wide screen, or back) dissolves in instead.
+     On a phone's own tall page two more cases dissolve. A step far down the same page: a move of several screens in one second
+     would rush past everything in between (measured: 3.7 screens in 1.3 s); a move of about one screen stays a move, like a
+     finger's scroll. And another capture seen from another place: two different pages cross-fading while the camera moves is
+     a blur of two texts; only where the view stays put (the same card in its next state) does the picture change in place. */
+  function sameLayout(to, A) {
+    var b = beatOf(to), id = shotIdOf(D.scenes[to.scene], b), r = front.rect, q = A && A.rect, lim = id === front.shotId ? 1.3 : 0.15;
+    if (id !== front.shotId && !(front.shot && D.shots[id].w === front.shot.w)) return false;
+    return !(id !== b.shot && r && q && (Math.abs(q.y - r.y) > lim * r.h || Math.abs(q.x - r.x) > lim * r.w));
+  }
+
   var pushed = 0;
   function run(idx, o) {
     var from = cur >= 0 ? steps[cur] : null, to = steps[idx];
@@ -859,7 +975,7 @@
     prepare(to).then(function (A) {
       clearTimeout(slow); root.removeAttribute('data-loading');
       var sameFrame = from && from.type === 'beat' && to.type === 'beat' && D.scenes[from.scene].frame === D.scenes[to.scene].frame;
-      if (sameFrame && from.scene === to.scene && !reduced() && front.step === from) return travel(from, to, A);
+      if (sameFrame && from.scene === to.scene && !reduced() && front.step === from && sameLayout(to, A)) return travel(from, to, A);
       if (sameFrame) return dissolve(from, to, A);
       return through(from, to, A);
     }).catch(function (e) {
@@ -876,6 +992,7 @@
   function request(idx, o) {
     idx = clamp(idx, 0, steps.length - 1); o = o || {};
     if (!o.keepAuto) stopAuto();
+    if (!o.fromHistory) zoomWant = false;                    // a new step was asked for: the enlarge that waited for the last one is dropped
     if (busy) {
       if (idx === target) { pending = null; return; }
       pending = { idx: idx, o: o };
@@ -897,6 +1014,7 @@
       if (P) keep[photoUrl(P)] = 1;
     });
     for (var u in cache) if (cache.hasOwnProperty(u) && !keep[u]) delete cache[u];
+    if (zoomWant) openZoom();                                // the enlarge button was pressed while this step was on its way
     if (auto.on) queueAuto();
   }
 
@@ -904,7 +1022,7 @@
   var upTimer = 0;
   function relayout() {
     measure();
-    if (capNow) fitLabel();
+    if (capNow) { fitLabel(); fitChapter(); }
     var st = steps[busy ? target : cur];
     if (!st) return;
     if (st.type === 'beat') {
@@ -912,13 +1030,26 @@
       applyFrame(sc.frame);
       [front, back].forEach(function (s) { if (s.shot) s.fitTo(sc.frame); });
       if (busy) { dirty = true; return; }
+      if (els.device.style.visibility === 'visible') setFrameWords(null, sc);     // the bar's room changed with the stage
       if (front.step === st) {
-        front.rect = rectFor(st);
-        front.world.style.transform = camCss(front.shot, front.rect);
-        if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+        if (front.shotId !== shotIdOf(sc, beatOf(st))) reshot(st);           // the stage crossed the phone limit: this step has another picture there
+        else {
+          front.rect = rectFor(st);
+          front.world.style.transform = camCss(front.shot, front.rect);
+          if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+        }
       }
       clearTimeout(upTimer); upTimer = setTimeout(upgrade, 260);
     } else { applyFrame(L.kind || 'browser'); fitCard(); }
+  }
+  /* after a resize the step on screen needs its other picture (the phone's own, or the wide one): put in place when it is decoded */
+  function reshot(st) {
+    var stamp = L.stamp;
+    prepare(st).then(function (A) {
+      if (!A || !A.base || busy || L.stamp !== stamp || front.step !== st) return;
+      front.build(st, A);
+      if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+    }, noop);
   }
   /* the window changed size during a move: glide the short distance to the new layout's camera instead of snapping */
   function resettle() {
@@ -934,6 +1065,7 @@
     if (busy) return;
     var st = steps[cur], n = need(st);
     if (!n || front.step !== st) return;
+    if (front.shotId !== shotIdOf(D.scenes[st.scene], beatOf(st))) return;      // its other picture is on the way (reshot)
     var stamp = L.stamp;
     if (front.base && front.base.dataset.u !== n.base) take(n.base).then(function (img) {
       if (busy || L.stamp !== stamp || front.step !== st) return;
@@ -981,7 +1113,7 @@
      climb again after they had clearly fallen, which is what a new push looks like. Everything else is dropped. */
   var wh = { t: 0, locked: false, lockT: 0, peak: 0, low: 0 };
   function onWheel(e) {
-    if (notesOpen()) return;                                  // the notes dialog scrolls by itself; the tour stays where it is
+    if (notesOpen() || zoomOpen()) return;                    // the notes dialog scrolls by itself, the enlarged screen moves with the wheel; the tour stays where it is
     if (e.ctrlKey) return;                                    // pinch zoom / browser zoom: leave it alone
     var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 600 : 1);
     if (Math.abs(e.deltaX) > Math.abs(dy)) { e.preventDefault(); return; }
@@ -1004,7 +1136,7 @@
     if (a > wh.peak) wh.peak = wh.low = a; else if (a < wh.low) wh.low = a;
   }
   function onKey(e) {
-    if (notesOpen()) return;                                  // the notes dialog has the keys (Escape closes it)
+    if (notesOpen() || zoomOpen()) return;                    // the notes dialog, or the enlarged screen, has the keys (Escape closes it)
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName, k = e.key, d = 0;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1099,6 +1231,10 @@
     els.next.addEventListener('click', function (e) { e.stopPropagation(); stepBy(1); });
     els.auto.addEventListener('click', function (e) { e.stopPropagation(); if (auto.on) stopAuto(); else { startAuto(); if (cur === 0) stepBy(1, { keepAuto: true }); } });
     if (els.close) els.close.addEventListener('click', onClose);
+    if (els.zoom) {
+      /* the viewer needs <dialog> and element.animate (zoom.js asks for the same): without them the button is not shown */
+      if (window.HTMLDialogElement && root.animate) els.zoom.addEventListener('click', openZoom); else els.zoom.hidden = true;
+    }
     if (els.notes) {
       els.notes.addEventListener('cancel', function (e) { e.preventDefault(); closeNotes(); });                  // Escape
       els.notes.addEventListener('click', function (e) { if (e.target === els.notes) closeNotes(); });            // a click beside the sheet

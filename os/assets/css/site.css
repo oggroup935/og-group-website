@@ -170,6 +170,13 @@ html[data-photos="temp"] .t-ai{display:none}
 .line>span{display:block}
 .hero .lead{margin-top:var(--s-6);max-width:31em;text-wrap:balance}
 .cta{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-7)}
+/* the film is the first thing to press on the main page (film.js): its button, the tours, then the way to join as a plain link */
+.cta--film{align-items:center}
+.film-l{display:inline-flex;align-items:center;gap:10px}
+.btn .film-ic{width:12px;height:12px}
+.film-dur{display:inline-flex;align-items:center;height:16px;margin-left:2px;padding-left:12px;border-left:1px solid rgba(12,19,32,.28);font:600 11px/1 var(--font-mono);letter-spacing:.06em}
+.cta--film .link{margin-left:var(--link-ml,var(--s-3))}
+.cta--film .btn{justify-content:var(--btn-jc,flex-start)}      /* --link-ml and --btn-jc: set where a narrow window re-arranges the row (see "main hero" below) */
 .hero .tag--in{bottom:calc(var(--peek) + 18px);left:var(--page-pad)}
 /* the rep page hero: shorter, no window under it */
 .hero--reps{height:70svh;min-height:540px}
@@ -193,6 +200,7 @@ html[data-photos="temp"] .t-ai{display:none}
   font:600 11px/1 var(--font-mono);letter-spacing:.03em;color:var(--mist-300);white-space:nowrap;overflow:hidden}
 .frame-addr svg{width:9px;height:10px;flex:none;opacity:.7}
 .frame-addr span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.frame-addr[hidden]{display:none} .frame-addr[hidden] + .tag{margin-left:auto}   /* a bar too narrow even for the site's name goes without the address (site.js fitBars); its tag stays at the right */
 .frame-bar .tag{flex:none;background:transparent;border-color:var(--line-gold);color:var(--gold-300);padding:5px 7px 4px;font-size:10px}
 .frame-view{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E4E6EA}
 .frame-view img{display:block;width:100%;height:auto}
@@ -435,7 +443,8 @@ fieldset.field{border:0;padding:0;min-width:0}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 
-/* ---------- the enlarged view: a screen frame opens its whole capture, large (site.js zoomViewer; data-zoom in the pages)
+/* ---------- the enlarged view: a screen frame opens its whole capture, large (site.js zoomViewer; data-zoom in the pages).
+   The dialog itself and its styles are in zoom.js, shared with the tours; here is only what the page's own frames need.
    The button in the frame's bar is a plain link to the picture file when there is no JavaScript. */
 .zoom-btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:22px;border:1px solid var(--line-gold);border-radius:var(--r-1);color:var(--gold-300);
   transition:background-color var(--dur-1) linear,color var(--dur-1) linear}
@@ -452,41 +461,13 @@ fieldset.field{border:0;padding:0;min-width:0}
 .zoom-hint svg{width:11px;height:11px;flex:none}
 .feat-shot .zoom-hint{position:relative;margin-top:12px}
 @media (max-width:720px),(hover:none){.can-zoom .zoom-hint{display:flex}}
-.zv{position:fixed;inset:0;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--mist-50);overflow:hidden;
-  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:contain;outline:0}
-.zv::backdrop{background:transparent}
-.zv-back{position:absolute;inset:0;background:var(--night-950);opacity:0}
-.zv-stage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
-.zv-stage.is-drag{cursor:grabbing}
-.zv-pic{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;border-radius:10px;overflow:hidden;background:#E4E6EA;box-shadow:0 0 0 1px rgba(242,238,228,.08),0 40px 90px -40px rgba(0,0,0,.8)}
-.zv-pic img{position:absolute;left:0;top:0;display:block;width:100%;height:auto;max-width:none;pointer-events:none;-webkit-user-drag:none}   /* the first one (.zv-lo) is the frame's own picture, placed by site.js on the part it shows */
-.zv-pic .zv-hi{height:100%;opacity:0;transition:opacity 220ms linear}
-.zv-pic .zv-hi.is-in{opacity:1}
-.zv-top,.zv-bot{position:absolute;left:0;right:0;display:flex;align-items:center;gap:10px;background:var(--night-900);opacity:0;pointer-events:none;transition:opacity var(--dur-1) linear}
-.zv-top{top:0;padding:calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line-night)}
-.zv-bot{bottom:0;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid var(--line-night)}
-.zv.is-open .zv-top,.zv.is-open .zv-bot{opacity:1;transition:opacity 240ms linear 320ms}   /* the two bars come in when the page behind has gone dark, and leave first */
-.zv.is-open .zv-top>*,.zv.is-open .zv-bot>*{pointer-events:auto}
-.zv-top .frame-addr{flex:0 1 auto;margin:0;justify-content:flex-start}
-.zv-top .tag{flex:none;background:transparent;border-color:var(--line-gold);color:var(--gold-300);padding:5px 7px 4px;font-size:10px}
-.zv-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid var(--line-night-strong);background:var(--night-800);color:var(--mist-50);cursor:pointer;-webkit-tap-highlight-color:transparent;
-  transition:border-color var(--dur-1) linear,color var(--dur-1) linear}
-.zv-btn svg{width:14px;height:14px}
-.zv-btn:disabled{opacity:.38;cursor:default}
-@media (hover:hover){.zv-btn:not(:disabled):hover{border-color:var(--gold-300);color:var(--gold-200)}}
-.zv-btn:focus-visible,.zoom-btn:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
-.zv-x{margin-left:auto}
-.zv-say{flex:1 1 auto;min-width:0;font:600 10px/1.5 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mist-300);transition:opacity var(--dur-3) linear}
-.zv-say.is-used{opacity:0}
-.zv-credit{flex:none;font:600 10px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist-400)}
-.zv-say .m-touch{display:none}
-@media (hover:none){.zv-say .m-touch{display:inline} .zv-say .m-mouse{display:none}}
+.zoom-btn:focus-visible{outline:2px solid var(--gold-300);outline-offset:2px}
 
 /* ---------- phone and tablet */
 @media (max-width:1000px){
   .nav-links .link{display:none}
   .tours,.join{grid-template-columns:1fr;max-width:560px} .join{row-gap:0} .jcard{grid-row:auto;display:block;margin-bottom:var(--gutter)} .jcard>*{display:block} .jcard .btn{display:inline-flex}
-  .tour-shot img{width:max(480px,100%)}   /* 0.6 scale or more: never a whole desktop screen squeezed */
+  .tour-shot img{width:100%}   /* one column: the whole screen (slots card-*-full). The half-scale crop of the wide layout would be cut at its right edge here */
   .feat{display:block} .feat-shot{margin-top:var(--s-7);width:min(100%,var(--feat-w))}
   .band{gap:12px} .band .ph:nth-child(1){grid-column:1/-1} .band .ph:nth-child(2){grid-column:1/span 5;aspect-ratio:4/5} .band .ph:nth-child(4){grid-column:6/span 7;aspect-ratio:auto}
   .band-line{grid-column:1/-1;grid-row:3;padding:var(--s-4) 0 0}
@@ -515,6 +496,7 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero--reps{min-height:0}
   .hero--reps .wrap{padding-bottom:var(--s-7)}
   .cta .btn{flex:1 1 100%;justify-content:space-between}
+  .cta--film .link{margin:0 auto;padding:13px 8px} .film-dur{border-left:0;padding-left:0}
   .frame-bar{height:30px} .frame-bar{gap:8px;padding:0 10px} .frame-dots{display:none} .frame-addr{flex:0 1 auto;justify-content:flex-start;margin-left:0;padding:0 8px;font-size:10px} .frame-addr svg{display:none}
   .entry-mark{width:156px;height:107px;margin:-70px 0 0 -78px} .entry-title{top:calc(50% + 62px)}
   /* phone: the note is a caption strip under the picture, so it never covers the feature */
@@ -522,9 +504,8 @@ fieldset.field{border:0;padding:0;min-width:0}
   .js .rv .cam-note{transform:none}
   .field-row{grid-template-columns:1fr}
   .tg{flex:1 1 calc(50% - var(--s-2));justify-content:flex-start}
-  .frame-view.layers{aspect-ratio:554/590}   /* phones show only the map itself (slots field-*-phone), with its credit line */
+  .frame-view.layers{aspect-ratio:653/648}   /* phones show only the map itself (slots field-*-phone): every label whole, the zoom buttons whole, its credit line inside */
   .frame-view[style*="--p-ar"]{aspect-ratio:var(--p-ar)}   /* a chapter with a phone capture as its base picture: a taller frame, so the feature stands whole */
-  .tour-shot img{width:100%}                 /* the whole screen (slots card-*-full): a phone card is too narrow for the half-scale crop */
   .zoom-btn{width:26px;height:22px}
   .foot-base{flex-direction:column}
 }
@@ -538,12 +519,31 @@ fieldset.field{border:0;padding:0;min-width:0}
 @media (max-aspect-ratio:5/4){
   .hero:not(.hero--reps) h1{font-size:clamp(36px,4.8vw,78px)}
 }
+/* Side by side, the film button, the tours button and the link to the join section in one row would reach the porch in a
+   window narrower than 1240px (a tablet held the wide way, a small laptop window). The row is kept too narrow for all
+   three there, so the pieces take two or three rows:
+   - 1024px and wider: the two buttons, and the link under them.
+   - narrower than 1024px, or narrower than 1100px in a window squarer than 13:10 (the house stands further left there):
+     even the two buttons would come too near the house, so they stand one under the other, equally wide, the link last.
+   - narrower than 1024px and short as well: three rows would push the photo's tag off the first screen, so the film
+     button takes the first row, the tours button and the link the second.
+   (Stacked, the words stand under the photo and the row is as everywhere: see the reset there.) */
+@media (min-width:1024px) and (max-width:1239px){
+  .hero:not(.hero--reps) .cta--film{max-width:480px;--link-ml:0px}
+}
+@media (min-width:800px) and (max-width:1023px) and (min-height:761px),(min-width:1024px) and (max-width:1099px) and (max-aspect-ratio:13/10){
+  .hero:not(.hero--reps) .cta--film{flex-direction:column;align-items:stretch;width:max-content;--link-ml:0px;--btn-jc:space-between}
+  .hero:not(.hero--reps) .cta--film .link{align-self:flex-start}
+}
+@media (min-width:800px) and (max-width:1023px) and (max-height:760px){
+  .hero:not(.hero--reps) .cta--film{max-width:330px}
+}
 /* a short window (a small laptop, with the browser's own bars): tighter steps and a slightly smaller headline, so the
    first screen still ends on the top edge of the app window */
 @media (min-width:800px) and (max-height:740px){
   .hero:not(.hero--reps) h1{font-size:clamp(40px,min(5.4vw,10.6vh),78px)}
   .hero:not(.hero--reps) .lead{margin-top:var(--s-5)}
-  .hero:not(.hero--reps) .cta{margin-top:var(--s-6);margin-bottom:var(--s-5)}
+  .hero:not(.hero--reps) .cta{margin-top:var(--s-6);margin-bottom:44px}   /* the words stand a little above the middle: the headline's last line stays clear of the porch roof (1280 x 720) */
 }
 /* shorter still: the gold line would sit right under the logo and read as its underline, so it is left out */
 @media (min-width:800px) and (max-height:680px){
@@ -562,6 +562,8 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero:not(.hero--reps) .wrap{grid-area:2/1;position:relative;padding-top:var(--s-4);padding-bottom:calc(var(--peek) + 6vh)}
   .hero:not(.hero--reps) .rule{margin-top:0}
   .hero:not(.hero--reps) .cta{margin-bottom:0}
+  .hero:not(.hero--reps) .cta--film{max-width:none;flex-direction:row;align-items:center;width:auto;--link-ml:initial;--btn-jc:initial}
+  .hero:not(.hero--reps) .cta--film .link{align-self:auto}
   .hero:not(.hero--reps) h1{font-size:clamp(40px,5.4vw,78px)}
   .hero:not(.hero--reps) .lead{max-width:31em}
   /* the picture's tag is its caption here: on the lower left of the band, under the house */
@@ -591,6 +593,17 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero:not(.hero--reps) .wrap{padding-bottom:calc(var(--peek) + 44px)}
   .hero:not(.hero--reps) h1{font-size:min(40px,9.8vw)}
   .hero:not(.hero--reps) .tag--in{bottom:calc(100% + var(--s-3))}
+}
+@media (max-width:640px) and (max-height:600px){
+  /* a short phone (an iPhone SE with the browser's bars, 375 x 548): a lower band and tighter steps, so the first button,
+     the film, is in the first view. The whole house still stands between the header and its tag; the gold line is left out. */
+  .hero:not(.hero--reps){--band-min:274px}                    /* less, and the roof goes behind the header or the house onto its tag */
+  .hero:not(.hero--reps) .wrap{padding-top:var(--s-2)}
+  .hero:not(.hero--reps) .rule{display:none}
+  .hero:not(.hero--reps) .label{margin-top:0}
+  .hero:not(.hero--reps) h1{margin-top:var(--s-4);font-size:min(34px,9.2vw)}
+  .hero:not(.hero--reps) .lead{margin-top:var(--s-4)}
+  .hero:not(.hero--reps) .cta{margin-top:var(--s-5)}
 }
 @media (max-width:350px){
   /* the smallest phones: the tag and the label each stay on one line */

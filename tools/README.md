@@ -112,6 +112,9 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
 | `box` | Push in on a named box (or `{ "x":..., "y":..., "w":..., "h":... }` written in place). |
 | `phoneBox` | A tighter box used on phones (screens narrower than 480 CSS px). See "Phones". |
 | `pad` / `phonePad` | Air around the box in layout px. Default 28 / 14. |
+| `phoneView` | The exact part of the picture a phone shows on this beat: `{ "x":..., "y":..., "w":... }` in layout px (the height is w / 1.6). The same content on every phone width. With it `phoneBox` only names the lit window (leave it out for none) and `phonePad` has no effect. |
+| `phoneShot` | Id of a picture of this screen captured in a narrow window (450 layout px). Phones show it on this beat instead of a close-up of the wide screen: its lines wrap, so none is cut. `phoneView` and `phoneBox` are then read on that picture. |
+| `phoneAir` | The light's margin around the lit window on phones, in screen px: one number or `[top, right, bottom, left]`, each 0 to 16. Default 6. For a box that stands close under another line. |
 | `highlight` | `false`: do not dim the surroundings after the camera lands. Default: on (skipped by itself when the box fills the screen). |
 | `glide` | Instead of `box`: keep the full width and scroll down like a page, to a named box or to a number (layout px from the top). |
 | `shot` | Switch to another picture of the same screen (same layout width). It cross-fades in place and stays for the following beats. Give the beat its own `alt`. |
@@ -236,6 +239,12 @@ the window (or its top edge 32 px under the window's top when it is taller than 
 orientation. A push-in ends at 0.9 of real size or more (and never above 1.33): the view is about 407 x 254 layout px. A box
 larger than that is shown **from its top-left corner**. Give `phoneBox` to choose the part that matters (the number, the
 headline, the first row). `--check` prints a note for every box that will be cut this way.
+
+Better than a tighter box: say exactly what the phone shows. `phoneView` fixes the part of the picture, chosen so that no
+word is cut at any edge. Where the wide screen's lines cannot fit a phone at all, `phoneShot` names a capture of the same
+screen in a 450 px window (ids ending in `-n` in the capture specs): the text wraps there as it does in the app on a phone.
+The player changes to that picture with a camera move when the view stays in place, and with a calm cross-fade otherwise.
+`node tools/check/tour-phone-edges.mjs --all` reads the masters and fails when a phone close-up cuts ink at an edge.
 
 **Phone frames.** A 390 px wide capture (viewport 390 x 844) gets `"frame": "phone"`. Do not put a phone picture in a browser
 frame (warning). `phoneBox` has no effect there. Pictures of one scene must share a layout width (error).
@@ -412,9 +421,10 @@ node tools/check/tour-shot.cjs --url http://localhost:4480/os/tour_admin.html --
 node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/smooth [--mobile]     # every step change at quarter speed, a frame per 100 ms; flags jumps
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
-node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
+node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 74 window sizes: is the house clear of the words?
 node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
 node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
+node tools/check/tour-phone-edges.mjs --all                                              # every phone close-up, read on the masters: fails when a word is cut at an edge of the view (no browser)
 node tools/check/tour-notes.cjs investor [outdir]                                      # the "Sources and notes" window of a tour at six window sizes
 node tools/check/investor-page.cjs [outdir]                                            # investor page: cameras (laptop, phone), arrival at #invite, tour links and the way back, the form, reduced motion, no-JS, 7 sizes
 ```
@@ -639,7 +649,8 @@ beside it: take the pictures again if the setting changes.
 
 **Phones show a small part of a wide screen.** A close-up on a phone is about 407 x 254 picture px (see "Phones").
 For a wide panel, give a `phoneBox` (tours) or a `phone` slot and camera box (pages) that holds whole lines. Where a
-panel's lines are wider than that, they are cut at the right: the true fix is a phone-wide capture of that screen.
+panel's lines are wider than that, they are cut at the right: give the beat a `phoneShot`, a phone-wide capture of that
+screen (tours), or a `pbase` picture (pages).
 
 ## The investor page (22 Dec 2026): `os/investors.html`
 
@@ -685,3 +696,117 @@ live in their own folder, `final/investors/` (`investors-hero`, `inv-band-main`,
 
 **Checks.** `tools/check/investor-page.cjs` (above). `page-checks.cjs` and `hero-fit.cjs` still know the main page
 and the rep page only.
+
+## The enlarged screen and the film (22 Dec 2026, evening)
+
+### One viewer for pages and tours: `os/assets/js/zoom.js`
+
+A screen picture opens whole and large in a dialog: it grows out of its frame and goes back into it; there it is
+dragged, pinched, wheeled, stepped with two buttons, and closed (button, Escape, a tap beside it, Back). The dialog's
+styles are inside the script, so a page needs nothing but the script tag. `window.OGZoom = { open(source, event),
+close(), isOpen() }`. A **source** says what opens and where it stands (the head of `zoom.js` lists every field):
+`z` (size of the capture, the file widths, the words of the two bars), `url(width)`, `seat()` (where the frame's own
+picture stands now), `pics(seat)` (the pictures the frame shows, which stand in until the large file is there),
+`inside(target)`, `hide(on)` (the frame stands empty while its picture is out).
+
+- **Pages** (`site.js`, `zoomViewer()`): every frame with `data-zoom` (table `Z` in `build-pages.mjs`). A click or tap
+  on the picture, or the small button in the frame's bar, opens it.
+- **Tours** (`tour.js`, `zoomSource()` / `openZoom()`): the button `#t-zoom` in the frame's bar (in the phone frame:
+  under the screen, beside the tag). The owner's rule (22.12): the button opens the whole screen, **a click on the
+  picture stays "next step"**. What the step shows is what opens (its phone capture where the step has one), from the
+  very view the camera holds. While it is open the tour does not listen to keys or the wheel and autoplay is stopped;
+  pressed during a move, it opens when the move has landed (`zoomWant`, read in `idle()`).
+
+What the viewer does by itself: the first file comes first and a larger one only when the size shown has more device
+pixels than it holds; a thin gold line under the top bar when a file takes more than 450 ms; an address that has no
+room in the bar shows its host alone (never cut with dots, see below); the bars come when the dark backdrop is whole and go
+before it goes; on a tablet (the whole screen fits at 0.6 of its real size or more) it opens whole; slim bars on a
+phone held the wide way; with a map credit the narrow lower bar shows the credit, not the hint.
+
+**The address in a bar is never cut with dots.** Three bars show where a screen lives: the frame's bar on a page
+(`site.js`, `fitBars()`), the frame's bar in a tour (`tour.js`, `addrOf()`), and the viewer's top bar (`zoom.js`,
+`fitAddr()`). All three follow one rule: the whole address; where it has no room beside the tag, the site's name alone
+(`ogdeals.company`); where even that has no room, no address (the pill is left out with `hidden`, the tag stays whole
+at the right). The tag is never shortened. In practice only a bar with the long tag "Sample data · AI images" goes
+without an address, and only on a phone under about 400 px wide.
+The fit is measured in fractions of a pixel: the width the words get (`getComputedStyle(span).width`) against the
+width they need when nothing shrinks them (the same, with `flex: none` for that one read). Do not go back to
+`scrollWidth` and `clientWidth`: they are whole numbers, so an address one pixel too long counted as a fit and the
+browser cut it ("ogdeals.company/admin/disqualifi…" in the Admin tour on a phone, found 22.12 in a walk sheet). In a
+tour the address is measured beside the tag it will stand next to, also while the old tag is still fading out.
+Without the script a page's bar falls back to its style, which shortens the address with dots.
+`tools/check/bar-fit.cjs` is the same measure for the checks: `phone-pages.cjs` (every page frame and every viewer
+bar), `tour-zoom.cjs`, and `tour-walk.cjs`, which marks a step `ADDR-CUT` (cut) or `ADDR-SHORT` (the bar has room for
+more than it shows).
+
+**The chapter line of a tour is never cut with dots either** (`tour.js`, `fitChapter()`). On a phone, and in a tight
+desktop window, the count and the chapter share one line ("03 / 12  Chapter 2 · Look before you pay"). Up to 22.12
+that line ended in dots where it had no room: every step on a phone 360 px wide, the first chapter of the Investor
+tour up to 390 px. Now a line without room shows the chapter's name alone ("Look before you pay"); the count stays.
+Same measure as the bars. `tour-walk.cjs` marks a step `CHAPTER-CUT` when the line is cut, and prints on how many
+steps the name stands alone (430 px wide: none).
+
+**One more width for tour screens: 3840 px, AVIF only** (`SETTINGS.zoomPx` in `encode-shots.mjs`). On a phone a desktop
+screen opens at 0.8 of its real size, 1024 CSS px. On a phone with 3 device px per CSS px that is 3072 px, more than
+the 2560 px file holds, so the picture would be stretched 1.2 times. The viewer asks for the 3840 px file only then
+(and when the visitor zooms in). The stage is at most 1280 CSS px wide, so it asks for this file only on a display
+with more than 2 device px per CSS px. No
+fallback is made at this width: a browser without AVIF stays on 2560. 78 files, 32.8 MB in the repo (431 KB a file on
+average, the largest 1.2 MB); the one small capture that is narrower than 3840 px has none.
+
+### The film: `os/assets/film/`, `os/assets/js/film.js`
+
+The owner's decision (22.12): the narrated film (2:55) is the headline of the main page. The first screen keeps its
+photo (the film opens on the same photo); its first, gold button is "Watch the film · 2:55", then "See the three
+tours", then the plain link "How to join". The lede lost its second sentence.
+
+- **Files.** `og-os-film-1080p60.mp4` (computers and tablets, about 47 MB), `og-os-film-1080p30.mp4` (phones and small
+  windows, about 32 MB), `og-os-film.en.vtt` (the narration as captions, cut at sentence ends). Each mp4 stays under
+  50 MB (GitHub warns above that). The master (9 Mbit/s) is not in the repo: `/mnt/project-files/lior-video/
+  OG_OS_Film_v2_master_1080p60.mp4`, its sources in `lior-video/src/` (the caption times come from `timeline.json`).
+- **Encodes** (two passes, so the size is known beforehand; checked by eye against the master on the dark sky of the
+  first photo and on app text):
+
+  ```sh
+  C="-pix_fmt yuv420p -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -x264-params aq-mode=3"
+  ffmpeg -y -i master.mp4 -map 0:v:0 -an -c:v libx264 -preset slow -b:v 2000k -maxrate 4500k -bufsize 9000k -g 120 -keyint_min 60 -level 4.2 $C -pass 1 -passlogfile p60 -f null /dev/null
+  ffmpeg -y -i master.mp4 -map 0:v:0 -map 0:a:0 -c:v libx264 -preset slow -b:v 2000k -maxrate 4500k -bufsize 9000k -g 120 -keyint_min 60 -level 4.2 $C -pass 2 -passlogfile p60 -c:a aac -b:a 144k -ar 48000 -movflags +faststart og-os-film-1080p60.mp4
+  ffmpeg -y -i master.mp4 -map 0:v:0 -an -r 30 -c:v libx264 -preset slow -b:v 1300k -maxrate 3000k -bufsize 6000k -g 60 -keyint_min 30 -level 4.0 $C -pass 1 -passlogfile p30 -f null /dev/null
+  ffmpeg -y -i master.mp4 -map 0:v:0 -map 0:a:0 -r 30 -c:v libx264 -preset slow -b:v 1300k -maxrate 3000k -bufsize 6000k -g 60 -keyint_min 30 -level 4.0 $C -pass 2 -passlogfile p30 -c:a aac -b:a 128k -ar 48000 -movflags +faststart og-os-film-1080p30.mp4
+  ```
+- **The page** (`build-pages.mjs`, `FILM`): the button is a plain link to the 30 fps file and carries
+  `data-film = { hd, sd, cc }`. The film's length on the button is read from the captions file: its `NOTE` line must
+  hold it, like `(2:55)`. A new film = new files under the same names, a new `.vtt`, then `node tools/build-pages.mjs`
+  (the `?v=` of each file follows its bytes).
+- **The player** (`film.js`): a dialog on the film's own night colour with the browser's own controls. Nothing of the
+  film is fetched before the visitor reaches for the button (pointer, touch or focus: then only its first kB). A phone
+  gets the 30 fps file full screen, the wide way round where the browser allows (an iPhone opens its own player).
+  Closing: button, Escape, Back, a click beside the film, leaving full screen on a phone, the film's end. Opened again,
+  it goes on where it was left. Captions are off until the visitor turns them on.
+- `tools/serve.mjs` answers `Range` requests (a film is fetched in parts), as the live host does.
+
+### The first screen after the film button
+
+`tools/check/hero-fit.cjs` now measures the FIRST button (the film): it must be in the first view. Two rules came
+with it (`site.css`, main hero): in a short side-by-side window the words stand a little above the middle (1280 x 720:
+the headline's last line stays clear of the porch roof); on a short phone (up to 600 px high, an iPhone SE with the
+browser's bars) the band is 274 px, the gold line is left out and the steps are tighter. Still "to look at" there:
+windows that are wide and short at once (850 x 700, 700 x 500, a phone held the wide way): the photo band fills the
+first view and the film button is one scroll down.
+
+**The film row beside the house.** Side by side, the film button, the tours button and the link to the join section in
+one row are about 530 px wide, and in a window narrower than 1240 px that row reached the porch (a tablet held the wide way:
+the link stood on the porch post). The row is now kept too narrow for all three there (`site.css`, "main hero"):
+from 1024 px the two buttons with the link under them; narrower, or nearly square up to 1100 px, the two buttons one
+under the other, equally wide, with the link last; narrower and short as well (up to 760 px high), the film button in the
+first row, the tours button and the link in the second. Stacked, the row is as everywhere. `hero-fit.cjs` has nine sizes
+for it. One size stays "to look at": at 800 x 600 the photo's tag ends over the dark bushes at the house's lower left
+(the outline counts them), not over the house.
+
+### Checks
+
+```sh
+node tools/check/phone-pages.cjs [outdir] [--sizes 430x719] [--pages index,reps,investors] [--no-desktop]   # the three pages at five phone windows + a laptop: whole screens, every frame's enlarged view (open, drag, pinch, buttons, X, Back)
+node tools/check/tour-zoom.cjs [outdir] [--tours admin] [--sizes 430x719,1440x900] [--dpr 2] [--all]         # the tours' enlarge button: in the bar, opens the step's picture sharp, the tour stands still meanwhile, X / Back / Escape, a click on the picture is still "next"
+node tools/check/tour-zoom.cjs [outdir] --sizes 430x719 --dpr 3                                              # the same on a 3x phone: the 3840 px file must follow the first one
+```

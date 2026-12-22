@@ -579,9 +579,13 @@
             },
             {
               "box": "goals",
+              "phoneView": {
+                "x": 261,
+                "y": 452,
+                "w": 358
+              },
               "pad": 54,
               "phoneBox": "goalcard",
-              "phonePad": 14,
               "title": "Your goals, counted for you",
               "text": "Set goals for the day, the week or the month. Each goal shows where you stand."
             }
@@ -615,23 +619,31 @@
               "shot": "02-import-check",
               "box": "counted",
               "pad": 30,
-              "phoneBox": "countedLeft",
-              "phonePad": 2,
               "title": "Sorted before it is saved",
               "alt": "The Check and import step: one uploaded file sorted into counted groups, before anything is saved.",
-              "text": "The app sorts every row into counted groups. Nothing is saved until you press Import."
+              "text": "The app sorts every row into counted groups. Nothing is saved until you press Import.",
+              "phoneShot": "02-import-check-n",
+              "phoneView": {
+                "x": 0,
+                "y": 440,
+                "w": 450
+              }
             },
             {
               "shot": "02-import-receipt",
               "box": "receiptView",
               "pad": 30,
               "highlight": false,
-              "phoneBox": "receiptLeft",
-              "phonePad": 14,
               "label": "After the import",
               "title": "A receipt for every import",
               "alt": "The Imported step: a receipt that says where the people of the file went.",
-              "text": "After the import, a receipt shows where everyone went. One Undo takes it all back."
+              "text": "After the import, a receipt shows where everyone went. One Undo takes it all back.",
+              "phoneShot": "02-import-receipt-n",
+              "phoneView": {
+                "x": 0,
+                "y": 333,
+                "w": 450
+              }
             }
           ]
         },
@@ -648,9 +660,12 @@
             },
             {
               "box": "cardsRow",
+              "phoneView": {
+                "x": 172,
+                "y": 1109,
+                "w": 340
+              },
               "pad": 49,
-              "phoneBox": "firstCardTop",
-              "phonePad": 14,
               "title": "One card per lead",
               "text": "Each card shows the score, the next step and an estimated value."
             }
@@ -669,9 +684,12 @@
             },
             {
               "box": "list",
+              "phoneView": {
+                "x": 636,
+                "y": 508,
+                "w": 397
+              },
               "pad": 12,
-              "phoneBox": "reasons2",
-              "phonePad": 14,
               "title": "Kept with the reason",
               "text": "Each lead keeps the reason it left. One press on Revive brings it back."
             }
@@ -762,10 +780,15 @@
             {
               "box": "verdict",
               "pad": 78,
-              "phoneBox": "maxoffer",
-              "phonePad": 14,
               "title": "The Deal Verdict",
-              "text": "The Deal Verdict gives one answer, your suggested top offer, and what to check before you sign."
+              "text": "The Deal Verdict gives one answer, your suggested top offer, and what to check before you sign.",
+              "phoneShot": "05-lead-verdict-n",
+              "phoneView": {
+                "x": 0,
+                "y": 116.75,
+                "w": 450
+              },
+              "phoneBox": "maxoffer"
             }
           ]
         },
@@ -783,10 +806,14 @@
             {
               "box": "fiveTiles",
               "pad": 34,
-              "phoneBox": "threeTiles",
-              "phonePad": 6,
               "title": "Ready before you dial",
-              "text": "Before you dial, you see the owner's price, the estimated after-repair value (ARV) and your suggested offers."
+              "text": "Before you dial, you see the owner's price, the estimated after-repair value (ARV) and your suggested offers.",
+              "phoneShot": "06-call-screen-n",
+              "phoneView": {
+                "x": 0,
+                "y": 182,
+                "w": 450
+              }
             }
           ]
         },
@@ -804,10 +831,14 @@
             {
               "box": "hero",
               "pad": 10,
-              "phoneBox": "heroLeft",
-              "phonePad": 7,
               "title": "What happened last time",
-              "text": "Each card shows what happened on the last call, the next step and when it is due."
+              "text": "Each card shows what happened on the last call, the next step and when it is due.",
+              "phoneShot": "07-follow-ups-n",
+              "phoneView": {
+                "x": 0,
+                "y": 139.5,
+                "w": 450
+              }
             }
           ]
         },
@@ -824,9 +855,12 @@
             },
             {
               "box": "ranked",
+              "phoneView": {
+                "x": 278,
+                "y": 428,
+                "w": 412
+              },
               "pad": 23,
-              "phoneBox": "rankedLeft",
-              "phonePad": 14,
               "title": "Ranked, with a reason",
               "text": "The best ones are at the top, each with a score and the main reason to call."
             }
@@ -845,9 +879,12 @@
             },
             {
               "box": "rows",
+              "phoneView": {
+                "x": 241,
+                "y": 377,
+                "w": 428
+              },
               "pad": 65,
-              "phoneBox": "rowsLeft",
-              "phonePad": 14,
               "title": "One row per call",
               "text": "Each row is one call: the lead, who called, when, how long and the result."
             }
@@ -866,9 +903,12 @@
             },
             {
               "box": "reps",
+              "phoneView": {
+                "x": 251,
+                "y": 663,
+                "w": 372
+              },
               "pad": 17,
-              "phoneBox": "repLeft",
-              "phonePad": 4,
               "title": "One card per sales rep",
               "text": "Each sales rep has a card with the same counts: calls, answer rate, follow-ups and offers."
             }
@@ -887,9 +927,13 @@
             },
             {
               "box": "callTiles",
+              "phoneView": {
+                "x": 188,
+                "y": 176,
+                "w": 340
+              },
               "pad": 400,
               "phoneBox": "callsTile",
-              "phonePad": 14,
               "title": "The rep's own counts",
               "text": "The counts are this rep's own: calls logged, calls answered and the average length of a call."
             }
@@ -943,9 +987,12 @@
             },
             {
               "box": "twoDeals",
+              "phoneView": {
+                "x": 894,
+                "y": 781,
+                "w": 368
+              },
               "pad": 30,
-              "phoneBox": "twoStages",
-              "phonePad": 22,
               "title": "Where each deal stands",
               "text": "Each deal shows its stage, its next step and how many days it has waited there."
             }
@@ -986,18 +1033,28 @@
               "shot": "11-deal-contract-room",
               "box": "step3",
               "pad": 34,
-              "phonePad": 19,
               "title": "The Contract room",
               "alt": "Lower on the same deal page, the Contract room: numbered steps, signed papers and the dates of the contract.",
-              "text": "The Contract room keeps the steps in order. A signed contract sets every date."
+              "text": "The Contract room keeps the steps in order. A signed contract sets every date.",
+              "phoneShot": "11-deal-contract-room-n",
+              "phoneView": {
+                "x": 5,
+                "y": 870,
+                "w": 440
+              }
             },
             {
               "box": "step4",
               "pad": 34,
-              "phonePad": 5,
               "label": "The next step",
               "title": "Find a buyer in time",
-              "text": "The next step carries its own deadline: find a buyer before the last day to cancel."
+              "text": "The next step carries its own deadline: find a buyer before the last day to cancel.",
+              "phoneShot": "11-deal-contract-room-n",
+              "phoneView": {
+                "x": 0,
+                "y": 1139.5,
+                "w": 450
+              }
             }
           ]
         },
@@ -1035,9 +1092,13 @@
             },
             {
               "box": "papers",
+              "phoneView": {
+                "x": 260,
+                "y": 316,
+                "w": 355
+              },
               "pad": 16,
               "highlight": false,
-              "phonePad": 14,
               "title": "Filled in for each deal",
               "text": "Paste the contract your lawyer checked. Each deal then fills in the address, price, seller and dates."
             }
@@ -1110,10 +1171,13 @@
             },
             {
               "box": "cards",
+              "phoneView": {
+                "x": 238,
+                "y": 707,
+                "w": 366
+              },
               "pad": 12,
               "highlight": false,
-              "phoneBox": "card1top",
-              "phonePad": 0,
               "title": "Each buyer's buy box",
               "text": "Each card shows the buyer's buy box: where they buy, their top price and the repairs they accept."
             }
@@ -1132,9 +1196,12 @@
             },
             {
               "box": "stats",
+              "phoneView": {
+                "x": 258,
+                "y": 189,
+                "w": 402
+              },
               "pad": 400,
-              "phoneBox": "importPhone",
-              "phonePad": 6,
               "title": "Checked before it is saved",
               "text": "Every row is checked against the buyers you already have before anything is saved."
             }
@@ -1154,10 +1221,14 @@
             {
               "box": "invite",
               "pad": 22,
-              "phoneBox": "invitePhone",
-              "phonePad": 0,
               "title": "The message, written for you",
-              "text": "Create a link and the app writes the message for you, under your business name."
+              "text": "Create a link and the app writes the message for you, under your business name.",
+              "phoneShot": "03-invite-buyers-n",
+              "phoneView": {
+                "x": 0,
+                "y": 294,
+                "w": 450
+              }
             }
           ]
         },
@@ -1385,9 +1456,12 @@
             },
             {
               "box": "cashLeft",
+              "phoneView": {
+                "x": 526,
+                "y": 177,
+                "w": 340
+              },
               "pad": 400,
-              "phoneBox": "runwayPhone",
-              "phonePad": 14,
               "title": "How long the cash lasts",
               "text": "Runway estimates how many months your cash lasts at today's monthly cost."
             }
@@ -1408,10 +1482,15 @@
             {
               "box": "connections",
               "pad": 22,
-              "phoneBox": "leftCardsPhone",
-              "phonePad": 0,
               "title": "See what is active",
-              "text": "A service OG opened for you is marked active. Connecting your own account is optional."
+              "text": "A service OG opened for you is marked active. Connecting your own account is optional.",
+              "phoneShot": "11-integrations-n",
+              "phoneView": {
+                "x": 17,
+                "y": 466.25,
+                "w": 416
+              },
+              "phoneBox": "fromOg"
             }
           ]
         },
@@ -1428,10 +1507,13 @@
             },
             {
               "box": "detailsView",
+              "phoneView": {
+                "x": 217,
+                "y": 304,
+                "w": 384
+              },
               "pad": 0,
               "highlight": false,
-              "phoneBox": "detailsPhone",
-              "phonePad": 0,
               "title": "Filled in from your request",
               "text": "The app fills them in from your sign-up request. You check them and save."
             }

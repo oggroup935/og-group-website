@@ -203,8 +203,44 @@ export function resolveTour(m, load) {
           const box = boxOf(s, b.box, where, "box");
           if (box) {
             o.mode = "box"; o.box = box; o.pad = b.pad;
-            if (b.phoneBox != null) { o.pbox = boxOf(s, b.phoneBox, where, "phoneBox") || undefined; if (frame === "phone") warn(where, `"phoneBox" has no effect in a phone frame`); }
+            /* "phoneShot": on a phone this beat shows another picture of the same screen, captured in a narrow window. There the
+               screen's lines wrap, where a close-up of the wide screen would cut them at the frame. "phoneView" and "phoneBox"
+               are then read on that picture (no "phoneView": its full width, from the top). The player changes to it with a
+               dissolve, since no camera move leads from one layout to the other. */
+            let ps = s;
+            if (b.phoneShot != null) {
+              if (frame === "phone") warn(where, `"phoneShot" has no effect in a phone frame`);
+              else {
+                const x = useShot(b.phoneShot, where);
+                if (!x.missing) {
+                  ps = x; o.pshot = b.phoneShot;
+                  if (x.w >= 600) warn(where, `"phoneShot" "${b.phoneShot}" is ${x.w} px wide: a picture for phones is captured in a window narrower than 600 px`);
+                  if (x.pxW < 3 * x.w) warn(where, `"phoneShot" "${b.phoneShot}" is ${x.dpr}x: a phone shows up to 3 px per layout px, so it will be soft there`);
+                }
+              }
+            }
+            if (b.phoneBox != null) { o.pbox = boxOf(ps, b.phoneBox, where, "phoneBox") || undefined; if (frame === "phone") warn(where, `"phoneBox" has no effect in a phone frame`); }
             if (b.phonePad != null) o.ppad = b.phonePad;
+            /* "phoneAir": the light's margin around the lit window on phones, in screen px: one number, or [top, right, bottom, left]
+               (6 without it). For a window that stands close under another line, where the usual margin would reach into that line. */
+            if (b.phoneAir != null) {
+              const a = typeof b.phoneAir === "number" ? [b.phoneAir, b.phoneAir, b.phoneAir, b.phoneAir] : b.phoneAir;
+              if (!Array.isArray(a) || a.length !== 4 || a.some((n) => typeof n !== "number" || n < 0 || n > 16)) err(where, `"phoneAir" is one number or [top, right, bottom, left], each from 0 to 16`);
+              else o.pair = a;
+            }
+            /* "phoneView": the exact part of the picture a phone shows on this beat ({ x, y, w }: the height follows the stage, 1.6 to 1).
+               With it "phoneBox" only names the lit window (leave it out for none) and "phonePad" has no effect. */
+            const pvIn = b.phoneView != null ? b.phoneView : o.pshot ? { x: 0, y: 0, w: ps.w } : null;
+            if (pvIn != null) {
+              const v = typeof pvIn === "object" ? { h: pvIn.w / 1.6, ...pvIn } : pvIn, pv = boxOf(ps, v, where, "phoneView");
+              if (frame === "phone") warn(where, `"phoneView" has no effect in a phone frame`);
+              else if (pv) {
+                o.pview = { x: pv.x, y: pv.y, w: pv.w, h: pv.w / 1.6 };
+                if (pv.x < -0.5 || pv.y < -0.5 || pv.x + pv.w > ps.w + 0.5 || pv.y + pv.w / 1.6 > ps.h + 0.5) err(where, `"phoneView" ${Math.round(pv.x)},${Math.round(pv.y)} ${Math.round(pv.w)} x ${Math.round(pv.w / 1.6)} reaches outside the picture (${ps.w} x ${ps.h})`);
+                if (o.pbox && (o.pbox.x < pv.x || o.pbox.y < pv.y || o.pbox.x + o.pbox.w > pv.x + pv.w || o.pbox.y + o.pbox.h > pv.y + pv.w / 1.6)) warn(where, `"phoneBox" (the lit window on phones) is not inside "phoneView"`);
+                if (b.phonePad != null) note(where, `"phonePad" has no effect beside "phoneView"`);
+              }
+            }
             o.hl = b.highlight === false ? undefined : true;
             let dense = null, at = null;
             if (b.detail) {
@@ -224,17 +260,21 @@ export function resolveTour(m, load) {
             }
             if (dense && at && (at.x > r.x + 1 || at.y > r.y + 1 || at.x + dense.w < r.x + r.w - 1 || at.y + dense.h < r.y + r.h - 1))
               note(where, `detail "${dense.id}" (${dense.w} x ${dense.h} px) is smaller than the camera view (${Math.round(r.w)} x ${Math.round(r.h)} px at ${Math.round(r.x)},${Math.round(r.y)}): the rest of the view is the ${s.dpr}x master scaled up`);
-            if (frame === "browser" && !o.pbox) {
+            if (frame === "browser" && !o.pbox && !o.pview) {
               const pe = Cam.REF_ENVS.phoneL, pp = b.phonePad == null ? pe.pad : b.phonePad;
               if (box.w + 2 * pp > pe.sw / pe.minScale + 1 && !keep.length) note(where, `on phones this box (${Math.round(box.w)} px wide) is shown from its top-left corner, about ${Math.round(366 / 0.9)} x ${Math.round(229 / 0.9)} px of it. Add "phoneBox" to choose the part`);
             }
-            details.push({ where, scene: sc.id, beat: bi + 1, frame, shot: cur, target: { mode: "box", box, pad: b.pad, keep }, ptarget: { mode: "box", box: o.pbox || box, pad: b.phonePad != null ? b.phonePad : b.pad, keep }, dense: dense ? dense.id : null, denseAt: at, hint: b.detailAt != null ? boxOf(s, b.detailAt, where, "detailAt") : box });
+            /* pshot: the phone's view lies on that picture, and the encoder cuts no phone crop from this one */
+            const ptarget = { mode: "view", box: o.pshot ? o.pview : Cam.phoneView({ w: s.w, h: s.h, dpr }, { view: o.pview, box: o.pbox || box, pad: b.phonePad != null ? b.phonePad : b.pad, keep }) };
+            details.push({ where, scene: sc.id, beat: bi + 1, frame, shot: cur, pshot: o.pshot, target: { mode: "box", box, pad: b.pad, keep }, ptarget, dense: dense ? dense.id : null, denseAt: at, hint: b.detailAt != null ? boxOf(s, b.detailAt, where, "detailAt") : box });
           }
         }
         /* the map's own credit line must be inside the view on every beat, on the desktop stage and on phones */
         if (keep.length) for (const [en, e] of Object.entries(Cam.REF_ENVS)) {
           if ((frame === "phone") !== (en === "phoneFrame")) continue;
-          const nar = e.minScale ? true : false, t = { mode: o.mode, box: nar && o.pbox ? o.pbox : o.box, pad: nar && o.ppad != null ? o.ppad : o.pad, y: o.y, keep };
+          const nar = e.minScale ? true : false;
+          if (nar && o.pshot) continue;                       // another picture is shown there: the credit under the frame is its credit
+          const t = nar && o.mode === "box" ? { mode: "view", box: Cam.phoneView({ w: s.w, h: s.h, dpr: s.dpr }, { view: o.pview, box: o.pbox || o.box, pad: o.ppad != null ? o.ppad : o.pad, keep }) } : { mode: o.mode, box: o.box, pad: o.pad, y: o.y, keep };
           const r = Cam.rect({ w: s.w, h: s.h, dpr: s.dpr }, t, e);
           for (const k of keep) if (k.x < r.x - 0.5 || k.y < r.y - 0.5 || k.x + k.w > r.x + r.w + 0.5 || k.y + k.h > r.y + r.h + 0.5) { err(where, `a "keep" box (the map's credit line) is outside the view on the ${en} stage: view ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.w)} x ${Math.round(r.h)}, box ${Math.round(k.x)},${Math.round(k.y)} ${Math.round(k.w)} x ${Math.round(k.h)}`); break; }
         }

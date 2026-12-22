@@ -33,6 +33,7 @@ export const SETTINGS = {
   kernel: "lanczos3",
   stagePx: [1280, 1600, 1920, 2240, 2560],   // base widths in px = the stage widths (640 ... 1280 CSS px) on a 2x display
   fallbackPx: [1280, 2560],                  // the fallback exists at these base widths only, and at the full width of a detail crop
+  zoomPx: [3840],                            // one more base width, AVIF only: the enlarged view of a step (zoom.js) on a 3x phone, and a stage with more than 2560 device px across
   phoneDensities: [1, 1.5, 2, 3],            // base widths of a phone picture (narrower than 600 layout px) = its width x these
   margin: 2,                                 // layout px added around every detail crop
   v: 5,
@@ -110,9 +111,12 @@ function planBase(s) {
   // A picture narrower than 600 layout px is a phone capture and gets the phone ladder, unless a browser frame shows it:
   // then it is a close-up that fills the stage (384 px at 8x, for example) and gets the stage widths like any screen.
   const phone = s.w < 600 && !inBrowser.has(s.id);
-  let widths = phone ? SETTINGS.phoneDensities.map((d) => Math.round(s.w * d)) : SETTINGS.stagePx;
+  // A beat's own picture for phones ("phoneShot") fills a stage that can be wider than the picture, and its view can be a part
+  // of it: it also gets the master's own 4 px per layout px.
+  let widths = phone ? [...SETTINGS.phoneDensities, ...(forPhones.has(s.id) ? [4] : [])].map((d) => Math.round(s.w * d)) : [...SETTINGS.stagePx, ...SETTINGS.zoomPx];
   widths = [...new Set(widths.filter((w) => w <= px))]; if (!widths.length) widths = [px];
-  const fb = phone ? widths : widths.filter((w) => SETTINGS.fallbackPx.includes(w) || w === widths[widths.length - 1]);
+  const stage = phone ? widths : widths.filter((w) => !SETTINGS.zoomPx.includes(w) || widths.length === 1);
+  const fb = phone ? widths : stage.filter((w) => SETTINGS.fallbackPx.includes(w) || w === stage[stage.length - 1]);
   index.shots[s.id] = { w: s.w, h: s.h, dpr: s.dpr, crop: s.crop || undefined, widths, f: {}, boxes: Object.fromEntries(Object.entries(s.boxes).filter(([, b]) => !b.gone).map(([k, b]) => [k, { x: b.x, y: b.y, w: b.w, h: b.h }])) };
   for (const w of widths) for (const fmt of ["avif", "jpg"]) {
     if (fmt === "jpg" && !fb.includes(w)) continue;
@@ -172,8 +176,10 @@ async function planDetail(key, s, target, envs, perCss, dense) {
 
 const t0 = Date.now();
 const inBrowser = new Set();
+const forPhones = new Set();
 for (const sc of R.scenes) if (sc.frame !== "phone") for (const b of sc.beats) inBrowser.add(b.shot);
-for (const sc of R.scenes) for (const b of sc.beats) planBase(R.shots.get(b.shot));
+for (const sc of R.scenes) for (const b of sc.beats) if (b.pshot) forPhones.add(b.pshot);
+for (const sc of R.scenes) for (const b of sc.beats) { planBase(R.shots.get(b.shot)); if (b.pshot) planBase(R.shots.get(b.pshot)); }
 for (const d of R.details) {
   const s = R.shots.get(d.shot);
   let dense = null;
@@ -187,7 +193,7 @@ for (const d of R.details) {
   }
   const phone = d.frame === "phone";
   await planDetail(`${d.shot}--${d.scene}-${d.beat}d`, s, d.target, phone ? [ENV.phoneFrame] : [ENV.desktop], phone ? 3 : 2, dense);
-  if (!phone) await planDetail(`${d.shot}--${d.scene}-${d.beat}p`, s, d.ptarget, [ENV.phoneS, ENV.phoneL], 3, dense);
+  if (!phone && !d.pshot) await planDetail(`${d.shot}--${d.scene}-${d.beat}p`, s, d.ptarget, [ENV.phoneS, ENV.phoneL], 3, dense);   // with a "phoneShot" the phone shows that picture, whole and sharp
 }
 
 /* ── run: skip what is unchanged, encode the rest in parallel ─────────────────── */

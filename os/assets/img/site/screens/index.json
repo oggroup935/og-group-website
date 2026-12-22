@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22T12:55:20.492Z",
+ "made": "2026-12-22T16:28:21.495Z",
  "settings": {
   "avif": {
    "quality": 84,
@@ -575,30 +575,30 @@
    "wanted": "admin-a/04-field-full-comps",
    "state": "master",
    "crop": [
-    222.6,
+    178,
     104.5,
-    608.4,
+    653,
     648
    ],
    "density": 4,
    "cropPx": [
-    2434,
+    2612,
     2592
    ],
    "files": {
     "700": {
-     "h": 745,
-     "avif": 97695,
-     "avifKey": "429bcc5a22ec",
-     "webp": 120542,
-     "webpKey": "8d0936e1f1d1"
+     "h": 695,
+     "avif": 92815,
+     "avifKey": "577df431b3ef",
+     "webp": 115860,
+     "webpKey": "53fe75f85b85"
     },
     "1050": {
-     "h": 1118,
-     "avif": 158718,
-     "avifKey": "b6fbaa8a8aeb",
-     "webp": 195946,
-     "webpKey": "7e7600822ca6"
+     "h": 1042,
+     "avif": 155218,
+     "avifKey": "564270c3c092",
+     "webp": 190446,
+     "webpKey": "3db9bfca1f98"
     }
    }
   },
@@ -660,30 +660,30 @@
    "wanted": "admin-a/04-field-full-leads",
    "state": "master",
    "crop": [
-    222.6,
+    178,
     104.5,
-    608.4,
+    653,
     648
    ],
    "density": 4,
    "cropPx": [
-    2434,
+    2612,
     2592
    ],
    "files": {
     "700": {
-     "h": 745,
-     "avif": 95399,
-     "avifKey": "fd3b4ef90475",
-     "webp": 117230,
-     "webpKey": "5098bc4244af"
+     "h": 695,
+     "avif": 90417,
+     "avifKey": "b80574837a20",
+     "webp": 112712,
+     "webpKey": "5fc777d0beee"
     },
     "1050": {
-     "h": 1118,
-     "avif": 154559,
-     "avifKey": "83a1ee55b918",
-     "webp": 190002,
-     "webpKey": "4cfbc4465cf3"
+     "h": 1042,
+     "avif": 151287,
+     "avifKey": "4654c05501d8",
+     "webp": 185254,
+     "webpKey": "107464695f8b"
     }
    }
   },
@@ -745,30 +745,30 @@
    "wanted": "admin-a/04-field-full-all",
    "state": "master",
    "crop": [
-    222.6,
+    178,
     104.5,
-    608.4,
+    653,
     648
    ],
    "density": 4,
    "cropPx": [
-    2434,
+    2612,
     2592
    ],
    "files": {
     "700": {
-     "h": 745,
-     "avif": 96792,
-     "avifKey": "c0120cab67bd",
-     "webp": 119294,
-     "webpKey": "1da6db0ea2d0"
+     "h": 695,
+     "avif": 91692,
+     "avifKey": "22d17db4389e",
+     "webp": 114006,
+     "webpKey": "873164d96265"
     },
     "1050": {
-     "h": 1118,
-     "avif": 156966,
-     "avifKey": "2d5e9a350dc3",
-     "webp": 193784,
-     "webpKey": "7ee92be35f50"
+     "h": 1042,
+     "avif": 153130,
+     "avifKey": "0cd584fc77fb",
+     "webp": 188260,
+     "webpKey": "c074a45903c2"
     }
    }
   },
@@ -830,30 +830,30 @@
    "wanted": "admin-a/04-field-full-research",
    "state": "master",
    "crop": [
-    222.6,
+    178,
     104.5,
-    608.4,
+    653,
     648
    ],
    "density": 4,
    "cropPx": [
-    2434,
+    2612,
     2592
    ],
    "files": {
     "700": {
-     "h": 745,
-     "avif": 85442,
-     "avifKey": "cc2f3ef176f9",
-     "webp": 103042,
-     "webpKey": "7e4a9f511c60"
+     "h": 695,
+     "avif": 82944,
+     "avifKey": "79dd7c7ad529",
+     "webp": 99868,
+     "webpKey": "bfdab3c6d5a9"
     },
     "1050": {
-     "h": 1118,
-     "avif": 137143,
-     "avifKey": "4fe583fdc0f4",
-     "webp": 171638,
-     "webpKey": "14d79cd0a81a"
+     "h": 1042,
+     "avif": 134479,
+     "avifKey": "34f34c47f17c",
+     "webp": 164188,
+     "webpKey": "f213a1e5fdef"
     }
    }
   },
@@ -1636,6 +1636,13 @@
      "avifKey": "bfabfb32ca3b",
      "webp": 56302,
      "webpKey": "5062b0b8874f"
+    },
+    "1600": {
+     "h": 1000,
+     "avif": 83685,
+     "avifKey": "b62c94498958",
+     "webp": 96122,
+     "webpKey": "d1baafbd9409"
     }
    }
   },
@@ -1668,6 +1675,13 @@
      "avifKey": "656144844563",
      "webp": 71012,
      "webpKey": "f960245aecda"
+    },
+    "1600": {
+     "h": 1000,
+     "avif": 101787,
+     "avifKey": "0875c6fa952e",
+     "webp": 121934,
+     "webpKey": "0b7e74886176"
     }
    }
   },
@@ -1700,6 +1714,13 @@
      "avifKey": "957b614e011a",
      "webp": 39694,
      "webpKey": "572e42c56fee"
+    },
+    "1600": {
+     "h": 1000,
+     "avif": 58700,
+     "avifKey": "dde91a65e71c",
+     "webp": 70254,
+     "webpKey": "8c38954de95d"
     }
    }
   },

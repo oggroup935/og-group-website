@@ -182,9 +182,20 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 .t-addr { flex: 0 1 380px; min-width: 0; height: var(--frame-addr-h); padding: 0 12px; border-radius: var(--frame-addr-radius); background: var(--frame-addr-bg); display: flex; align-items: center; justify-content: center; gap: 7px; font: var(--frame-addr-font); letter-spacing: .03em; color: var(--frame-addr-color); white-space: nowrap; overflow: hidden; }
 .t-addr svg { width: 9px; height: 10px; flex: none; opacity: .7; }
 .t-addr span { overflow: hidden; text-overflow: ellipsis; }
-.t-tagbox { flex: 1 0 auto; display: flex; justify-content: flex-end; }
+.t-addr[hidden] { display: none; }      /* a bar too narrow even for the site's name goes without the address (tour.js addrOf) */
+.t-addr[hidden] + .t-tagbox { margin-left: auto; }      /* and its tag stays at the right */
+.t-tagbox { flex: 1 0 auto; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .t-tag { display: inline-block; flex: none; padding: var(--tag-pad); border: 1px solid var(--tag-border); border-radius: var(--tag-radius); color: var(--tag-color); font: var(--tag-font); letter-spacing: var(--tag-tracking); text-transform: uppercase; white-space: nowrap; }
 .t-screen { position: absolute; overflow: hidden; background: var(--frame-screen-bg); border-radius: 0 0 var(--frame-radius) var(--frame-radius); }
+/* The enlarge button in the frame's bar (the same mark as on the pages): it opens the whole screen of the step, large (zoom.js).
+   A click on the picture itself stays "next step". While the picture is out, enlarged, the frame stands empty. */
+.t-zoom { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 22px; padding: 0; border: 1px solid var(--tag-border); border-radius: var(--tag-radius); background: transparent; color: var(--tag-color); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--dur-1) linear, color var(--dur-1) linear; }
+.t-zoom::after { content: ""; position: absolute; inset: -11px -10px; }   /* a finger-sized target around the small mark */
+.t-zoom svg { width: 10px; height: 10px; }
+.t-zoom[hidden] { display: none; }
+@media (hover: hover) { .t-zoom:hover { background: var(--tag-color); color: var(--night-900); } }
+.t-screen.zv-src { background: var(--night-800); }
+.t-screen.zv-src > * { visibility: hidden !important; }
 .t-slot { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--frame-screen-bg); visibility: hidden; opacity: 0; }
 .t-fit, .t-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 /* layer hints only while something moves. Kept at rest, they make the browser hold the pictures at the scale they were first
@@ -202,6 +213,7 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 .t-device[data-frame="phone"] .t-addr { position: absolute; left: 0; right: 0; top: 0; height: var(--phone-top); background: none; font-size: 10px; }
 .t-device[data-frame="phone"] .t-tagbox { position: absolute; left: 0; right: 0; bottom: 0; height: var(--phone-bottom); align-items: center; justify-content: center; }
 .t-device[data-frame="phone"] .t-tag { border: 0; padding: 0; font-size: 9px; }
+.t-device[data-frame="phone"] .t-zoom { width: 22px; height: 20px; }
 .t-device[data-frame="phone"] .t-screen { border-radius: calc(var(--phone-radius) - var(--phone-edge)); }
 /* the frame shows only the top of the phone's screen: the picture fades into the frame at its lower edge instead of being cut through a line */
 .t-device[data-crop] .t-screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 6; background: linear-gradient(to bottom, rgba(17, 26, 43, 0), var(--night-800)); pointer-events: none; }
@@ -320,7 +332,7 @@ html[data-layout="phone"] .t-beats { margin-top: var(--s-4); }
 html[data-layout="phone"] .t-ctl { padding-top: var(--s-4); }
 html[data-layout="phone"] .t-btn--next { flex: 1; justify-content: space-between; }
 html[data-layout="phone"] .t-under span:last-child:empty { display: none; }
-html[data-layout="phone"] .t-under[data-credit="1"] span:first-child { display: none; }
+html[data-layout="phone"] .t-under[data-credit="1"] span:first-child, .t-under[data-credit="2"] span:first-child { display: none; }
 html[data-layout="phone"] .t-cap { overflow-y: auto; padding-bottom: 0; scrollbar-width: none; }
 html[data-layout="phone"] .t-cap::-webkit-scrollbar { display: none; }
 html[data-layout="phone"] .t-count { flex: none; }

@@ -9,7 +9,7 @@
  *          same rows; stacked (photo on top) it is the vertical distance from the house's lowest point to the text.
  *   cutR   share of the house's width that falls outside the window on the right
  *   top    px between the header's lower edge and the roof peak (negative: the peak is behind the header)
- *   cta    px between the buttons' lower edge and the lower edge of the window (negative: below the first screen)
+ *   cta    px between the lower edge of the first button (the film) and the lower edge of the window (negative: below the first screen)
  *   peek   px of the app window that show at the lower edge of the first screen
  * It writes one still per size and a contact sheet, and prints the sizes that need a look.
  *
@@ -28,6 +28,8 @@ const SIZES = (arg("--sizes", "") || [
   "1920x950,1920x1080,1920x1200,2048x1152,2560x1300,2560x1440,3440x1440,3840x2160",
   // tablets on their side, small or squarish windows
   "1024x650,1024x768,1112x834,1180x750,1180x820,1366x1024,1000x800,1100x860,1024x500,1536x650",
+  // the same, where the film row takes two or three rows (site.css, "main hero"): tablets as their browsers show them, small windows
+  "1024x704,1080x810,1133x744,1194x834,1024x850,1000x760,940x600,900x680,800x600",
   // tablets upright, half-screen windows, upright monitors
   "820x1180,768x1024,834x1194,810x1080,744x1133,1024x1366,800x1280,912x1368,960x950,1280x1300,720x790,900x900,1000x900,1000x1000,800x800,900x850,850x700,700x700,650x900,700x500,1080x1920,1440x2560",
   // phones on their side
@@ -67,7 +69,7 @@ function measure(HOUSE, PHONE_CROP) {
   textRects(hero.querySelector(".lead"), "lead");
   textRects(hero.querySelector(".label"), "label");
   const boxRect = (el, name) => { if (!el) return; const q = el.getBoundingClientRect(); if (q.width > 2 && q.height > 2) rects.push({ name, x0: q.left, x1: q.right, y0: q.top, y1: q.bottom }); };
-  hero.querySelectorAll(".cta .btn").forEach((el, i) => boxRect(el, "button " + (i + 1)));
+  hero.querySelectorAll(".cta .btn, .cta .link").forEach((el, i) => boxRect(el, "button " + (i + 1)));
   boxRect(hero.querySelector(".tag--in"), "AI tag");
   const stacked = getComputedStyle(hero.querySelector(".hero-photo")).position === "relative";
   const M = 8; let gap = Infinity, who = "";
@@ -89,7 +91,7 @@ function measure(HOUSE, PHONE_CROP) {
   }
   const nav = document.querySelector(".nav"), navB = nav ? nav.getBoundingClientRect().bottom : 0;
   const first = hero.querySelector(".rule").getBoundingClientRect();
-  const cta = hero.querySelector(".cta").getBoundingClientRect();
+  const cta = hero.querySelector(".cta .btn").getBoundingClientRect();           // the first button: the film
   const frame = document.querySelector(".window .frame"), ft = frame ? frame.getBoundingClientRect().top : NaN;
   const h1 = hero.querySelector("h1").getBoundingClientRect();
   return {
@@ -132,7 +134,7 @@ function measure(HOUSE, PHONE_CROP) {
     if (r.gap < (r.mode === "side" ? 28 : 6)) flags.push("text near the house");
     if (r.cutR > 6) flags.push("house cut on the right");
     if (r.top < 4) flags.push("roof behind the header");
-    if (r.cta < 0) flags.push("buttons below the first screen");
+    if (r.cta < 0) flags.push("the film button is below the first screen");
     if (r.over > 0) flags.push("page scrolls sideways");
     if (r.lines !== 3) flags.push("headline on " + r.lines + " lines");
     if (r.on.length) flags.push(r.on.join("; "));
