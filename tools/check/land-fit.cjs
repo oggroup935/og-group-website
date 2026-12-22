@@ -10,6 +10,9 @@
  *   - the words keep clear of the photo's subject (the house, the lamp): 20px or more to its left edge on the same rows;
  *   - the subject stands whole in the view: its top under the header, its foot above the lower edge, its right side
  *     inside the window, and the tag does not cover it;
+ *   - every button is 44px high or more (a finger's size) with its words on one line, and a link never stands alone on
+ *     a row of its own (the film button takes the first row, the tours button and the link the second);
+ *   - main page: the frame of the app window under the hero, with the hairline round it, stays out of the first view;
  *   - the page does not scroll sideways, and no script error shows.
  * It writes one still per page and size, prints one line per page and size, and ends with the count of checks that passed
  * and failed (exit code 1 on a failure).
@@ -75,7 +78,20 @@ function measure(S, LAND) {
     if (a.x1 > b.x0 + 1 && b.x1 > a.x0 + 1 && a.y1 > b.y0 + 1 && b.y1 > a.y0 + 1) on.push(a.name + " on " + b.name);
   }
   for (const r of rects) if (r.x0 < -0.5 || r.x1 > vw + 0.5 || r.y0 < navB - 0.5 || r.y1 > vh + 0.5) out.push(r.name);
+  // the buttons: a finger's size, their words on one line, and a link never alone on a row of its own
+  const btns = [...hero.querySelectorAll(".cta .btn")], wrapBtn = [];
+  for (const b of btns) {
+    const mids = [], tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) { if (!n.nodeValue.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); [...rg.getClientRects()].forEach((q) => q.width > 1 && mids.push((q.top + q.bottom) / 2)); }
+    if (mids.length && Math.max(...mids) - Math.min(...mids) > 6) wrapBtn.push(b.textContent.trim().replace(/\s+/g, " ").slice(0, 24));
+  }
+  const rowOf = (el) => { const q = el.getBoundingClientRect(); return (q.top + q.bottom) / 2; };
+  const lone = [...hero.querySelectorAll(".cta .link")].some((l) => !btns.some((b) => Math.abs(rowOf(b) - rowOf(l)) < 12));
+  // the app window under the first screen (main page): its frame has a hairline round it, which must not show in the first view
+  const frame = document.querySelector(".window .frame");
   return {
+    btnH: Math.round(Math.min(...btns.map((b) => b.getBoundingClientRect().height))), wrapBtn, lone,
+    ring: frame ? Math.round(frame.getBoundingClientRect().top - 1 - vh) : null,
     land: matchMedia(LAND).matches, side: getComputedStyle(hero.querySelector(".hero-photo")).position === "absolute",
     hero: Math.round(hero.getBoundingClientRect().height - vh), parts: rects.length, out: [...new Set(out)], on: [...new Set(on)],
     gap: Math.round(gap), who, tagOn, top: Math.round(sub.top - navB), foot: Math.round(vh - sub.bottom), cutR: Math.round(sub.right - vw),
@@ -120,6 +136,10 @@ function measure(S, LAND) {
     ok(!r.tagOn, "the tag covers the " + S.name);
     ok(r.top >= 4, "the " + S.name + "'s top is behind the header");
     if (S.whole) { ok(r.foot >= 0, "the " + S.name + "'s foot is below the first screen"); ok(r.cutR <= 0, "the " + S.name + " is cut on the right"); }
+    ok(r.btnH >= 44, "a button is " + r.btnH + "px high, under a finger's size");
+    ok(!r.wrapBtn.length, "button words on two lines: " + r.wrapBtn.join(", "));
+    ok(!r.lone, "a link stands alone on a row of its own");
+    if (r.ring !== null) ok(r.ring >= 0, "the app window's frame shows in the first view");
     ok(r.over <= 0, "the page scrolls sideways");
     ok(!r.errs.length, "script error: " + r.errs[0]);
     console.log(`${r.page.padEnd(10)} ${r.size.padEnd(10)} ${String(r.h1).padStart(4)} ${String(r.gap).padStart(5)}  ${r.who.padEnd(11)} ${String(r.top).padStart(4)} ${String(r.foot).padStart(5)} ${String(-r.cutR).padStart(6)}  ${notes.length ? "FAIL: " + notes.join(" | ") : "ok"}`);

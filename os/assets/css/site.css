@@ -116,7 +116,7 @@ html[data-photos="temp"] .t-ai{display:none}
 .nav-links{display:flex;align-items:center;gap:var(--s-6)}
 .nav .btn{height:42px;padding:0 16px;font-size:14px}
 .signin{position:relative;display:block}
-.signin .opens{position:absolute;right:0;top:calc(100% + 5px)}
+.signin .opens{position:absolute;right:0;top:calc(100% + 5px);text-shadow:0 0 6px rgba(8,13,23,.9),0 1px 2px rgba(8,13,23,.6)}   /* the shadow: the note often stands on a photo */
 /* the sheen: light crossing the gold, masked by the mark's own alpha */
 .sheen{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:overlay;
   -webkit-mask:url(../img/brand/og-mark.webp) center/100% 100% no-repeat;mask:url(../img/brand/og-mark.webp) center/100% 100% no-repeat}
@@ -679,20 +679,30 @@ fieldset.field{border:0;padding:0;min-width:0}
   /* the photo's tag: small, in a lower corner clear of the words and of the photo's subject */
   .hero .tag--in{position:absolute;left:auto;right:var(--page-pad);top:auto;bottom:10px;margin:0;font-size:9px;letter-spacing:.12em}
   /* main page */
-  .hero:not(.hero--reps){min-height:var(--hh);--col:calc(98vw - .93*var(--hh) - 28px);--rows:clamp(0px,calc((472px - var(--col))*999),52px)}
+  /* The photo's box is 16:9 of the hero's height and stands at the right, so the hero is wider than the photo. No edge may show
+     where the photo ends: the hero's own background carries the photo's left edge on to the left (its colours from top to
+     bottom: the sky, a soft horizon, the dark ground; a new photo needs new colours), the photo comes in over it through an
+     eased mask, and one scrim over both darkens the side of the words. --hx is the house's left side. */
+  .hero:not(.hero--reps){min-height:var(--hh);--hx:calc(103vw - .93*var(--hh));--col:calc(98vw - .93*var(--hh) - 28px);--rows:clamp(0px,calc((472px - var(--col))*999),52px);
+    background:linear-gradient(180deg,#0D2B51 0,#0F2E55 10%,#10385C 25%,#153F64 32.5%,#204467 45%,#25445D 50%,#223C53 55%,#16252F 60.5%,#070C0E 65%,#060A09 100%)}
   .hero:not(.hero--reps) .hero-photo{left:auto;right:-3%;width:calc(1.7778*var(--hh));
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.03) 4%,rgba(0,0,0,.1) 8%,rgba(0,0,0,.22) 12%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.5) 20%,rgba(0,0,0,.65) 24%,rgba(0,0,0,.78) 28%,rgba(0,0,0,.9) 32%,rgba(0,0,0,.97) 36%,#000 40%);
+    mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.03) 4%,rgba(0,0,0,.1) 8%,rgba(0,0,0,.22) 12%,rgba(0,0,0,.35) 16%,rgba(0,0,0,.5) 20%,rgba(0,0,0,.65) 24%,rgba(0,0,0,.78) 28%,rgba(0,0,0,.9) 32%,rgba(0,0,0,.97) 36%,#000 40%)}
   .hero:not(.hero--reps) .hero-photo img{object-position:50% 50%}
-  .hero:not(.hero--reps) .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),linear-gradient(0deg,#0C1320 0,rgba(12,19,32,0) 18%)}
+  .hero:not(.hero--reps) .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),
+    linear-gradient(90deg,rgba(8,13,23,.9) 0,rgba(8,13,23,.82) calc(var(--hx)*.25),rgba(8,13,23,.64) calc(var(--hx)*.5),rgba(8,13,23,.38) calc(var(--hx)*.72),rgba(8,13,23,.13) calc(var(--hx)*.9),rgba(8,13,23,0) var(--hx)),
+    linear-gradient(0deg,#0C1320 0,rgba(12,19,32,0) 18%)}
   .hero:not(.hero--reps) .wrap{justify-content:center;padding-top:calc(var(--nav-h) + 6px);padding-bottom:12px}
   .hero:not(.hero--reps) h1{max-width:none;font-size:clamp(26px,min(calc(var(--col)/9.1),calc((var(--hh) - 198px - var(--rows))/3.09)),44px)}
   .hero:not(.hero--reps) .lead{margin-top:8px;max-width:var(--col)}
   .hero:not(.hero--reps) .cta{margin-top:12px;margin-bottom:0;max-width:var(--col)}
   .hero:not(.hero--reps) .cta--film{flex-direction:row;align-items:center;width:auto;--link-ml:4px;--btn-jc:flex-start}
   .hero:not(.hero--reps) .cta--film .link{align-self:auto;padding:14px 0}
+  .hero:not(.hero--reps) .cta--film .film-btn{flex-shrink:0;margin-right:clamp(0px,calc((472px - var(--col))*999),100%)}   /* where the three do not fit one row, the film button has the first row to itself */
   /* the tag stands under the house, its two sentences one under the other: one line would reach the buttons in a wide low window */
   .hero:not(.hero--reps) .tag--in{position:absolute;align-self:auto;margin:0;bottom:6px;line-height:1.35;text-align:right}
   .hero:not(.hero--reps) .tag--in .t-ai span{display:block}
+  .window{padding-top:20px}   /* no peek here: the app window starts under the first screen, and the hairline round its frame stays out of the first view */
   /* rep page and investor page: the hero is the first screen, whatever its height */
   .hero--reps{height:var(--hh);min-height:0}
   .hero--reps .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),linear-gradient(90deg,rgba(8,13,23,.90) 0,rgba(8,13,23,.66) 32%,rgba(8,13,23,0) 62%),linear-gradient(0deg,#0C1320 0,rgba(12,19,32,.86) 12%,rgba(12,19,32,0) 40%)}

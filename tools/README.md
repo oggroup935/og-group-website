@@ -829,12 +829,20 @@ edge. Now these windows have a first screen of their own (`site.css`, block "a p
   44 px tall (a finger's size, never less), and there is no peek of the app window: the hero is exactly the first screen
   (`--hh`, never less than 300 px).
 - **Main page.** The photo keeps its whole height, so the whole house stands between the header and the lower edge
-  whatever the window: its box is 16:9 of the hero's height, stands at the right (3% out), and its left edge fades into
-  the page (a mask). The house's left side is then at `103vw - 0.93 x --hh`; `--col` is the room the words have left of
-  it, 28 px clear. The headline's size is the smaller of `--col / 9.1` (its longest line is 8.75 x its size) and what the
+  whatever the window: its box is 16:9 of the hero's height and stands at the right (3% out). The hero is wider than
+  that box, and **no edge may show where the photo ends**. Three layers do it: the hero's own background carries the
+  photo's left edge on to the left (a top-to-bottom gradient of the colours of the photo's leftmost 3%: the sky, a soft
+  horizon, the dark ground; **a new photo needs new colours**), the photo comes in over it through an eased mask (0 to
+  40% of its box, the shape of a smooth step, so neither end of the fade can be found), and one scrim over both darkens
+  the side of the words, ending at the house (`--hx`). A straight fade into the flat page colour showed as a soft
+  vertical edge (council look, 22 Dec). The house's left side is at `103vw - 0.93 x --hh` (`--hx`); `--col` is the room
+  the words have left of it, 28 px clear. The headline's size is the smaller of `--col / 9.1` (its longest line is 8.75 x its size) and what the
   height allows (three lines, the lead, and one or two rows of buttons: `--rows` is 0 where all three fit in one row,
-  472 px, and 52 px otherwise), between 26 and 44 px. The tag stands under the house in two short lines (the builder
-  writes its two sentences as two spans): in one line it would reach the buttons in a wide low window.
+  472 px, and 52 px otherwise), between 26 and 44 px. Where the three do not fit one row, the film button has the first
+  row to itself and the tours button and the link share the second (the film button's right margin does it): the link
+  never stands alone. The tag stands under the house in two short lines (the builder writes its two sentences as two
+  spans): in one line it would reach the buttons in a wide low window. The app window under the hero starts 20 px
+  lower here: with no peek, the hairline round its frame showed as a line in the last row of the first view.
 - **Rep page and investor page.** The hero is the first screen (it was 70% of it with a floor of 540 px, and 380 px).
   The headline follows the width and the height. Rep page: the label breaks at its dot and the photo's box runs further
   out in a narrow window, so the lamp stays clear of the label; the tag stands lower left, on the wall. Investor page:
@@ -842,7 +850,8 @@ edge. Now these windows have a first screen of their own (`site.css`, block "a p
 
 `node tools/check/land-fit.cjs` checks all of it on the real pages at 22 phone windows (66 first screens): every part
 whole in the first view and under the header, nothing on anything else, 20 px or more between the words and the photo's
-subject, the subject whole in view, the tag not on it, no sideways scroll. The subjects' outlines are in the tool
+subject, the subject whole in view, the tag not on it, every button 44 px high with its words on one line, no link
+alone on a row, the app window's frame out of the first view, no sideways scroll. The subjects' outlines are in the tool
 (**a new photo needs a new outline**). `hero-fit.cjs` has the main page's phone-on-its-side sizes too and calls the mode
 "land"; there the tag is counted on its own (it stands under the house and must not cover it).
 
@@ -853,4 +862,7 @@ In the same round: the investor page's Reserve chapter printed "Map data ©2026 
 where the frame shows the phone capture (`pbase`), which starts under the comps map. The credit has the class
 `credit--wide` now and is left out at 640 px and narrower. The My Deals chapter keeps its credit on phones: its picture
 starts on the whole screen, with the map in it.
+
+Also: the small note under the Sign in button ("Opens ogdeals.company") has a soft dark shadow at every window size.
+It often stands on a photo (on the rep page on the window's glass), where it read weakly.
 
