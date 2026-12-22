@@ -826,14 +826,14 @@ edge. Now these windows have a first screen of their own (`site.css`, block "a p
   condition list needs a newer one). A phone's browser shows 667 x 331 for a 667 x 375 screen (the address bar), and
   750 x 340 for an 844 x 390 screen with a notch: the checks use those sizes too.
 - **Everything first in one view.** The header is the phone header (64 px). The gold line is left out, the buttons are
-  42 px tall, and there is no peek of the app window: the hero is exactly the first screen (`--hh`, never less than
-  300 px).
+  44 px tall (a finger's size, never less), and there is no peek of the app window: the hero is exactly the first screen
+  (`--hh`, never less than 300 px).
 - **Main page.** The photo keeps its whole height, so the whole house stands between the header and the lower edge
   whatever the window: its box is 16:9 of the hero's height, stands at the right (3% out), and its left edge fades into
   the page (a mask). The house's left side is then at `103vw - 0.93 x --hh`; `--col` is the room the words have left of
   it, 28 px clear. The headline's size is the smaller of `--col / 9.1` (its longest line is 8.75 x its size) and what the
   height allows (three lines, the lead, and one or two rows of buttons: `--rows` is 0 where all three fit in one row,
-  472 px, and 50 px otherwise), between 26 and 44 px. The tag stands under the house in two short lines (the builder
+  472 px, and 52 px otherwise), between 26 and 44 px. The tag stands under the house in two short lines (the builder
   writes its two sentences as two spans): in one line it would reach the buttons in a wide low window.
 - **Rep page and investor page.** The hero is the first screen (it was 70% of it with a floor of 540 px, and 380 px).
   The headline follows the width and the height. Rep page: the label breaks at its dot and the photo's box runs further

@@ -675,17 +675,17 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero h1{margin-top:8px}
   .hero .lead{margin-top:8px;font-size:15px}
   .hero .cta{margin-top:12px;margin-bottom:0;gap:8px}
-  .hero .cta .btn{height:42px;padding:0 14px;font-size:14px}
+  .hero .cta .btn{height:44px;padding:0 14px;font-size:14px}   /* 44px: a finger's size */
   /* the photo's tag: small, in a lower corner clear of the words and of the photo's subject */
   .hero .tag--in{position:absolute;left:auto;right:var(--page-pad);top:auto;bottom:10px;margin:0;font-size:9px;letter-spacing:.12em}
   /* main page */
-  .hero:not(.hero--reps){min-height:var(--hh);--col:calc(98vw - .93*var(--hh) - 28px);--rows:clamp(0px,calc((472px - var(--col))*999),50px)}
+  .hero:not(.hero--reps){min-height:var(--hh);--col:calc(98vw - .93*var(--hh) - 28px);--rows:clamp(0px,calc((472px - var(--col))*999),52px)}
   .hero:not(.hero--reps) .hero-photo{left:auto;right:-3%;width:calc(1.7778*var(--hh));
     -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}
   .hero:not(.hero--reps) .hero-photo img{object-position:50% 50%}
   .hero:not(.hero--reps) .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),linear-gradient(0deg,#0C1320 0,rgba(12,19,32,0) 18%)}
   .hero:not(.hero--reps) .wrap{justify-content:center;padding-top:calc(var(--nav-h) + 6px);padding-bottom:12px}
-  .hero:not(.hero--reps) h1{max-width:none;font-size:clamp(26px,min(calc(var(--col)/9.1),calc((var(--hh) - 196px - var(--rows))/3.09)),44px)}
+  .hero:not(.hero--reps) h1{max-width:none;font-size:clamp(26px,min(calc(var(--col)/9.1),calc((var(--hh) - 198px - var(--rows))/3.09)),44px)}
   .hero:not(.hero--reps) .lead{margin-top:8px;max-width:var(--col)}
   .hero:not(.hero--reps) .cta{margin-top:12px;margin-bottom:0;max-width:var(--col)}
   .hero:not(.hero--reps) .cta--film{flex-direction:row;align-items:center;width:auto;--link-ml:4px;--btn-jc:flex-start}
