@@ -10,7 +10,11 @@ tools/manifests/_tours.json        numbers and deep links of every built tour, f
 tools/encode-shots.mjs             capture masters (PNG + .json) -> os/shots/<tour>/*.avif|jpg
 tools/build-tours.mjs              manifest + index -> os/tour_<tour>.html (tour inlined);  --check validates a manifest
 tools/tour-lib.mjs                 shared: reads manifests and capture .json files, resolves boxes, finds problems
-tools/check/                       local checks: frame strips, sharpness proof, input tests
+tools/check/                       local checks: frame strips, sharpness proof, input tests, step walks, smoothness scan
+tools/build-pages.mjs              writes os/index.html and os/reps.html (the main page and the rep page are GENERATED: never edit them by hand)
+tools/site-map.json + encode-site.mjs   screen pictures of the main page: slots -> os/assets/img/site/screens/
+tools/place-photos.mjs             puts the chosen photos into os/assets/img/site/photos/ in every size
+tools/serve.mjs                    tiny preview server for the repo root
 os/assets/js/tour.js               the player (plain JavaScript, no dependencies)
 os/assets/css/tour.css             the look; the first block holds every token (art direction, sections 2 and 9)
 os/shots/<tour>/                   encoded pictures (generated, committed). Files that start with "_" are not the encoder's.
@@ -397,6 +401,12 @@ node tools/check/exact.cjs --hash lobby --vw 1440 --vh 900                      
 node tools/check/look.cjs --steps "intro,lobby,lobby/2,end" --out /tmp/look            # still pictures of chosen steps
 node tools/check/input.cjs                                                             # wheel, inertia, keys, clicks, resize, deep links, phone, reduced motion
 node tools/check/auto.cjs                                                              # NOT updated in round 2 (still asks for ?fmt=webp and the old scene names): fix before use
+node tools/serve.mjs 4480                                                              # plain preview server, also knows the short addresses (/reps, /tour_admin)
+node tools/check/tour-walk.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/walk/admin [--mobile]   # every step as contact sheets + a report on the words in the frame bar
+node tools/check/tour-shot.cjs --url http://localhost:4480/os/tour_admin.html --steps "market,market/2" --out /tmp/shots [--mobile]   # chosen steps at full size
+node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/smooth [--mobile]     # every step change at quarter speed, a frame per 100 ms; flags jumps
+node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
+node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
 ```
 
 ## What was measured in round 2
@@ -457,8 +467,7 @@ files (base 2560, crop 2565), no page errors.
 ## Notes for the next person
 
 - Paths are absolute (`/os/...`), as on the live site: serve the repo root locally.
-- `os/tour_demo.html`, `tools/manifests/demo*.json` and `os/shots/demo/` are a test tour: delete them before release
-  (and its entry in `tools/manifests/_tours.json`).
+- The test tour (`tour_demo`) was deleted in round 3. The check tools now open `tour_admin.html` by default.
 - The camera's own numbers (padding 28 / 14, phone limits 0.9 and 1.33, the 480 px line) are constants at the top of
   `tour.js`, not CSS tokens, because the encoder cuts the detail crops with the same numbers. Change them there, then
   re-encode.
@@ -481,3 +490,41 @@ files (base 2560, crop 2565), no page errors.
 - 19:15 `input.cjs` again after that change: 34 of 34.
 - Not done: view transition test, `auto.cjs`, crops of gentle push-ins on the device grid.
 - Server left running: `tools/check/serve.sh 4477` (stop: `kill $(cat /tmp/og-tour-serve.pid)`).
+
+## Round 3 (22 Dec 2026): where the pictures come from, and how to take one again
+
+The pictures are taken from the real app, running as a private local copy with sample data ("OG Group", made-up people,
+real public market numbers). That copy is NOT in this repository. Its tools, seeds, database snapshots and the 4x master
+pictures are saved in the project folder `og-os-site/demo-env/` (see the README there). In the build container it lives
+in `/home/user/demo-env`.
+
+- **One capture runner**: `capture/run.cjs <spec> [--only id,id] [--draft] [--out dir] [--clock keep|ISO]`. A spec
+  (`capture/specs/admin-a|admin-b|sales|investors.cjs`) lists the shots: who is signed in, the address, the real
+  gestures (click, hover, scroll) and the named boxes. Each master is a PNG at 4x of a 1280 x 800 window plus a `.json`
+  with the boxes, the `clip`, `capturedAt`, `demoAt` and `glass`.
+- **Fixed demo clock**: `capture/reshoot.sh <spec> <id>[,<id>]` restarts the app with its clock at the moment the master
+  was first taken (libfaketime) and moves the browser's clock there too, so counters, due lists and greetings come out
+  the same on any day. Shots listed together must be neighbours in time. `capture/reshoot.sh off` = real clock.
+  The database keeps real time: look closely at any screen that WRITES while the clock is moved.
+- **Frosted glass needs the GL compositor.** The app's top bar, cards and menus are frosted (`backdrop-filter`).
+  Headless Chromium draws that in software and gets it wrong: text under a frosted bar shows through sharp and faint.
+  `reshoot.sh` therefore runs the full browser under `xvfb-run` with ANGLE on SwiftShader (`CAPTURE_GL=1`), and the
+  runner refuses to start unless `chrome://gpu` reports "Compositing: Hardware accelerated". The master's `.json` says
+  `"glass": "gl"` or `"sw"`. Any SCROLLED picture with a frosted bar in the frame must be `gl`. Unscrolled pictures are
+  the same both ways (measured: at most 11 levels apart).
+- **Close-ups** (`dpr: 8` with a `clip` function in the spec) are taken when a beat goes closer than the 4x master
+  allows, for example the source line of a ZIP card.
+- **Honesty rule**: a spec may hide only a display bug that the app's own polish change fixes, or a line that exists only
+  because the private copy has no phone account or key. Gestures are real ones. Nothing is drawn over a picture.
+- **After a change to the sample data**, dump the text of every screen before and after and compare, so every picture
+  that changed is taken again and no two screens disagree on a number (`scratch-tools.tgz`: `acq/dump.cjs`, `sweep.cjs`).
+- **A `crop` shorter than 16:10 letterboxes the frame.** Prefer to capture the window scrolled to the right place.
+  The Market Map pictures are scrolled so that the top bar, 28 px of the page and the whole color legend are in the
+  window (offset 82 in the specs), and the tours use the full picture with no crop.
+- **Map pictures**: keep Google's logo and the map credit visible (no chip or button of the app may sit on them), and
+  give the scene a `mapCredit` line.
+
+What changed in the player in round 3: a lit window no longer goes dark for one frame when the next step also has one;
+the fading window rides with the camera; the card photo fades in; a two-line label when a step name is long
+(`fitLabel`, class `is-two`); the address pill is never blank.
+
