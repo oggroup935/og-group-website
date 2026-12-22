@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Input and behaviour checks for the tour player (headless Chromium). Prints one PASS / FAIL line per check.
- *   node tools/check/input.cjs [--url http://localhost:4477/os/tour_demo.html]
+ *   node tools/check/input.cjs [--url http://localhost:4477/os/tour_admin.html]
  */
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
 const { args, open, idle } = require("./lib.cjs");
@@ -34,7 +34,7 @@ const firstBeat = (page) => page.evaluate(() => OGTour.steps.findIndex((s) => s.
   await wheel(inertia.slice(0, 34));           // first swipe, tail still running (about 0.55 s in)
   await wheel(inertia.slice(0, 40));           // second swipe starts inside the tail
   await idle(page);
-  ok("second swipe inside the first one's tail = two steps", (await cur(page)) === b0 + 2, "moved " + ((await cur(page)) - b0));
+  ok("second swipe 0.55 s into the first one's tail = a second step, taken only after the lock time", (await cur(page)) === b0 + 2, "moved " + ((await cur(page)) - b0));
 
   await goto(page, b0);
   await page.mouse.wheel(0, 100); await page.waitForTimeout(320); await page.mouse.wheel(0, 100);
@@ -107,16 +107,16 @@ const firstBeat = (page) => page.evaluate(() => OGTour.steps.findIndex((s) => s.
   const afterBack = await page.evaluate(() => OGTour.steps[OGTour.state().cur].hash);
   await page.goForward(); await idle(page); await page.waitForTimeout(300); await idle(page);
   const afterFwd = await page.evaluate(() => OGTour.steps[OGTour.state().cur].hash);
-  ok("rail jump, Back, Forward", afterJump === "market" && afterBack === "leads/2" && afterFwd === "market", `${afterJump} -> ${afterBack} -> ${afterFwd}`);
+  ok("rail jump, Back, Forward", afterJump === "field-map" && afterBack === "leads/2" && afterFwd === "field-map", `${afterJump} -> ${afterBack} -> ${afterFwd}`);
   await page.keyboard.press("ArrowRight"); await idle(page);
   const hist = await page.evaluate(() => location.hash);
-  ok("stepping updates the hash", hist === "#market/2", hist);
+  ok("stepping updates the hash", hist === "#field-map/2", hist);
 
   // keyboard only: focus order
   await page.goto(base); await page.reload(); await idle(page);
   const order = [];
   for (let i = 0; i < 9; i++) { await page.keyboard.press("Tab"); order.push(await page.evaluate(() => { const a = document.activeElement; return a ? (a.id || a.className || a.tagName).toString().split(" ")[0] : "?"; })); }
-  ok("keyboard: focus order", order[0] === "t-skip" && order.includes("t-auto") && order.some((x) => /t-cta/.test(x)), order.join(" > "));
+  ok("keyboard: focus order", order[0] === "t-skip" && order.includes("t-auto") && order.some((x) => /t-btn/.test(x)), order.join(" > "));
   await page.focus(".t-cta"); await page.keyboard.press("Enter"); await idle(page);
   ok("keyboard: Enter on Start begins the tour", (await cur(page)) === 1);
   const live = await page.evaluate(() => { const r = document.querySelector("[aria-live]"); return r.getAttribute("aria-live") + " / " + r.textContent.trim().slice(0, 40); });
@@ -184,7 +184,7 @@ const firstBeat = (page) => page.evaluate(() => OGTour.steps.findIndex((s) => s.
   /* ── weight of the shell ── */
   const root = path.resolve(__dirname, "../..");
   const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(root, f))).length;
-  const files = ["os/tour_demo.html", "os/assets/js/tour.js", "os/assets/css/tour.css"];
+  const files = ["os/tour_admin.html", "os/assets/js/tour.js", "os/assets/css/tour.css"];
   const sizes = files.map((f) => `${path.basename(f)} ${(fs.statSync(path.join(root, f)).size / 1024).toFixed(1)} KB (${(gz(f) / 1024).toFixed(1)} KB gzip)`);
   const total = files.reduce((n, f) => n + gz(f), 0);
   ok("page shell under 40 KB gzip (before fonts and pictures)", total < 40 * 1024, sizes.join("; ") + `; total ${(total / 1024).toFixed(1)} KB gzip`);

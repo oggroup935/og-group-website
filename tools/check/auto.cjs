@@ -30,7 +30,7 @@ const { open, idle } = require("./lib.cjs");
   // 2. WebP fallback path
   {
     const reqs = [];
-    const { browser, page, errors } = await open({ vw: 1440, vh: 820, dpr: 2, url: "http://localhost:4477/os/tour_demo.html?fmt=webp", hash: "market" });
+    const { browser, page, errors } = await open({ vw: 1440, vh: 820, dpr: 2, url: "http://localhost:4477/os/tour_admin.html?fmt=webp", hash: "market" });
     page.on("request", (r) => { if (/\/os\/shots\//.test(r.url())) reqs.push(r.url().split("/").pop()); });
     await page.evaluate(() => OGTour.step(1)); await idle(page);
     await page.evaluate(() => OGTour.step(1)); await idle(page);

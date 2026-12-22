@@ -1,0 +1,1106 @@
+{
+ "made": "2026-12-22T01:19:39.108Z",
+ "settings": {
+  "avif": {
+   "quality": 84,
+   "effort": 5,
+   "chromaSubsampling": "4:4:4"
+  },
+  "webp": {
+   "quality": 92,
+   "smartSubsample": true,
+   "effort": 5
+  },
+  "kernel": "lanczos3",
+  "v": 1
+ },
+ "slots": {
+  "window": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    808
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3232
+   ],
+   "files": {
+    "640": {
+     "h": 404,
+     "avif": 26878,
+     "avifKey": "e216eaa136f3",
+     "webp": 30964,
+     "webpKey": "2fc3b267e610"
+    },
+    "800": {
+     "h": 505,
+     "avif": 36759,
+     "avifKey": "3a09a76c9ce2",
+     "webp": 41896,
+     "webpKey": "29e210b7fb94"
+    },
+    "960": {
+     "h": 606,
+     "avif": 48951,
+     "avifKey": "4e200721dee4",
+     "webp": 55430,
+     "webpKey": "77b444f60fba"
+    },
+    "1120": {
+     "h": 707,
+     "avif": 61746,
+     "avifKey": "ff70322a520a",
+     "webp": 69296,
+     "webpKey": "7e1980f2de8f"
+    },
+    "1180": {
+     "h": 745,
+     "avif": 65139,
+     "avifKey": "7140c3681d5b",
+     "webp": 73430,
+     "webpKey": "571e9db22bee"
+    },
+    "1280": {
+     "h": 808,
+     "avif": 72193,
+     "avifKey": "eb20e73590be",
+     "webp": 80888,
+     "webpKey": "008699a423f4"
+    },
+    "1600": {
+     "h": 1010,
+     "avif": 96497,
+     "avifKey": "3aad9cd228f5",
+     "webp": 111534,
+     "webpKey": "767ab1934347"
+    },
+    "1920": {
+     "h": 1212,
+     "avif": 120826,
+     "avifKey": "e1c0f3b9d1c8",
+     "webp": 141216,
+     "webpKey": "3ee5150778e2"
+    },
+    "2240": {
+     "h": 1414,
+     "avif": 147062,
+     "avifKey": "de10c3fa2caa",
+     "webp": 174128,
+     "webpKey": "82cec75c477e"
+    },
+    "2360": {
+     "h": 1490,
+     "avif": 154252,
+     "avifKey": "b76b2bfcd008",
+     "webp": 183868,
+     "webpKey": "5d86bc70a972"
+    }
+   }
+  },
+  "window-phone": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    760,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    3040,
+    3200
+   ],
+   "files": {
+    "456": {
+     "h": 480,
+     "avif": 24473,
+     "avifKey": "635717583652",
+     "webp": 27144,
+     "webpKey": "03d1dcdcf67a"
+    },
+    "912": {
+     "h": 960,
+     "avif": 64343,
+     "avifKey": "c00946ba6452",
+     "webp": 73024,
+     "webpKey": "8d781aa212c4"
+    },
+    "1368": {
+     "h": 1440,
+     "avif": 106109,
+     "avifKey": "173d7f050c87",
+     "webp": 124902,
+     "webpKey": "e088af587052"
+    }
+   }
+  },
+  "card-admin": {
+   "shot": "admin-a/03-leads-center",
+   "wanted": "admin-a/03-leads-center",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    800,
+    500
+   ],
+   "density": 4,
+   "cropPx": [
+    3200,
+    2000
+   ],
+   "files": {
+    "400": {
+     "h": 250,
+     "avif": 11751,
+     "avifKey": "9627cbd452bf",
+     "webp": 12990,
+     "webpKey": "b0099ae18ced"
+    },
+    "800": {
+     "h": 500,
+     "avif": 32636,
+     "avifKey": "0c1ead39c802",
+     "webp": 35608,
+     "webpKey": "e91e12a19e9a"
+    },
+    "960": {
+     "h": 600,
+     "avif": 41662,
+     "avifKey": "1847e71ea000",
+     "webp": 45562,
+     "webpKey": "44e579dc7932"
+    },
+    "1440": {
+     "h": 900,
+     "avif": 67351,
+     "avifKey": "7b7d4cd373fe",
+     "webp": 78168,
+     "webpKey": "84ed65c03d14"
+    }
+   }
+  },
+  "card-sales": {
+   "shot": "sales/01-workspace",
+   "wanted": "sales/01-workspace",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    800,
+    500
+   ],
+   "density": 4,
+   "cropPx": [
+    3200,
+    2000
+   ],
+   "files": {
+    "400": {
+     "h": 250,
+     "avif": 12656,
+     "avifKey": "7b559c06e4df",
+     "webp": 14714,
+     "webpKey": "71ce38ea1232"
+    },
+    "800": {
+     "h": 500,
+     "avif": 34427,
+     "avifKey": "46afe398bbda",
+     "webp": 39604,
+     "webpKey": "2d3d7fad1e4e"
+    },
+    "960": {
+     "h": 600,
+     "avif": 43869,
+     "avifKey": "9ae7445a1a11",
+     "webp": 51172,
+     "webpKey": "88fee05b66c5"
+    },
+    "1440": {
+     "h": 900,
+     "avif": 72243,
+     "avifKey": "7702d2cd99c1",
+     "webp": 86598,
+     "webpKey": "2cf87eb8c52e"
+    }
+   }
+  },
+  "card-investor": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    800,
+    500
+   ],
+   "density": 4,
+   "cropPx": [
+    3200,
+    2000
+   ],
+   "files": {
+    "400": {
+     "h": 250,
+     "avif": 8605,
+     "avifKey": "df097e6d3ac0",
+     "webp": 9434,
+     "webpKey": "28b8009952cb"
+    },
+    "800": {
+     "h": 500,
+     "avif": 24276,
+     "avifKey": "e02397d8537a",
+     "webp": 28016,
+     "webpKey": "e8716515b050"
+    },
+    "960": {
+     "h": 600,
+     "avif": 31209,
+     "avifKey": "e11e91555c2e",
+     "webp": 35462,
+     "webpKey": "2156462eb118"
+    },
+    "1440": {
+     "h": 900,
+     "avif": 52291,
+     "avifKey": "bc990ce130d8",
+     "webp": 64002,
+     "webpKey": "6d5fc6dc5f0c"
+    }
+   }
+  },
+  "lobby": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1100
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    4400
+   ],
+   "files": {
+    "640": {
+     "h": 550,
+     "avif": 41003,
+     "avifKey": "f7b5c2c76149",
+     "webp": 47972,
+     "webpKey": "c826eb7dbd89"
+    },
+    "760": {
+     "h": 653,
+     "avif": 53143,
+     "avifKey": "4e8a2e06c688",
+     "webp": 63264,
+     "webpKey": "37e949724210"
+    },
+    "1040": {
+     "h": 894,
+     "avif": 85652,
+     "avifKey": "100a5d1afa1f",
+     "webp": 98904,
+     "webpKey": "aa1b67997880"
+    },
+    "1280": {
+     "h": 1100,
+     "avif": 113049,
+     "avifKey": "88b793c3897b",
+     "webp": 131988,
+     "webpKey": "06aa0704d6f3"
+    },
+    "1520": {
+     "h": 1306,
+     "avif": 143625,
+     "avifKey": "0c0974652903",
+     "webp": 168978,
+     "webpKey": "3d7382aa8ef5"
+    }
+   }
+  },
+  "lobby-goal": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    268,
+    398,
+    656,
+    410
+   ],
+   "density": 4,
+   "cropPx": [
+    2624,
+    1640
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 23676,
+     "avifKey": "0eeeb59a59bf",
+     "webp": 26086,
+     "webpKey": "4df1bb2c4bad"
+    },
+    "760": {
+     "h": 475,
+     "avif": 29032,
+     "avifKey": "944638d8f1ac",
+     "webp": 32592,
+     "webpKey": "36af1c916a36"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 42271,
+     "avifKey": "cd591dcc7f80",
+     "webp": 48384,
+     "webpKey": "2d63f6896514"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 51832,
+     "avifKey": "601d83d98bfa",
+     "webp": 62488,
+     "webpKey": "5bc7d9803ea7"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 60117,
+     "avifKey": "12685d527509",
+     "webp": 75718,
+     "webpKey": "c53f9b4e6852"
+    }
+   }
+  },
+  "lobby-goal-phone": {
+   "shot": "admin-a/01-lobby-goals",
+   "wanted": "admin-a/01-lobby-goals",
+   "state": "master",
+   "crop": [
+    596,
+    465,
+    328,
+    205
+   ],
+   "density": 4,
+   "cropPx": [
+    1312,
+    820
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 14903,
+     "avifKey": "5b769f2d4102",
+     "webp": 17226,
+     "webpKey": "cf321e405c3f"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 22456,
+     "avifKey": "ed814d55c98a",
+     "webp": 27086,
+     "webpKey": "f3b9a9d50975"
+    }
+   }
+  },
+  "newcity": {
+   "shot": "admin-b/07-newcity-picked",
+   "wanted": "admin-b/07-newcity-picked",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    782,
+    604
+   ],
+   "density": 4,
+   "cropPx": [
+    3128,
+    2416
+   ],
+   "files": {
+    "640": {
+     "h": 494,
+     "avif": 33051,
+     "avifKey": "98979562f4f8",
+     "webp": 36974,
+     "webpKey": "8dbf95513d13"
+    },
+    "760": {
+     "h": 587,
+     "avif": 42529,
+     "avifKey": "d5118846bf31",
+     "webp": 46820,
+     "webpKey": "ea16775c2492"
+    },
+    "1040": {
+     "h": 803,
+     "avif": 65150,
+     "avifKey": "be61864a5bac",
+     "webp": 72838,
+     "webpKey": "f198b2aa324c"
+    },
+    "1280": {
+     "h": 989,
+     "avif": 82571,
+     "avifKey": "9e60908d774a",
+     "webp": 98726,
+     "webpKey": "2f59fc71a07d"
+    },
+    "1520": {
+     "h": 1174,
+     "avif": 98910,
+     "avifKey": "67ce21ee2e6b",
+     "webp": 119496,
+     "webpKey": "263f7e75179d"
+    }
+   }
+  },
+  "newcity-steps": {
+   "shot": "admin-b/07-newcity-picked",
+   "wanted": "admin-b/07-newcity-picked",
+   "state": "master",
+   "crop": [
+    222,
+    256,
+    552,
+    345
+   ],
+   "density": 4,
+   "cropPx": [
+    2208,
+    1380
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 18021,
+     "avifKey": "a217230771f4",
+     "webp": 20474,
+     "webpKey": "2d52401bdbad"
+    },
+    "760": {
+     "h": 475,
+     "avif": 22777,
+     "avifKey": "660339d37ad3",
+     "webp": 25558,
+     "webpKey": "f2744a2b1005"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 31871,
+     "avifKey": "b2af333c0591",
+     "webp": 37862,
+     "webpKey": "07b435f9ebaa"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 40237,
+     "avifKey": "26ad7323b8b2",
+     "webp": 49448,
+     "webpKey": "e67625339f37"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 49208,
+     "avifKey": "42fb2341006a",
+     "webp": 60564,
+     "webpKey": "37f784679e98"
+    }
+   }
+  },
+  "field-comps": {
+   "shot": "admin-a/04-field-full-comps",
+   "wanted": "admin-a/04-field-full-comps",
+   "state": "master",
+   "crop": [
+    0,
+    17,
+    1280,
+    736
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    2944
+   ],
+   "files": {
+    "640": {
+     "h": 368,
+     "avif": 52010,
+     "avifKey": "658cf7eda4b4",
+     "webp": 62908,
+     "webpKey": "f02b6245aa7e"
+    },
+    "760": {
+     "h": 437,
+     "avif": 68440,
+     "avifKey": "b0761941c8dd",
+     "webp": 83268,
+     "webpKey": "4d8c5eed85d1"
+    },
+    "1040": {
+     "h": 598,
+     "avif": 112496,
+     "avifKey": "5014423652e0",
+     "webp": 138796,
+     "webpKey": "038b3f09e5e9"
+    },
+    "1280": {
+     "h": 736,
+     "avif": 147606,
+     "avifKey": "f8028ccf91a1",
+     "webp": 181492,
+     "webpKey": "3b5cdd6a888c"
+    },
+    "1520": {
+     "h": 874,
+     "avif": 186155,
+     "avifKey": "d9cfd0b69d2b",
+     "webp": 232802,
+     "webpKey": "e48f32ff47a8"
+    }
+   }
+  },
+  "field-comps-phone": {
+   "shot": "admin-a/04-field-full-comps",
+   "wanted": "admin-a/04-field-full-comps",
+   "state": "master",
+   "crop": [
+    222.6,
+    104.5,
+    608.4,
+    648
+   ],
+   "density": 4,
+   "cropPx": [
+    2434,
+    2592
+   ],
+   "files": {
+    "700": {
+     "h": 745,
+     "avif": 97695,
+     "avifKey": "429bcc5a22ec",
+     "webp": 120542,
+     "webpKey": "8d0936e1f1d1"
+    },
+    "1050": {
+     "h": 1118,
+     "avif": 158718,
+     "avifKey": "b6fbaa8a8aeb",
+     "webp": 195946,
+     "webpKey": "7e7600822ca6"
+    }
+   }
+  },
+  "field-leads": {
+   "shot": "admin-a/04-field-full-leads",
+   "wanted": "admin-a/04-field-full-leads",
+   "state": "master",
+   "crop": [
+    0,
+    17,
+    1280,
+    736
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    2944
+   ],
+   "files": {
+    "640": {
+     "h": 368,
+     "avif": 51409,
+     "avifKey": "41d7eeff57cc",
+     "webp": 61994,
+     "webpKey": "d155eb937d70"
+    },
+    "760": {
+     "h": 437,
+     "avif": 67464,
+     "avifKey": "6bf7a867303f",
+     "webp": 82184,
+     "webpKey": "a6d0d69935eb"
+    },
+    "1040": {
+     "h": 598,
+     "avif": 110637,
+     "avifKey": "50cb28baac21",
+     "webp": 136606,
+     "webpKey": "9d7c962c8d60"
+    },
+    "1280": {
+     "h": 736,
+     "avif": 144620,
+     "avifKey": "fda6e3ab1d32",
+     "webp": 178522,
+     "webpKey": "87b3ae43ce2d"
+    },
+    "1520": {
+     "h": 874,
+     "avif": 183483,
+     "avifKey": "beccfcae4cf7",
+     "webp": 228512,
+     "webpKey": "c027cf966003"
+    }
+   }
+  },
+  "field-leads-phone": {
+   "shot": "admin-a/04-field-full-leads",
+   "wanted": "admin-a/04-field-full-leads",
+   "state": "master",
+   "crop": [
+    222.6,
+    104.5,
+    608.4,
+    648
+   ],
+   "density": 4,
+   "cropPx": [
+    2434,
+    2592
+   ],
+   "files": {
+    "700": {
+     "h": 745,
+     "avif": 95399,
+     "avifKey": "fd3b4ef90475",
+     "webp": 117230,
+     "webpKey": "5098bc4244af"
+    },
+    "1050": {
+     "h": 1118,
+     "avif": 154559,
+     "avifKey": "83a1ee55b918",
+     "webp": 190002,
+     "webpKey": "4cfbc4465cf3"
+    }
+   }
+  },
+  "field-investors": {
+   "shot": "admin-a/04-field-full-all",
+   "wanted": "admin-a/04-field-full-all",
+   "state": "master",
+   "crop": [
+    0,
+    17,
+    1280,
+    736
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    2944
+   ],
+   "files": {
+    "640": {
+     "h": 368,
+     "avif": 51891,
+     "avifKey": "c60621a7370b",
+     "webp": 62420,
+     "webpKey": "eb42278993b9"
+    },
+    "760": {
+     "h": 437,
+     "avif": 68122,
+     "avifKey": "7ecd026581f7",
+     "webp": 82860,
+     "webpKey": "8cebfd394db2"
+    },
+    "1040": {
+     "h": 598,
+     "avif": 111766,
+     "avifKey": "72fd14e3c69f",
+     "webp": 133900,
+     "webpKey": "ef887eecf94e"
+    },
+    "1280": {
+     "h": 736,
+     "avif": 145871,
+     "avifKey": "054c111d880c",
+     "webp": 180370,
+     "webpKey": "8b5527a16b90"
+    },
+    "1520": {
+     "h": 874,
+     "avif": 184164,
+     "avifKey": "13b902484257",
+     "webp": 230978,
+     "webpKey": "7e85a25647f7"
+    }
+   }
+  },
+  "field-investors-phone": {
+   "shot": "admin-a/04-field-full-all",
+   "wanted": "admin-a/04-field-full-all",
+   "state": "master",
+   "crop": [
+    222.6,
+    104.5,
+    608.4,
+    648
+   ],
+   "density": 4,
+   "cropPx": [
+    2434,
+    2592
+   ],
+   "files": {
+    "700": {
+     "h": 745,
+     "avif": 96792,
+     "avifKey": "c0120cab67bd",
+     "webp": 119294,
+     "webpKey": "1da6db0ea2d0"
+    },
+    "1050": {
+     "h": 1118,
+     "avif": 156966,
+     "avifKey": "2d5e9a350dc3",
+     "webp": 193784,
+     "webpKey": "7ee92be35f50"
+    }
+   }
+  },
+  "field-research": {
+   "shot": "admin-a/04-field-full-research",
+   "wanted": "admin-a/04-field-full-research",
+   "state": "master",
+   "crop": [
+    0,
+    17,
+    1280,
+    736
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    2944
+   ],
+   "files": {
+    "640": {
+     "h": 368,
+     "avif": 47658,
+     "avifKey": "3839e63817bb",
+     "webp": 58316,
+     "webpKey": "1823732be8c3"
+    },
+    "760": {
+     "h": 437,
+     "avif": 62813,
+     "avifKey": "6bcfaff62853",
+     "webp": 76566,
+     "webpKey": "5e1047f0b632"
+    },
+    "1040": {
+     "h": 598,
+     "avif": 102097,
+     "avifKey": "97aa5bfb6908",
+     "webp": 124124,
+     "webpKey": "e7a9481e63ed"
+    },
+    "1280": {
+     "h": 736,
+     "avif": 133225,
+     "avifKey": "61902a9ed40d",
+     "webp": 162854,
+     "webpKey": "54111ec149ff"
+    },
+    "1520": {
+     "h": 874,
+     "avif": 169688,
+     "avifKey": "b2abfc6b39b3",
+     "webp": 207840,
+     "webpKey": "2bb2dacdfd2d"
+    }
+   }
+  },
+  "field-research-phone": {
+   "shot": "admin-a/04-field-full-research",
+   "wanted": "admin-a/04-field-full-research",
+   "state": "master",
+   "crop": [
+    222.6,
+    104.5,
+    608.4,
+    648
+   ],
+   "density": 4,
+   "cropPx": [
+    2434,
+    2592
+   ],
+   "files": {
+    "700": {
+     "h": 745,
+     "avif": 85442,
+     "avifKey": "cc2f3ef176f9",
+     "webp": 103042,
+     "webpKey": "7e4a9f511c60"
+    },
+    "1050": {
+     "h": 1118,
+     "avif": 137143,
+     "avifKey": "4fe583fdc0f4",
+     "webp": 171638,
+     "webpKey": "14d79cd0a81a"
+    }
+   }
+  },
+  "followups": {
+   "shot": "admin-a/07-follow-ups",
+   "wanted": "admin-a/07-follow-ups",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1300
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    5200
+   ],
+   "files": {
+    "640": {
+     "h": 650,
+     "avif": 40069,
+     "avifKey": "85848b78d538",
+     "webp": 48110,
+     "webpKey": "1707ee9b9bdb"
+    },
+    "760": {
+     "h": 772,
+     "avif": 54270,
+     "avifKey": "3d6d1562cf7b",
+     "webp": 64416,
+     "webpKey": "381fd93ab270"
+    },
+    "1040": {
+     "h": 1056,
+     "avif": 87232,
+     "avifKey": "438c9cf8fb6d",
+     "webp": 108902,
+     "webpKey": "528d3750e328"
+    },
+    "1280": {
+     "h": 1300,
+     "avif": 117978,
+     "avifKey": "8238639542c1",
+     "webp": 142666,
+     "webpKey": "ceb1c710a896"
+    },
+    "1520": {
+     "h": 1544,
+     "avif": 152051,
+     "avifKey": "0b7db5a12e9f",
+     "webp": 187360,
+     "webpKey": "e0c07d85d31a"
+    }
+   }
+  },
+  "followups-call": {
+   "shot": "admin-a/07-follow-ups",
+   "wanted": "admin-a/07-follow-ups",
+   "state": "master",
+   "crop": [
+    242,
+    672,
+    640,
+    400
+   ],
+   "density": 4,
+   "cropPx": [
+    2560,
+    1600
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 31818,
+     "avifKey": "b0a215bc2bb6",
+     "webp": 39664,
+     "webpKey": "d3055e88ac2c"
+    },
+    "760": {
+     "h": 475,
+     "avif": 42057,
+     "avifKey": "78d8320de8b0",
+     "webp": 52916,
+     "webpKey": "30d995b5460c"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 62792,
+     "avifKey": "64f984527fc3",
+     "webp": 79084,
+     "webpKey": "0c4bc01ec21b"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 80918,
+     "avifKey": "1b42a3411477",
+     "webp": 101300,
+     "webpKey": "b9d5189c22e1"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 96578,
+     "avifKey": "a8ab3e3816bc",
+     "webp": 129828,
+     "webpKey": "092a0e3256ce"
+    }
+   }
+  },
+  "followups-call-phone": {
+   "shot": "admin-a/07-follow-ups",
+   "wanted": "admin-a/07-follow-ups",
+   "state": "master",
+   "crop": [
+    244,
+    666,
+    428,
+    267.5
+   ],
+   "density": 4,
+   "cropPx": [
+    1712,
+    1070
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 36316,
+     "avifKey": "1b1e5bc9cee5",
+     "webp": 46044,
+     "webpKey": "6f1cffa33035"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 59247,
+     "avifKey": "521f5ef24785",
+     "webp": 77076,
+     "webpKey": "82e791fea45d"
+    }
+   }
+  },
+  "reps-workspace": {
+   "shot": "sales/01-workspace",
+   "wanted": "sales/01-workspace",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 27788,
+     "avifKey": "06185c725f4f",
+     "webp": 32964,
+     "webpKey": "77deeff80e6f"
+    },
+    "800": {
+     "h": 500,
+     "avif": 38915,
+     "avifKey": "bb96d39915e5",
+     "webp": 45336,
+     "webpKey": "418b28c6bb85"
+    },
+    "960": {
+     "h": 600,
+     "avif": 51859,
+     "avifKey": "8ade9ae1866a",
+     "webp": 60172,
+     "webpKey": "505320871b48"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 75848,
+     "avifKey": "1366ce40a743",
+     "webp": 87728,
+     "webpKey": "e6035981676a"
+    },
+    "1600": {
+     "h": 1000,
+     "avif": 101787,
+     "avifKey": "0875c6fa952e",
+     "webp": 121934,
+     "webpKey": "0b7e74886176"
+    },
+    "1920": {
+     "h": 1200,
+     "avif": 128982,
+     "avifKey": "d19dd217aa69",
+     "webp": 155664,
+     "webpKey": "f1bd04c80831"
+    }
+   }
+  },
+  "reps-workspace-phone": {
+   "shot": "sales/01-workspace",
+   "wanted": "sales/01-workspace",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    760,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    3040,
+    3200
+   ],
+   "files": {
+    "456": {
+     "h": 480,
+     "avif": 22932,
+     "avifKey": "22ee9b206a86",
+     "webp": 26064,
+     "webpKey": "c0326b81e07c"
+    },
+    "912": {
+     "h": 960,
+     "avif": 60730,
+     "avifKey": "5beffed23708",
+     "webp": 71248,
+     "webpKey": "64ec1aeb5a88"
+    },
+    "1368": {
+     "h": 1440,
+     "avif": 99963,
+     "avifKey": "69303db6f7bb",
+     "webp": 121626,
+     "webpKey": "029d7e5fd4cf"
+    }
+   }
+  }
+ },
+ "waiting": []
+}

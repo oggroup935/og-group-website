@@ -1,571 +1,322 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-photos="ai">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OG OS — The Operating System for Off-Market Real Estate</title>
-<meta name="description" content="Every lead, call, comp, contract and closing — one system. And an invite-only investor network that turns your buyers into everyone's exit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OG OS · One app to run your wholesale business</title>
+<meta name="description" content="OG OS is one app for a wholesale real estate business: leads, calls, deals and buyers in one place. Take the three tours.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://os.oggroupholdingsllc.com/">
+<meta name="theme-color" content="#0C1320">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:title" content="OG OS — The Operating System for Off-Market Real Estate">
-<meta property="og:description" content="Leads, calls, comps, contracts and closings in one system. Request early access.">
-<meta property="og:url" content="https://os.oggroupholdingsllc.com/">
-<style>
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(/os/assets/fonts/1a13692de773.woff2) format('woff2');}
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:600;font-display:swap;src:url(/os/assets/fonts/11682a0554e0.woff2) format('woff2');}
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:700;font-display:swap;src:url(/os/assets/fonts/cc613be9ac3a.woff2) format('woff2');}
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:900;font-display:swap;src:url(/os/assets/fonts/8bc0d07c784c.woff2) format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:600;font-display:swap;src:url(/os/assets/fonts/926e7aef3dc0.woff2) format('woff2');}
-@font-face{font-family:'Fraunces';font-style:italic;font-weight:900;font-display:swap;src:url(/os/assets/fonts/dac9cb78e0e6.woff2) format('woff2');}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:400;font-display:swap;src:url(/os/assets/fonts/455de4a0e754.woff2) format('woff2');}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:600;font-display:swap;src:url(/os/assets/fonts/f42b865e3d9e.woff2) format('woff2');}
-@font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url(/os/assets/fonts/a4d70ea053a1.woff2) format('woff2');}
-</style>
-<style>
-  :root{
-    --navy:#071B3B; --navy2:#050F24; --gold:#D4AF37; --gold2:#b8962c; --goldsoft:#c9a45c;
-    --cream:#F7F5F2; --ink:#0b1830; --mut:#5b6474; --line:rgba(7,27,59,.1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--cream);color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden;}
-  ::selection{background:rgba(212,175,55,.35);}
-  a{color:inherit;}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 5vw;}
-  .eyebrow{font-size:11px;font-weight:700;letter-spacing:.34em;color:var(--gold2);text-transform:uppercase;}
-  h1,h2,h3{font-family:Fraunces,serif;font-weight:900;color:var(--navy);}
-  h2{font-size:clamp(30px,4.4vw,58px);line-height:1.02;margin-top:16px;}
-  h2 em{font-style:italic;color:var(--gold2);}
-  .lead{margin-top:18px;font-size:clamp(14px,1.35vw,17.5px);color:var(--mut);line-height:1.65;max-width:640px;}
-
-  /* reveal */
-  .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.22,.7,.3,1),transform .8s cubic-bezier(.22,.7,.3,1);}
-  .rv.on{opacity:1;transform:none;}
-  .rv.d1{transition-delay:.08s;} .rv.d2{transition-delay:.16s;} .rv.d3{transition-delay:.24s;}
-
-  /* ── nav ── */
-  #nav{position:fixed;top:0;left:0;right:0;z-index:90;transition:all .35s;padding:18px 0;}
-  #nav .wrap{display:flex;align-items:center;gap:34px;}
-  #nav.scrolled{background:rgba(247,245,242,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line),0 10px 30px rgba(7,27,59,.06);padding:12px 0;}
-  #nav .logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;}
-  #nav .logo img{height:34px;}
-  #nav .logo .wm{font-family:Fraunces,serif;font-weight:900;font-size:19px;color:var(--navy);letter-spacing:.01em;}
-  #nav .logo .wm b{color:var(--gold2);font-weight:900;}
-  #nav .lnk{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--ink);text-decoration:none;position:relative;}
-  #nav .lnk::after{content:'';position:absolute;left:0;bottom:-5px;height:2px;width:0;background:var(--gold);transition:width .25s;}
-  #nav .lnk:hover::after{width:100%;}
-  #nav .cta{background:var(--navy);color:#fff;font-size:13px;font-weight:700;text-decoration:none;
-      border-radius:10px;padding:11px 20px;transition:all .25s;border:1px solid var(--navy);}
-  #nav .cta:hover{background:var(--gold2);border-color:var(--gold2);transform:translateY(-1px);}
-  @media(max-width:900px){#nav .lnk{display:none;}}
-
-  /* ── hero ── */
-  #hero{position:relative;padding:150px 0 0;overflow:hidden;}
-  #hero .halo{position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:1200px;height:900px;
-      background:radial-gradient(50% 50% at 50% 50%, rgba(212,175,55,.14) 0%, transparent 70%);pointer-events:none;}
-  #hero .wrap{position:relative;text-align:center;}
-  #hero h1{font-size:clamp(42px,6.6vw,96px);line-height:.99;letter-spacing:-.01em;}
-  #hero h1 em{font-style:italic;color:var(--gold2);}
-  #hero .sub{margin:24px auto 0;max-width:640px;font-size:clamp(14.5px,1.5vw,18px);color:var(--mut);line-height:1.65;}
-  #hero .ctas{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;padding:16px 28px;font-size:15px;
-      font-weight:700;text-decoration:none;transition:all .25s;letter-spacing:.01em;}
-  .btn .pl{width:9px;height:9px;border-radius:99px;background:currentColor;box-shadow:0 0 0 4px rgba(212,175,55,.25);}
-  .btn.gold{background:linear-gradient(180deg,#e2c368,var(--gold2));color:#131313;box-shadow:0 14px 40px rgba(184,150,44,.35);}
-  .btn.gold:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(184,150,44,.45);}
-  .btn.navy{background:var(--navy);color:#fff;box-shadow:0 14px 40px rgba(7,27,59,.25);}
-  .btn.navy:hover{transform:translateY(-2px);}
-  .btn.ghost{border:1px solid rgba(7,27,59,.25);color:var(--navy);}
-  .btn.ghost:hover{border-color:var(--gold2);color:var(--gold2);}
-  #hero .toursnote{margin-top:14px;font-size:11px;letter-spacing:.22em;color:rgba(11,24,48,.45);font-weight:600;}
-
-  #hero .shot{position:relative;margin:64px auto -1px;max-width:1120px;perspective:1600px;}
-  #hero .frame{border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 80px rgba(7,27,59,.18),0 30px 90px rgba(7,27,59,.28);
-      border:1px solid rgba(7,27,59,.12);border-bottom:0;transform:rotateX(6deg);transform-origin:bottom;background:#fff;}
-  #hero .frame .chrome{height:38px;background:#0d1b33;display:flex;align-items:center;gap:7px;padding:0 16px;}
-  #hero .frame .chrome i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.16);}
-  #hero .frame .chrome .url{margin-left:12px;flex:1;max-width:420px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);
-      color:rgba(255,255,255,.45);font-size:10.5px;display:flex;align-items:center;padding:0 12px;letter-spacing:.06em;font-style:normal;}
-  #hero .frame img{display:block;width:100%;}
-  #hero .fict{position:absolute;right:14px;top:52px;z-index:3;background:rgba(5,15,36,.72);color:rgba(246,242,234,.85);
-      font-size:9.5px;letter-spacing:.2em;font-weight:700;border-radius:6px;padding:6px 10px;backdrop-filter:blur(4px);}
-
-  /* ── ticker ── */
-  #ticker{background:var(--navy2);color:#f6f2ea;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(212,175,55,.35);border-bottom:1px solid rgba(212,175,55,.35);}
-  #ticker .in{display:inline-block;padding:13px 0;animation:tk 38s linear infinite;font-size:11.5px;letter-spacing:.26em;font-weight:600;}
-  #ticker b{color:var(--gold);}
-  #ticker .sep{color:rgba(246,242,234,.3);margin:0 18px;}
-  @keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-  /* ── decks ── */
-  #decks{padding:110px 0 30px;}
-  .deckgrid{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-  @media(max-width:980px){.deckgrid{grid-template-columns:1fr;}}
-  .deck{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
-      box-shadow:0 6px 30px rgba(7,27,59,.06);transition:transform .3s,box-shadow .3s;text-decoration:none;}
-  .deck:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(7,27,59,.14);}
-  .deck .im{position:relative;overflow:hidden;aspect-ratio:16/9;}
-  .deck .im img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s;}
-  .deck:hover .im img{transform:scale(1.045);}
-  .deck .im .tg{position:absolute;left:14px;top:14px;background:rgba(5,15,36,.78);color:var(--gold);font-size:10px;
-      letter-spacing:.24em;font-weight:700;border-radius:6px;padding:6px 11px;backdrop-filter:blur(4px);}
-  .deck .bd{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1;}
-  .deck h3{font-size:23px;line-height:1.1;}
-  .deck p{margin-top:10px;font-size:14px;color:var(--mut);line-height:1.6;flex:1;}
-  .deck .go{margin-top:18px;font-size:13px;font-weight:700;color:var(--gold2);letter-spacing:.06em;}
-  .deck .go span{display:inline-block;transition:transform .25s;}
-  .deck:hover .go span{transform:translateX(6px);}
-
-  /* ── features ── */
-  #whole{padding:110px 0;}
-  #whole .split{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;margin-top:10px;}
-  @media(max-width:980px){#whole .split{grid-template-columns:1fr;}}
-  .feats{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;}
-  @media(max-width:560px){.feats{grid-template-columns:1fr;}}
-  .feat{padding:14px 0;border-bottom:1px solid var(--line);}
-  .feat b{display:block;font-size:14.5px;color:var(--navy);letter-spacing:.02em;}
-  .feat span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.5;}
-  .shots2{position:relative;min-height:460px;}
-  .shots2 .s{position:absolute;border-radius:14px;overflow:hidden;border:1px solid rgba(7,27,59,.12);
-      box-shadow:0 24px 60px rgba(7,27,59,.18);background:#fff;}
-  .shots2 .s img{display:block;width:100%;}
-  .shots2 .sa{width:78%;top:0;left:0;}
-  .shots2 .sb{width:62%;bottom:0;right:0;z-index:2;}
-  .shots2 .cap{position:absolute;left:0;bottom:-40px;font-size:10px;letter-spacing:.22em;color:rgba(11,24,48,.4);font-weight:700;}
-
-  /* ── network band ── */
-  #network{background:radial-gradient(120% 130% at 50% -10%,#12234a 0%,var(--navy) 45%,var(--navy2) 100%);
-      color:var(--cream);padding:130px 0;position:relative;overflow:hidden;}
-  #network .grainy{position:absolute;inset:0;opacity:.05;pointer-events:none;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
-  #network .wrap{position:relative;text-align:center;}
-  #network h2{color:#fff;font-size:clamp(34px,5vw,68px);}
-  #network h2 em{color:var(--goldsoft);}
-  #network .rule{width:74px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto;}
-  #network .q{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:clamp(17px,2vw,24px);
-      color:rgba(246,242,234,.92);max-width:760px;margin:0 auto;line-height:1.5;}
-  #network .form{margin-top:26px;font-size:clamp(13px,1.3vw,16px);color:rgba(246,242,234,.62);max-width:640px;margin-left:auto;margin-right:auto;line-height:1.7;}
-  #network .form b{color:var(--goldsoft);font-weight:700;}
-  #network .ctas{margin-top:40px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-  #network .stats{margin-top:64px;display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
-  #network .st{padding:0 38px;border-left:1px solid rgba(212,175,55,.25);text-align:center;}
-  #network .st:first-child{border-left:0;}
-  #network .st b{display:block;font-family:Fraunces,serif;font-weight:900;font-size:clamp(26px,3vw,40px);color:var(--goldsoft);}
-  #network .st span{display:block;margin-top:6px;font-size:10.5px;letter-spacing:.26em;color:rgba(246,242,234,.5);font-weight:700;}
-
-  /* ── about ── */
-  #about{padding:120px 0;}
-  #about .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;}
-  @media(max-width:900px){#about .grid{grid-template-columns:1fr;}}
-  #about .body p{margin-top:18px;font-size:15px;color:var(--mut);line-height:1.75;}
-  #about .body p b{color:var(--navy);}
-  .pillars{margin-top:8px;display:grid;gap:0;}
-  .pillar{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line);}
-  .pillar .n{font-family:Fraunces,serif;font-weight:900;font-size:30px;color:var(--gold2);line-height:1;min-width:56px;}
-  .pillar b{display:block;font-size:15px;color:var(--navy);}
-  .pillar span{display:block;margin-top:5px;font-size:13px;color:var(--mut);line-height:1.6;}
-
-  /* ── faq ── */
-  #faq{padding:0 0 120px;}
-  .qa{max-width:860px;margin:44px auto 0;}
-  .qi{border-bottom:1px solid var(--line);}
-  .qi button{width:100%;background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-      gap:20px;padding:24px 4px;text-align:left;font-family:Archivo,sans-serif;}
-  .qi .q{font-size:16.5px;font-weight:700;color:var(--navy);}
-  .qi .ic{flex:none;width:30px;height:30px;border-radius:99px;border:1px solid rgba(7,27,59,.2);display:flex;
-      align-items:center;justify-content:center;color:var(--gold2);font-size:17px;transition:all .3s;font-weight:400;}
-  .qi.open .ic{background:var(--gold2);color:#fff;border-color:var(--gold2);transform:rotate(45deg);}
-  .qi .a{max-height:0;overflow:hidden;transition:max-height .45s ease;}
-  .qi .a p{padding:0 4px 24px;font-size:14.5px;color:var(--mut);line-height:1.7;max-width:720px;}
-
-  /* ── contact ── */
-  #contact{background:#fff;border-top:1px solid var(--line);padding:110px 0;}
-  #contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
-  @media(max-width:900px){#contact .grid{grid-template-columns:1fr;}}
-  .cc{display:grid;gap:14px;margin-top:8px;}
-  .card{display:flex;align-items:center;gap:18px;background:var(--cream);border:1px solid var(--line);border-radius:16px;
-      padding:20px 24px;text-decoration:none;transition:all .25s;}
-  .card:hover{border-color:rgba(184,150,44,.5);transform:translateY(-2px);box-shadow:0 14px 34px rgba(7,27,59,.08);}
-  .card .ic2{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;align-items:center;
-      justify-content:center;font-size:18px;flex:none;}
-  .card b{display:block;font-size:11px;letter-spacing:.24em;color:var(--gold2);font-weight:700;}
-  .card span{display:block;margin-top:3px;font-size:16px;font-weight:600;color:var(--navy);}
-
-  /* ── footer ── */
-  footer{background:var(--navy2);color:rgba(246,242,234,.75);padding:74px 0 40px;}
-  footer .top{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap;}
-  footer .brand img{height:52px;}
-  footer .brand .tg{margin-top:16px;font-size:11px;letter-spacing:.28em;color:rgba(246,242,234,.5);font-weight:600;}
-  footer .cols{display:flex;gap:70px;flex-wrap:wrap;}
-  footer .col b{display:block;font-size:11px;letter-spacing:.26em;color:var(--gold);font-weight:700;margin-bottom:14px;}
-  footer .col a{display:block;font-size:13.5px;color:rgba(246,242,234,.72);text-decoration:none;margin-top:9px;transition:color .2s;}
-  footer .col a:hover{color:var(--gold);}
-  footer .base{margin-top:56px;padding-top:22px;border-top:1px solid rgba(246,242,234,.1);display:flex;justify-content:space-between;
-      gap:16px;flex-wrap:wrap;font-size:11.5px;color:rgba(246,242,234,.38);letter-spacing:.05em;}
-
-  /* ── early-access form ── */
-  #hero .ctas2{margin-top:14px;}
-  #hero .ctas2 .btn{padding:13px 22px;font-size:14px;}
-  #contact .grid{align-items:start;}
-  .signin{margin-top:22px;font-size:14px;color:var(--mut);}
-  .signin a{color:var(--gold2);font-weight:700;text-decoration:none;}
-  .acc{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:34px 32px;scroll-margin-top:90px;
-      box-shadow:0 24px 60px rgba(7,27,59,.08);}
-  .acc h3{font-family:Fraunces,serif;font-size:28px;color:var(--navy);}
-  .acc .ah{font-size:13.5px;color:var(--mut);margin:6px 0 18px;}
-  .acc label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.03em;color:var(--navy);margin-top:12px;}
-  .acc input,.acc select{display:block;width:100%;margin-top:6px;min-height:46px;padding:10px 14px;font:inherit;font-size:15px;font-weight:400;
-      color:var(--ink);background:#fff;border:1px solid rgba(7,27,59,.18);border-radius:10px;}
-  .acc input:focus,.acc select:focus{outline:2px solid rgba(212,175,55,.55);border-color:var(--gold2);}
-  .acc input.bad{border-color:#b3261e;}
-  .acc .ar{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  @media(max-width:560px){.acc{padding:26px 20px;}.acc .ar{grid-template-columns:1fr;gap:0;}}
-  .acc .btn{margin-top:22px;width:100%;justify-content:center;border:none;cursor:pointer;font-family:inherit;font-weight:700;}
-  .acc .btn[disabled]{opacity:.6;cursor:wait;}
-  .acc .acons{font-size:12px;color:var(--mut);margin-top:12px;line-height:1.55;}
-  .aerr{display:none;margin-top:14px;font-size:13px;color:#b3261e;}
-  .aerr.on{display:block;}
-  .adone{text-align:center;padding:30px 6px;}
-  .aok{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;
-      align-items:center;justify-content:center;font-size:26px;}
-  .adone p{color:var(--mut);margin-top:10px;line-height:1.6;}
-  .afb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;}
-  .afb .btn{width:auto;margin-top:0;}
-  .acc [hidden]{display:none!important;}
-  #nav .cta,#nav .lnk{min-height:44px;display:inline-flex;align-items:center;}
-  @media(max-width:900px){#nav .lnk{display:none;}}
-</style>
+<script>
+/* runs before the first paint: marks JS, and names the screen a visitor left from so the tour's frame can shrink back into it */
+(function(){var d=document,h=d.documentElement;h.classList.add('js');
+try{var id=sessionStorage.getItem('ogos-stage');if(id&&/^[a-z0-9-]+$/.test(id)&&/\/tour_/.test(d.referrer)){var s=d.createElement('style');s.id='vt-stage';s.textContent='#'+id+'{view-transition-name:og-stage}';d.head.appendChild(s);}}catch(e){}
+addEventListener('pagereveal',function(e){var done=function(){var s=d.getElementById('vt-stage');if(s)s.remove();var m=d.querySelectorAll('[style*="view-transition-name"]');for(var i=0;i<m.length;i++)m[i].style.viewTransitionName='';};
+if(e.viewTransition)e.viewTransition.finished.then(done,done);else done();});})();
+</script>
+<link rel="expect" href="#tours" blocking="render">
+<link rel="preload" as="font" type="font/woff2" href="/os/assets/fonts/1a13692de773.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/os/assets/fonts/455de4a0e754.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="/os/assets/img/brand/og-mark.webp">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/os/assets/img/site/photos/hero-1440.avif?v=ff58c86c 1440w, /os/assets/img/site/photos/hero-1920.avif?v=ff58c86c 1920w, /os/assets/img/site/photos/hero-2880.avif?v=ff58c86c 2880w" imagesizes="max(100vw, 177.78vh)" media="(min-width:641px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="/os/assets/img/site/photos/hero-phone-780.avif?v=ff58c86c 780w, /os/assets/img/site/photos/hero-phone-1170.avif?v=ff58c86c 1170w" imagesizes="100vw" media="(max-width:640px)" fetchpriority="high">
+<link rel="stylesheet" href="/os/assets/css/site.css?v=ef8fd7e1">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav id="nav">
-  <div class="wrap">
-    <a class="logo" href="#top"><img src="/os/assets/img/fb236033e343.png" alt="OG"><span class="wm">OG&nbsp;<b>OS</b></span></a>
-    <a class="lnk" href="#decks">The System</a>
-    <a class="lnk" href="/os/tour_admin.html">Admin Tour</a>
-    <a class="lnk" href="/os/tour_investor.html">Investor Network</a>
-    <a class="lnk" href="#about">About</a>
-    <a class="lnk" href="#faq">FAQ</a>
-    <a class="lnk" href="https://www.ogdeals.company" rel="noopener">Sign in</a>
-    <a class="cta" href="https://www.ogdeals.company/join">Open your workspace</a>
-  </div>
-</nav>
+<!-- ENTRY: two doors of night, the mark as the seal. Removed from the page when it has played. -->
+<div class="entry" aria-hidden="true">
+  <div class="door door--l"><span class="door-glow"></span><span class="door-edge"></span></div>
+  <div class="door door--r"><span class="door-glow"></span><span class="door-edge"></span></div>
+  <div class="entry-mark"><div class="entry-mark-in"><img src="/os/assets/img/brand/og-mark.webp" alt="" width="560" height="385"><span class="sheen"><i></i></span></div></div>
+  <div class="entry-title">OG OS<small>BY OG GROUP · CLEVELAND, OHIO</small></div>
+</div>
 
-<header id="hero">
-  <div class="halo"></div>
+<header class="nav">
   <div class="wrap">
-    <div class="eyebrow rv">OG GROUP · CLEVELAND, OHIO</div>
-    <h1 class="rv d1">The Operating System for<br><em>Off-Market</em> Real Estate.</h1>
-    <p class="sub rv d2">Every lead, call, comp, contract and closing — one system.
-       And an invite-only investor network that turns your buyers into everyone’s exit.</p>
-    <div class="ctas rv d3">
-      <a class="btn gold" href="https://www.ogdeals.company/join">Open your workspace <span>→</span></a>
-      <a class="btn ghost" href="#contact">Book a walkthrough</a>
-    </div>
-    <div class="ctas ctas2 rv d3">
-      <a class="btn navy" href="/os/tour_admin.html"><span class="pl"></span>Review the Wholesale Admin</a>
-      <a class="btn navy" href="/os/tour_investor.html"><span class="pl"></span>Review the Investor Network Operation</a>
-    </div>
-    <div class="toursnote rv d3">TWO CINEMATIC TOURS · CONCEPT SCREENS · ALL FIGURES &amp; NAMES SIMULATED</div>
-    <div class="shot rv d3">
-      <div class="fict">DEMO · ALL DATA SIMULATED</div>
-      <div class="frame" id="heroFrame">
-        <div class="chrome"><i></i><i></i><i></i><i class="url">os.oggroupholdingsllc.com/admin</i></div>
-        <img id="heroImg" src="/os/assets/img/da2522fc928b.jpg" alt="OG OS — Admin Console">
-      </div>
-    </div>
+    <a class="brand" href="#top" aria-label="OG OS, home">
+      <span class="brand-mark"><img class="e" src="/os/assets/img/brand/og-mark.webp" alt="" width="560" height="385"><span class="sheen"><i></i></span></span>
+      <span class="brand-name e e-nav">OG OS</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link e e-nav" href="#tours">Tours</a>
+      <a class="link e e-nav" href="#features">What it does</a>
+      <a class="link e e-nav" href="#join">Join</a>
+      <span class="signin e e-nav"><a class="btn btn--ghost" href="https://www.ogdeals.company/login">Sign in</a><small class="opens">Opens ogdeals.company</small></span>
+    </nav>
   </div>
 </header>
 
-<div id="ticker"><div class="in"><span class="sep">●</span> OG OS <span class="sep">|</span> LEADS <span class="sep">·</span> POWER DIALER <span class="sep">·</span> SIDEKICK <span class="sep">·</span> COMPS <b>→ ARV</b> <span class="sep">·</span> DEAL PIPELINE <span class="sep">·</span> CONTRACTS <span class="sep">·</span> TITLE <span class="sep">·</span> FINANCE <span class="sep">·</span> INTEGRATIONS <span class="sep">·</span> <b>INVESTOR NETWORK</b> <span class="sep">|</span> DEMO SCREENS <span class="sep">·</span> ALL DATA <b>SIMULATED</b> <span class="sep">●</span> OG OS <span class="sep">|</span> LEADS <span class="sep">·</span> POWER DIALER <span class="sep">·</span> SIDEKICK <span class="sep">·</span> COMPS <b>→ ARV</b> <span class="sep">·</span> DEAL PIPELINE <span class="sep">·</span> CONTRACTS <span class="sep">·</span> TITLE <span class="sep">·</span> FINANCE <span class="sep">·</span> INTEGRATIONS <span class="sep">·</span> <b>INVESTOR NETWORK</b> <span class="sep">|</span> DEMO SCREENS <span class="sep">·</span> ALL DATA <b>SIMULATED</b> </div></div>
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-photo e"><picture><source media="(max-width:640px)" width="1170" height="1463" type="image/avif" srcset="/os/assets/img/site/photos/hero-phone-780.avif?v=ff58c86c 780w, /os/assets/img/site/photos/hero-phone-1170.avif?v=ff58c86c 1170w" sizes="100vw"><source media="(max-width:640px)" width="1170" height="1463" type="image/webp" srcset="/os/assets/img/site/photos/hero-phone-780.webp?v=ff58c86c 780w, /os/assets/img/site/photos/hero-phone-1170.webp?v=ff58c86c 1170w" sizes="100vw"><source type="image/avif" srcset="/os/assets/img/site/photos/hero-1440.avif?v=ff58c86c 1440w, /os/assets/img/site/photos/hero-1920.avif?v=ff58c86c 1920w, /os/assets/img/site/photos/hero-2880.avif?v=ff58c86c 2880w" sizes="max(100vw, 177.78vh)"><source type="image/webp" srcset="/os/assets/img/site/photos/hero-1440.webp?v=ff58c86c 1440w, /os/assets/img/site/photos/hero-1920.webp?v=ff58c86c 1920w, /os/assets/img/site/photos/hero-2880.webp?v=ff58c86c 2880w" sizes="max(100vw, 177.78vh)"><img src="/os/assets/img/site/photos/hero-1920.webp?v=ff58c86c" alt="AI-generated image: a small house at dusk with warm light in its windows" width="2880" height="1620" fetchpriority="high"></picture></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap">
+      <span class="rule e"></span>
+      <p class="label e">OG OS <b>· by OG Group · Cleveland, Ohio</b></p>
+      <h1 class="d-xl e"><span class="line"><span>One app</span></span><span class="line"><span>to run your</span></span><span class="line"><span>wholesale business.</span></span></h1>
+      <p class="lead e">Leads, calls, deals and buyers in one place. Built in Cleveland by a wholesale business, for its own daily work.</p>
+      <div class="cta">
+        <a class="btn btn--gold e" href="#tours">See the three tours <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="btn btn--ghost e" href="#join">How to join</a>
+      </div>
+    </div>
+    <span class="tag tag--in e"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+  </section>
 
-<section id="decks">
-  <div class="wrap">
-    <div class="eyebrow rv">ONE SYSTEM · THREE COMMAND DECKS</div>
-    <h2 class="rv d1">Everyone in the deal<br>gets a <em>cockpit</em>.</h2>
-    <div class="deckgrid">
-      <a class="deck rv" href="/os/tour_admin.html">
-        <div class="im"><img src="/os/assets/img/c2206047c872.jpg" alt="Wholesale Admin"><span class="tg">ADMIN CONSOLE</span></div>
-        <div class="bd">
-          <h3>The Wholesale Admin</h3>
-          <p>The command deck. Pipeline, dialer pool, comps, contracts, title, finance — the whole operation on one screen, live.</p>
-          <div class="go">ENTER THE TOUR <span>→</span></div>
-        </div>
-      </a>
-      <a class="deck rv d1" href="/os/tour_admin.html?ch=8">
-        <div class="im"><img src="/os/assets/img/544c2ae2d0b5.jpg" alt="Sales Workspace"><span class="tg">SALES WORKSPACE</span></div>
-        <div class="bd">
-          <h3>The Sales Workspace</h3>
-          <p>The rep’s cockpit. The system dials, ranks and reminds — your people just talk to humans and log the outcome.</p>
-          <div class="go">ENTER THE TOUR <span>→</span></div>
-        </div>
-      </a>
-      <a class="deck rv d2" href="/os/tour_investor.html">
-        <div class="im"><img src="/os/assets/img/f6dcb64d3768.jpg" alt="Investor Network"><span class="tg">INVESTOR NETWORK</span></div>
-        <div class="bd">
-          <h3>The Investor Network</h3>
-          <p>The investor’s portal. Buy box in, matched deals out — market intelligence, deal rooms, and a split on every match.</p>
-          <div class="go">ENTER THE TOUR <span>→</span></div>
-        </div>
-      </a>
+  <!-- THE LIT WINDOW: the real app, right under the fold. Picture slots: window, window-phone (tools/site-map.json) -->
+  <section class="window" aria-label="The app">
+    <div class="wrap">
+      <div class="frame e">
+        <div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>ogdeals.company/admin</span><span class="tag">Sample data</span></div>
+        <div class="frame-view"><div class="settle"><picture><source media="(max-width:720px)" width="760" height="800" type="image/avif" srcset="/os/assets/img/site/screens/window-phone-456.avif?v=129f775b 456w, /os/assets/img/site/screens/window-phone-912.avif?v=129f775b 912w, /os/assets/img/site/screens/window-phone-1368.avif?v=129f775b 1368w" sizes="max(456px, 90vw)"><source media="(max-width:720px)" width="760" height="800" type="image/webp" srcset="/os/assets/img/site/screens/window-phone-456.webp?v=129f775b 456w, /os/assets/img/site/screens/window-phone-912.webp?v=129f775b 912w, /os/assets/img/site/screens/window-phone-1368.webp?v=129f775b 1368w" sizes="max(456px, 90vw)"><source type="image/avif" srcset="/os/assets/img/site/screens/window-640.avif?v=129f775b 640w, /os/assets/img/site/screens/window-800.avif?v=129f775b 800w, /os/assets/img/site/screens/window-960.avif?v=129f775b 960w, /os/assets/img/site/screens/window-1120.avif?v=129f775b 1120w, /os/assets/img/site/screens/window-1180.avif?v=129f775b 1180w, /os/assets/img/site/screens/window-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/window-1600.avif?v=129f775b 1600w, /os/assets/img/site/screens/window-1920.avif?v=129f775b 1920w, /os/assets/img/site/screens/window-2240.avif?v=129f775b 2240w, /os/assets/img/site/screens/window-2360.avif?v=129f775b 2360w" sizes="(max-width:888px) 640px, (max-width:1066px) 800px, (max-width:1244px) 960px, (max-width:1311px) 1120px, 1180px"><source type="image/webp" srcset="/os/assets/img/site/screens/window-640.webp?v=129f775b 640w, /os/assets/img/site/screens/window-800.webp?v=129f775b 800w, /os/assets/img/site/screens/window-960.webp?v=129f775b 960w, /os/assets/img/site/screens/window-1120.webp?v=129f775b 1120w, /os/assets/img/site/screens/window-1180.webp?v=129f775b 1180w, /os/assets/img/site/screens/window-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/window-1600.webp?v=129f775b 1600w, /os/assets/img/site/screens/window-1920.webp?v=129f775b 1920w, /os/assets/img/site/screens/window-2240.webp?v=129f775b 2240w, /os/assets/img/site/screens/window-2360.webp?v=129f775b 2360w" sizes="(max-width:888px) 640px, (max-width:1066px) 800px, (max-width:1244px) 960px, (max-width:1311px) 1120px, 1180px"><img src="/os/assets/img/site/screens/window-1280.webp?v=129f775b" alt="The Lobby screen of OG OS: today's numbers and the goals for the week and the month" width="1280" height="808"></picture></div></div>
+      </div>
+      <div class="note e"><p class="small">Sample data. The people, phone numbers, addresses and deal numbers on these screens are made up. Market figures come from public sources.</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="whole">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <div class="eyebrow rv">NOT A CRM · AN OPERATING SYSTEM</div>
-        <h2 class="rv d1">Move the <em>entire</em><br>operation in.</h2>
-        <p class="lead rv d2">Most tools hold a piece of your business. OG OS runs all of it — including the money.
-           If a dollar or a document touches a deal, it lives here.</p>
-        <div class="feats rv d2">
-          <div class="feat"><b>Leads &amp; Acquisition</b><span>Scored pool, war-room queue, max offer computed from same-ZIP comps.</span></div>
-          <div class="feat"><b>Power Dialer + Sidekick</b><span>Multi-line sessions, pool control, and a companion for any external dialer.</span></div>
-          <div class="feat"><b>Comps → ARV engine</b><span>Sold comps grouped by ZIP feed every valuation in the system.</span></div>
-          <div class="feat"><b>Contracts &amp; Title</b><span>From verbal yes to clear-to-close — gates, signatures, title files.</span></div>
-          <div class="feat"><b>Finance built in</b><span>Income, expenses, budgets, margin — the books live where the deals live.</span></div>
-          <div class="feat"><b>Integrations, BYOK</b><span>Google Maps, Quo, Claude AI, Twilio — org-level keys, encrypted at rest.</span></div>
-        </div>
+  <!-- 01 THE TOURS. The line "N screens · about M minutes" is filled from the data block #tour-data at the end of this file. -->
+  <section class="sec" id="tours">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">01</span> <b>/ 04 ·</b> The tours</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>One app.</span></span><span class="line" style="--i:3"><span>Three ways in.</span></span></h2>
+        <p class="lead r-rise" style="--i:5">Walk through every screen. Each stop shows what the screen is for, and its one main feature.</p>
       </div>
-      <div class="shots2 rv d1">
-        <div class="s sa"><img src="/os/assets/img/d35aa05c889c.jpg" alt="Finance"></div>
-        <div class="s sb"><img src="/os/assets/img/c6418b16d400.jpg" alt="Integrations"></div>
-        <div class="cap">FINANCE &amp; INTEGRATIONS · LIVE IN THE ADMIN CONSOLE</div>
+      <div class="tours rv">
+        <a class="tour r-card" href="/os/tour_admin.html" data-tour="admin" style="--i:0"><div class="tour-in">
+          <div class="tour-shot ph ph--screen" id="t-admin"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/screens/card-admin-400.avif?v=129f775b 400w, /os/assets/img/site/screens/card-admin-800.avif?v=129f775b 800w, /os/assets/img/site/screens/card-admin-960.avif?v=129f775b 960w, /os/assets/img/site/screens/card-admin-1440.avif?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><source type="image/webp" srcset="/os/assets/img/site/screens/card-admin-400.webp?v=129f775b 400w, /os/assets/img/site/screens/card-admin-800.webp?v=129f775b 800w, /os/assets/img/site/screens/card-admin-960.webp?v=129f775b 960w, /os/assets/img/site/screens/card-admin-1440.webp?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><img src="/os/assets/img/site/screens/card-admin-800.webp?v=129f775b" alt="The Leads Center screen of the Admin side, top left part" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
+          <div class="tour-body"><p class="label"><span class="num">A</span> <b>· For the business owner</b></p><h3 class="d-m">Admin tour</h3><p>See your leads, calls, deals and money in one place.</p>
+          <span class="tour-go">Start the Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+          <span class="tour-meta" data-tour-meta="admin"></span></div></div></a>
+        <a class="tour r-card" href="/os/tour_sales.html" data-tour="sales" style="--i:1"><div class="tour-in">
+          <div class="tour-shot ph ph--screen" id="t-sales"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/screens/card-sales-400.avif?v=129f775b 400w, /os/assets/img/site/screens/card-sales-800.avif?v=129f775b 800w, /os/assets/img/site/screens/card-sales-960.avif?v=129f775b 960w, /os/assets/img/site/screens/card-sales-1440.avif?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><source type="image/webp" srcset="/os/assets/img/site/screens/card-sales-400.webp?v=129f775b 400w, /os/assets/img/site/screens/card-sales-800.webp?v=129f775b 800w, /os/assets/img/site/screens/card-sales-960.webp?v=129f775b 960w, /os/assets/img/site/screens/card-sales-1440.webp?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><img src="/os/assets/img/site/screens/card-sales-800.webp?v=129f775b" alt="The My Workspace screen of the Sales Workspace, top left part" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
+          <div class="tour-body"><p class="label"><span class="num">B</span> <b>· For sales reps</b></p><h3 class="d-m">Sales Workspace tour</h3><p>The app lines up the next call and shows the script. The rep talks and saves the result.</p>
+          <span class="tour-go">Start the Sales Workspace tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+          <span class="tour-meta" data-tour-meta="sales"></span></div></div></a>
+        <a class="tour r-card" href="/os/tour_investor.html" data-tour="investor" style="--i:2"><div class="tour-in">
+          <div class="tour-shot ph ph--screen" id="t-investor"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/screens/card-investor-400.avif?v=129f775b 400w, /os/assets/img/site/screens/card-investor-800.avif?v=129f775b 800w, /os/assets/img/site/screens/card-investor-960.avif?v=129f775b 960w, /os/assets/img/site/screens/card-investor-1440.avif?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><source type="image/webp" srcset="/os/assets/img/site/screens/card-investor-400.webp?v=129f775b 400w, /os/assets/img/site/screens/card-investor-800.webp?v=129f775b 800w, /os/assets/img/site/screens/card-investor-960.webp?v=129f775b 960w, /os/assets/img/site/screens/card-investor-1440.webp?v=129f775b 1440w" sizes="(max-width:1000px) 480px, 400px"><img src="/os/assets/img/site/screens/card-investor-800.webp?v=129f775b" alt="The buy box screen of the Investor Portal, top left part" width="800" height="500" loading="lazy"></picture></div></div><span class="tag tag--in">Sample data</span></div>
+          <div class="tour-body"><p class="label"><span class="num">C</span> <b>· For investors</b></p><h3 class="d-m">Investor Portal tour</h3><p>Say what you buy. See only the deals that fit.</p>
+          <span class="tour-go">Start the Investor Portal tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span>
+          <span class="tour-meta" data-tour-meta="investor"></span></div></div></a>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="network">
-  <div class="grainy"></div>
-  <div class="wrap">
-    <div class="eyebrow rv" style="color:var(--goldsoft)">THE INVESTOR NETWORK · INVITE-ONLY</div>
-    <h2 class="rv d1">Share your investors.<br>See <em>everyone’s</em>.</h2>
-    <div class="rule rv d1"></div>
-    <p class="q rv d2">“Share your investors — and you get everyone’s investors.
-       If you don’t share, you don’t see the community.”</p>
-    <p class="form rv d2">In product form: <b>approved deals from every partner, on one board.</b>
-       Have the buyer? Propose your investor — if it closes, <b>the split is yours. Forever.</b>
-       Whoever brought the investor owns the attribution, and every sensitive action is audited.</p>
-    <div class="ctas rv d3">
-      <a class="btn gold" href="/os/tour_investor.html"><span class="pl"></span>See how the network works</a>
-      <a class="btn ghost" style="border-color:rgba(212,175,55,.5);color:var(--goldsoft)" href="/os/tour_admin.html?ch=5">See the deal-approval side</a>
-    </div>
-    <div class="stats rv d3">
-      <div class="st"><b>12-point</b><span>QUALITY GATE</span></div>
-      <div class="st"><b>Buy-box</b><span>RANKED MATCHING</span></div>
-      <div class="st"><b>Gated</b><span>ADDRESSES &amp; CONTACTS</span></div>
-      <div class="st"><b>Split</b><span>ON EVERY MATCH</span></div>
-    </div>
-  </div>
-</section>
+  <!-- 02 WHAT IT DOES: one chapter per signature feature. Each plays the tour's own move: the screen, then its main feature.
+       Camera boxes are data-cam, in CSS px of the picture: lw = picture px across the frame, from / to / phone = [x, y, width] (16:10).
+       "to" and "phone" must equal the crops of the matching sharp slots in tools/site-map.json. -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">02</span> <b>/ 04 ·</b> What it does</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>Every screen has</span></span><span class="line" style="--i:3"><span>one main job.</span></span></h2>
+      </div>
+      <div class="feats">
 
-<section id="about">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <div class="eyebrow rv">ABOUT OG GROUP</div>
-        <h2 class="rv d1">Built in Cleveland.<br>Run on <em>itself</em>.</h2>
-        <div class="body rv d2">
-          <p><b>OG OS wasn’t designed in a boardroom — it was built inside a live off-market operation.</b>
-             OG Group runs its own Cleveland acquisition business on the exact screens you’ll walk through
-             in the tours: the same dialer sessions, the same comps discipline, the same deal gates.</p>
-          <p>The math is non-negotiable. Every valuation starts with sold comps from the same ZIP —
-             a comp from the next ZIP over is not a comp. ARV, the 70% rule, rehab by condition,
-             assignment fee — the system computes the ceiling, and the ceiling is audited.</p>
-          <p>Around the operation sits the network: an invite-only marketplace where Deal Partners
-             share verified investors and approved deals — because a buyer you share returns to you
-             as everyone’s exits, with your attribution locked.</p>
+      <div class="feat rv">
+        <div class="feat-text">
+          <span class="rule r-draw"></span>
+          <p class="label r-rise" style="--i:1">Lobby <b>· Admin</b></p>
+          <h3><span class="line" style="--i:2"><span>Your goal, and</span></span><span class="line" style="--i:3"><span>where you stand.</span></span></h3>
+          <p class="r-rise" style="--i:5">The Lobby opens your day. It shows the goal for the week and the month, the calls made, and the days left.</p>
+          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:lobby">See it in the Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="feat-shot r-screen" style="--i:2">
+          <div class="frame" id="f-lobby">
+            <div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>ogdeals.company/admin</span><span class="tag">Sample data</span></div>
+            <div class="frame-view"><div class="settle"><div class="cam" data-cam='{"lw":1280,"from":[0,0,1280],"to":[268,398,656],"phone":[596,465,328]}'>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/lobby-640.avif?v=129f775b 640w, /os/assets/img/site/screens/lobby-760.avif?v=129f775b 760w, /os/assets/img/site/screens/lobby-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/lobby-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/lobby-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/lobby-640.webp?v=129f775b 640w, /os/assets/img/site/screens/lobby-760.webp?v=129f775b 760w, /os/assets/img/site/screens/lobby-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/lobby-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/lobby-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="base" src="/os/assets/img/site/screens/lobby-1280.webp?v=129f775b" alt="The Lobby screen, moving in on the goal cards" width="1280" height="1100" loading="lazy"></picture>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/lobby-goal-640.avif?v=129f775b 640w, /os/assets/img/site/screens/lobby-goal-760.avif?v=129f775b 760w, /os/assets/img/site/screens/lobby-goal-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/lobby-goal-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/lobby-goal-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/lobby-goal-640.webp?v=129f775b 640w, /os/assets/img/site/screens/lobby-goal-760.webp?v=129f775b 760w, /os/assets/img/site/screens/lobby-goal-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/lobby-goal-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/lobby-goal-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="detail" src="/os/assets/img/site/screens/lobby-goal-1280.webp?v=129f775b" alt="" width="1520" height="950" loading="lazy" data-for="desk" data-box="268,398,656"></picture>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/lobby-goal-phone-720.avif?v=129f775b 720w, /os/assets/img/site/screens/lobby-goal-phone-1080.avif?v=129f775b 1080w" sizes="90vw"><source type="image/webp" srcset="/os/assets/img/site/screens/lobby-goal-phone-720.webp?v=129f775b 720w, /os/assets/img/site/screens/lobby-goal-phone-1080.webp?v=129f775b 1080w" sizes="90vw"><img class="detail" src="/os/assets/img/site/screens/lobby-goal-phone-720.webp?v=129f775b" alt="" width="1080" height="675" loading="lazy" data-for="phone" data-box="596,465,328"></picture>
+            </div></div></div>
+            <span class="cam-note chip">The goal, the count, the days left</span>
+          </div>
         </div>
       </div>
-      <div class="pillars rv d2">
-        <div class="pillar"><div class="n">01</div><div><b>Truth only</b><span>Real comps, real math, audited gates. No number in the system is decoration.</span></div></div>
-        <div class="pillar"><div class="n">02</div><div><b>One system</b><span>If it touches a deal — lead, call, dollar, signature — it lives in OG OS.</span></div></div>
-        <div class="pillar"><div class="n">03</div><div><b>The network effect</b><span>Shared investors, shared comps, shared exits. Contribution is the price of entry.</span></div></div>
-        <div class="pillar"><div class="n">04</div><div><b>Attribution forever</b><span>Whoever brought the investor owns the split — tracked, capped, never quietly reassigned.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="faq">
-  <div class="wrap">
-    <div style="text-align:center">
-      <div class="eyebrow rv">QUESTIONS</div>
-      <h2 class="rv d1">Fair <em>questions</em>.</h2>
-    </div>
-    <div class="qa rv d2">
-      <div class="qi"><button><span class="q">What exactly is OG OS?</span><span class="ic">+</span></button>
-        <div class="a"><p>An operating system for off-market real estate operations: lead pool, power dialer, comps-driven valuations, deal pipeline with stage gates, contracts, title, finance — plus an invite-only investor network layered on top. One login, the whole operation.</p></div></div>
-      <div class="qi"><button><span class="q">Who can join the Investor Network?</span><span class="ic">+</span></button>
-        <div class="a"><p>It’s a closed, invite-only marketplace. Deal Partners are invited by existing members, and investors join through a partner. Every deal on the board passes a 12-point quality gate before anyone sees it.</p></div></div>
-      <div class="qi"><button><span class="q">Why would I share my investors?</span><span class="ic">+</span></button>
-        <div class="a"><p>Because sharing is what unlocks the board. Share your investors and you see everyone’s — every approved deal from every partner becomes a potential match for your buyers. Don’t share, and the community stays invisible to you. Your investors’ contact details stay protected at the server either way.</p></div></div>
-      <div class="qi"><button><span class="q">If my investor closes someone else’s deal — who gets paid?</span><span class="ic">+</span></button>
-        <div class="a"><p>You do. Whoever brought the investor owns the split, forever. Attribution is recorded when the investor enters the network, every match is tracked, and corrections are audited — ownership is never quietly reassigned.</p></div></div>
-      <div class="qi"><button><span class="q">How do deal reservations work?</span><span class="ic">+</span></button>
-        <div class="a"><p>Addresses on the board are gated. When an investor wants a deal, they reserve it with a reservation fee — confirming payment wins the deal: contact details are released, the referral reward is created, and the whole action is audited in one click.</p></div></div>
-      <div class="qi"><button><span class="q">Is my data exposed to other partners?</span><span class="ic">+</span></button>
-        <div class="a"><p>No. Each organization runs its own isolated engine. Investor contacts are protected at the server, addresses stay gated until reservation, and even premium share codes — which let a partner bill against your integration keys — never expose a single lead or comp you didn’t explicitly share.</p></div></div>
-      <div class="qi"><button><span class="q">What am I looking at in the tours?</span><span class="ic">+</span></button>
-        <div class="a"><p>Real product screens, recreated with fictional data — invented names, Cleveland addresses and realistic numbers that follow real wholesale math. No client data appears anywhere on this site.</p></div></div>
-    </div>
-  </div>
-</section>
+      <div class="feat feat--flip rv">
+        <div class="feat-text">
+          <span class="rule r-draw"></span>
+          <p class="label r-rise" style="--i:1">Market Map <b>· Admin</b></p>
+          <h3><span class="line" style="--i:2"><span>Open a new city</span></span><span class="line" style="--i:3"><span>with one button.</span></span></h3>
+          <p class="r-rise" style="--i:5">Pick a US metro area. The app brings in public figures for every ZIP code in it. Then it gives each ZIP a rent-first grade.</p>
+          <ul class="sources r-rise" style="--i:6" aria-label="Where the numbers come from">
+            <li><b>HUD</b><span>Rent limits (Small Area Fair Market Rents)</span><i>Once a year</i></li>
+            <li><b>U.S. Census Bureau</b><span>Area figures (American Community Survey)</span><i>Once a year</i></li>
+            <li><b>Zillow Research</b><span>Home values and rents</span><i>Once a month</i></li>
+          </ul>
+          <p class="small r-rise" style="--i:6">Nobody types these numbers in. About once a month the app checks each source and recalculates the grades. The grade is a first look from public data. It does not replace walking the street.</p>
+          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:newcity">See it in the Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="feat-shot r-screen" style="--i:2">
+          <div class="frame" id="f-newcity">
+            <div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>ogdeals.company/admin/market/new-city</span><span class="tag">Sample data</span></div>
+            <div class="frame-view"><div class="settle"><div class="cam" data-cam='{"lw":782,"from":[0,0,768],"to":[222,256,552]}'>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/newcity-640.avif?v=129f775b 640w, /os/assets/img/site/screens/newcity-760.avif?v=129f775b 760w, /os/assets/img/site/screens/newcity-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/newcity-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/newcity-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/newcity-640.webp?v=129f775b 640w, /os/assets/img/site/screens/newcity-760.webp?v=129f775b 760w, /os/assets/img/site/screens/newcity-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/newcity-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/newcity-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="base" src="/os/assets/img/site/screens/newcity-1280.webp?v=129f775b" alt="The Open a new city screen, moving in on the city box and the first steps, each with its source" width="782" height="604" loading="lazy"></picture>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/newcity-steps-640.avif?v=129f775b 640w, /os/assets/img/site/screens/newcity-steps-760.avif?v=129f775b 760w, /os/assets/img/site/screens/newcity-steps-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/newcity-steps-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/newcity-steps-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/newcity-steps-640.webp?v=129f775b 640w, /os/assets/img/site/screens/newcity-steps-760.webp?v=129f775b 760w, /os/assets/img/site/screens/newcity-steps-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/newcity-steps-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/newcity-steps-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="detail" src="/os/assets/img/site/screens/newcity-steps-1280.webp?v=129f775b" alt="" width="1520" height="950" loading="lazy" data-for="desk" data-box="222,256,552"></picture>
+            </div></div></div>
+            <span class="cam-note chip">Each step names its source</span>
+          </div>
+        </div>
+      </div>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="grid">
-      <div>
-        <div class="eyebrow rv">EARLY ACCESS</div>
-        <h2 class="rv d1">Walk the system<br><em>with us</em>.</h2>
-        <p class="lead rv d2">OG OS is invite-only while we onboard our first outside teams. Tell us about your
-           operation and we’ll set up a twenty-minute walkthrough — the admin, the rep cockpit and the network.</p>
-        <div class="cc rv d2" style="margin-top:28px">
-        <a class="card" href="tel:+12166779031"><span class="ic2">✆</span><span><b>PHONE</b><span>(216) 677-9031</span></span></a>
-        <a class="card" href="mailto:og.group.holdings.llc@gmail.com"><span class="ic2">✉</span><span><b>EMAIL</b><span>og.group.holdings.llc@gmail.com</span></span></a>
+      <div class="feat rv" data-layers="2200">
+        <div class="feat-text">
+          <span class="rule r-draw"></span>
+          <p class="label r-rise" style="--i:1">Field Map <b>· Admin</b></p>
+          <h3><span class="line" style="--i:2"><span>One map</span></span><span class="line" style="--i:3"><span>for everything.</span></span></h3>
+          <p class="r-rise" style="--i:5">Sold comps, your leads, your investors and the market research, on one map of your area.</p>
+          <div class="toggles r-rise" style="--i:6" role="group" aria-label="What the map shows">
+            <button class="tg" type="button" aria-pressed="true">Comps</button>
+            <button class="tg" type="button" aria-pressed="false">Leads</button>
+            <button class="tg" type="button" aria-pressed="false">Investors</button>
+            <button class="tg" type="button" aria-pressed="false">Research</button>
+          </div>
+          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:fieldmap">See it in the Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
         </div>
-        <p class="signin rv d2">Already invited? <a href="https://www.ogdeals.company" rel="noopener">Sign in →</a></p>
-      </div>
-      <div class="acc rv d2" id="access">
-        <div class="adone">
-          <h3>Open your workspace</h3>
-          <p>Apply in one minute: your business, your markets and the email and password you will sign in with. Every business is reviewed by hand. Once approved, you get an email and sign in to your own private workspace.</p>
-          <p style="margin-top:22px"><a class="btn gold" href="https://www.ogdeals.company/join">Open your workspace <span>→</span></a></p>
+        <div class="feat-shot r-screen" style="--i:2">
+          <div class="frame" id="f-fieldmap">
+            <div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>ogdeals.company/admin/map</span><span class="tag">Sample data</span></div>
+            <!-- four pictures of the same map view (slots field-comps, field-leads, field-investors, field-research). Never zoomed: the map's credit line stays in the picture. -->
+            <div class="frame-view layers">
+              <div class="layer on"><picture><source media="(max-width:640px)" width="554" height="590" type="image/avif" srcset="/os/assets/img/site/screens/field-comps-phone-700.avif?v=129f775b 700w, /os/assets/img/site/screens/field-comps-phone-1050.avif?v=129f775b 1050w" sizes="90vw"><source media="(max-width:640px)" width="554" height="590" type="image/webp" srcset="/os/assets/img/site/screens/field-comps-phone-700.webp?v=129f775b 700w, /os/assets/img/site/screens/field-comps-phone-1050.webp?v=129f775b 1050w" sizes="90vw"><source type="image/avif" srcset="/os/assets/img/site/screens/field-comps-640.avif?v=129f775b 640w, /os/assets/img/site/screens/field-comps-760.avif?v=129f775b 760w, /os/assets/img/site/screens/field-comps-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/field-comps-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/field-comps-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/field-comps-640.webp?v=129f775b 640w, /os/assets/img/site/screens/field-comps-760.webp?v=129f775b 760w, /os/assets/img/site/screens/field-comps-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/field-comps-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/field-comps-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img src="/os/assets/img/site/screens/field-comps-1280.webp?v=129f775b" alt="The Field Map showing sold comps" width="1280" height="736" loading="lazy"></picture></div>
+              <div class="layer" aria-hidden="true"><picture><source media="(max-width:640px)" width="554" height="590" type="image/avif" srcset="/os/assets/img/site/screens/field-leads-phone-700.avif?v=129f775b 700w, /os/assets/img/site/screens/field-leads-phone-1050.avif?v=129f775b 1050w" sizes="90vw"><source media="(max-width:640px)" width="554" height="590" type="image/webp" srcset="/os/assets/img/site/screens/field-leads-phone-700.webp?v=129f775b 700w, /os/assets/img/site/screens/field-leads-phone-1050.webp?v=129f775b 1050w" sizes="90vw"><source type="image/avif" srcset="/os/assets/img/site/screens/field-leads-640.avif?v=129f775b 640w, /os/assets/img/site/screens/field-leads-760.avif?v=129f775b 760w, /os/assets/img/site/screens/field-leads-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/field-leads-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/field-leads-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/field-leads-640.webp?v=129f775b 640w, /os/assets/img/site/screens/field-leads-760.webp?v=129f775b 760w, /os/assets/img/site/screens/field-leads-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/field-leads-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/field-leads-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img src="/os/assets/img/site/screens/field-leads-1280.webp?v=129f775b" alt="The Field Map showing your leads" width="1280" height="736" loading="lazy"></picture></div>
+              <div class="layer" aria-hidden="true"><picture><source media="(max-width:640px)" width="554" height="590" type="image/avif" srcset="/os/assets/img/site/screens/field-investors-phone-700.avif?v=129f775b 700w, /os/assets/img/site/screens/field-investors-phone-1050.avif?v=129f775b 1050w" sizes="90vw"><source media="(max-width:640px)" width="554" height="590" type="image/webp" srcset="/os/assets/img/site/screens/field-investors-phone-700.webp?v=129f775b 700w, /os/assets/img/site/screens/field-investors-phone-1050.webp?v=129f775b 1050w" sizes="90vw"><source type="image/avif" srcset="/os/assets/img/site/screens/field-investors-640.avif?v=129f775b 640w, /os/assets/img/site/screens/field-investors-760.avif?v=129f775b 760w, /os/assets/img/site/screens/field-investors-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/field-investors-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/field-investors-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/field-investors-640.webp?v=129f775b 640w, /os/assets/img/site/screens/field-investors-760.webp?v=129f775b 760w, /os/assets/img/site/screens/field-investors-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/field-investors-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/field-investors-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img src="/os/assets/img/site/screens/field-investors-1280.webp?v=129f775b" alt="The Field Map showing where your investors buy" width="1280" height="736" loading="lazy"></picture></div>
+              <div class="layer" aria-hidden="true"><picture><source media="(max-width:640px)" width="554" height="590" type="image/avif" srcset="/os/assets/img/site/screens/field-research-phone-700.avif?v=129f775b 700w, /os/assets/img/site/screens/field-research-phone-1050.avif?v=129f775b 1050w" sizes="90vw"><source media="(max-width:640px)" width="554" height="590" type="image/webp" srcset="/os/assets/img/site/screens/field-research-phone-700.webp?v=129f775b 700w, /os/assets/img/site/screens/field-research-phone-1050.webp?v=129f775b 1050w" sizes="90vw"><source type="image/avif" srcset="/os/assets/img/site/screens/field-research-640.avif?v=129f775b 640w, /os/assets/img/site/screens/field-research-760.avif?v=129f775b 760w, /os/assets/img/site/screens/field-research-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/field-research-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/field-research-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/field-research-640.webp?v=129f775b 640w, /os/assets/img/site/screens/field-research-760.webp?v=129f775b 760w, /os/assets/img/site/screens/field-research-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/field-research-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/field-research-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img src="/os/assets/img/site/screens/field-research-1280.webp?v=129f775b" alt="The Field Map showing the market research by area" width="1280" height="736" loading="lazy"></picture></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<footer>
-  <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <img src="/os/assets/img/fb236033e343.png" alt="OG Group">
-        <div class="tg">THE OPERATING SYSTEM FOR<br>OFF-MARKET REAL ESTATE</div>
+      <div class="feat feat--flip rv">
+        <div class="feat-text">
+          <span class="rule r-draw"></span>
+          <p class="label r-rise" style="--i:1">Follow-Ups <b>· Admin</b></p>
+          <h3><span class="line" style="--i:2"><span>Every call</span></span><span class="line" style="--i:3"><span>leaves a trail.</span></span></h3>
+          <p class="r-rise" style="--i:5">Who to call back today, what was said last time, and how the calls went.</p>
+          <a class="go r-rise" style="--i:6" href="/os/tour_admin.html" data-scene="admin:followups">See it in the Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="feat-shot r-screen" style="--i:2">
+          <div class="frame" id="f-followups">
+            <div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr"><svg viewBox="0 0 9 10" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="4.5" width="7" height="5" rx="1"/><path d="M2.5 4.5V3a2 2 0 0 1 4 0v1.5"/></svg>ogdeals.company/rep/follow-ups</span><span class="tag">Sample data</span></div>
+            <div class="frame-view"><div class="settle"><div class="cam" data-cam='{"lw":1280,"from":[0,0,1280],"to":[242,672,640],"phone":[244,666,428]}'>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/followups-640.avif?v=129f775b 640w, /os/assets/img/site/screens/followups-760.avif?v=129f775b 760w, /os/assets/img/site/screens/followups-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/followups-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/followups-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/followups-640.webp?v=129f775b 640w, /os/assets/img/site/screens/followups-760.webp?v=129f775b 760w, /os/assets/img/site/screens/followups-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/followups-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/followups-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="base" src="/os/assets/img/site/screens/followups-1280.webp?v=129f775b" alt="The Follow-Ups screen, moving in on what happened on the last call" width="1280" height="1300" loading="lazy"></picture>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/followups-call-640.avif?v=129f775b 640w, /os/assets/img/site/screens/followups-call-760.avif?v=129f775b 760w, /os/assets/img/site/screens/followups-call-1040.avif?v=129f775b 1040w, /os/assets/img/site/screens/followups-call-1280.avif?v=129f775b 1280w, /os/assets/img/site/screens/followups-call-1520.avif?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><source type="image/webp" srcset="/os/assets/img/site/screens/followups-call-640.webp?v=129f775b 640w, /os/assets/img/site/screens/followups-call-760.webp?v=129f775b 760w, /os/assets/img/site/screens/followups-call-1040.webp?v=129f775b 1040w, /os/assets/img/site/screens/followups-call-1280.webp?v=129f775b 1280w, /os/assets/img/site/screens/followups-call-1520.webp?v=129f775b 1520w" sizes="(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px"><img class="detail" src="/os/assets/img/site/screens/followups-call-1280.webp?v=129f775b" alt="" width="1520" height="950" loading="lazy" data-for="desk" data-box="242,672,640"></picture>
+              <picture><source type="image/avif" srcset="/os/assets/img/site/screens/followups-call-phone-720.avif?v=129f775b 720w, /os/assets/img/site/screens/followups-call-phone-1080.avif?v=129f775b 1080w" sizes="90vw"><source type="image/webp" srcset="/os/assets/img/site/screens/followups-call-phone-720.webp?v=129f775b 720w, /os/assets/img/site/screens/followups-call-phone-1080.webp?v=129f775b 1080w" sizes="90vw"><img class="detail" src="/os/assets/img/site/screens/followups-call-phone-720.webp?v=129f775b" alt="" width="1080" height="675" loading="lazy" data-for="phone" data-box="244,666,428"></picture>
+            </div></div></div>
+            <span class="cam-note chip">The call data</span>
+          </div>
+        </div>
       </div>
-      <div class="cols">
-        <div class="col"><b>THE SYSTEM</b>
-          <a href="/os/tour_admin.html">Wholesale Admin tour</a>
-          <a href="/os/tour_admin.html?ch=8">Sales Workspace</a>
-          <a href="/os/tour_investor.html">Investor Network tour</a>
-        </div>
-        <div class="col"><b>COMPANY</b>
-          <a href="#about">About</a>
-          <a href="#faq">FAQ</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="col"><b>REACH US</b>
-          <a href="tel:+12166779031">(216) 677-9031</a>
-          <a href="mailto:og.group.holdings.llc@gmail.com">og.group.holdings.llc@gmail.com</a>
-          <a>Cleveland, Ohio</a>
-        </div>
+      </div>
+      <p class="small foot-fig rv"><span class="r-fade" style="display:block">Market figures: U.S. Department of Housing and Urban Development (Small Area Fair Market Rents), U.S. Census Bureau (American Community Survey), Zillow Research. Grades and estimates are OG Group's own calculations. They are estimates, they can be wrong or out of date, and they are not an appraisal or advice. The sources do not endorse OG OS. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</span></p>
+    </div>
+  </section>
+
+  <!-- 03 PHOTOS. Slots spread-main, spread-detail, spread-wide (tools/place-photos.mjs). No place name beside a house that needs work. -->
+  <section class="sec" id="place">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">03</span> <b>/ 04 ·</b> Where it comes from</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>Built for houses</span></span><span class="line" style="--i:3"><span>that need work.</span></span></h2>
+      </div>
+      <div class="band rv">
+        <figure class="ph" style="--i:0"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/spread-main-860.avif?v=ff58c86c 860w, /os/assets/img/site/photos/spread-main-1280.avif?v=ff58c86c 1280w, /os/assets/img/site/photos/spread-main-1720.avif?v=ff58c86c 1720w" sizes="(max-width:1000px) 90vw, min(856px, 60vw)"><source type="image/webp" srcset="/os/assets/img/site/photos/spread-main-860.webp?v=ff58c86c 860w, /os/assets/img/site/photos/spread-main-1280.webp?v=ff58c86c 1280w, /os/assets/img/site/photos/spread-main-1720.webp?v=ff58c86c 1720w" sizes="(max-width:1000px) 90vw, min(856px, 60vw)"><img src="/os/assets/img/site/photos/spread-main-1280.webp?v=ff58c86c" alt="AI-generated image: a small two-story wooden house that needs work, with its porch light on at dusk" width="1720" height="1075" loading="lazy"></picture></div></div><span class="ticks"></span><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
+        <figure class="ph" style="--i:2"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/spread-detail-420.avif?v=ff58c86c 420w, /os/assets/img/site/photos/spread-detail-840.avif?v=ff58c86c 840w, /os/assets/img/site/photos/spread-detail-1260.avif?v=ff58c86c 1260w" sizes="(max-width:1000px) 38vw, min(432px, 31vw)"><source type="image/webp" srcset="/os/assets/img/site/photos/spread-detail-420.webp?v=ff58c86c 420w, /os/assets/img/site/photos/spread-detail-840.webp?v=ff58c86c 840w, /os/assets/img/site/photos/spread-detail-1260.webp?v=ff58c86c 1260w" sizes="(max-width:1000px) 38vw, min(432px, 31vw)"><img src="/os/assets/img/site/photos/spread-detail-840.webp?v=ff58c86c" alt="AI-generated image: an old brass key in the lock of a wooden front door" width="1260" height="1575" loading="lazy"></picture></div></div><span class="ticks"></span><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
+        <p class="lead band-line r-rise" style="--i:5">Built in Cleveland by a wholesale business, for its own daily work. The method is rent first: is the rent worth the price. And always walk the house.</p>
+        <figure class="ph" style="--i:4"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/spread-wide-640.avif?v=ff58c86c 640w, /os/assets/img/site/photos/spread-wide-1280.avif?v=ff58c86c 1280w, /os/assets/img/site/photos/spread-wide-1920.avif?v=ff58c86c 1920w" sizes="(max-width:1000px) 96vw, min(636px, 45vw)"><source type="image/webp" srcset="/os/assets/img/site/photos/spread-wide-640.webp?v=ff58c86c 640w, /os/assets/img/site/photos/spread-wide-1280.webp?v=ff58c86c 1280w, /os/assets/img/site/photos/spread-wide-1920.webp?v=ff58c86c 1920w" sizes="(max-width:1000px) 96vw, min(636px, 45vw)"><img src="/os/assets/img/site/photos/spread-wide-1280.webp?v=ff58c86c" alt="AI-generated image: a quiet street of modest houses at dusk with a few lit windows" width="1920" height="1080" loading="lazy"></picture></div></div><span class="ticks"></span><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
       </div>
     </div>
-    <div class="base">
-      <span>© 2026 OG Group Holdings LLC. All rights reserved.</span>
-      <span>Product screens shown are concept recreations with fictional data.</span>
+  </section>
+
+  <!-- THE TOURS AGAIN, one row, for the visitor who scrolled past -->
+  <section class="sec sec--again" aria-label="The tours again">
+    <div class="wrap">
+      <div class="again rv">
+        <p class="label r-rise">The three tours</p>
+        <a class="go r-rise" style="--i:1" href="/os/tour_admin.html">Admin tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="go r-rise" style="--i:2" href="/os/tour_sales.html">Sales Workspace tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+        <a class="go r-rise" style="--i:3" href="/os/tour_investor.html">Investor Portal tour <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 JOIN CHOOSER (texts: council/05, section 4, word for word) -->
+  <section class="sec paper" id="join">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">04</span> <b>/ 04 ·</b> Join</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>How do you want to join?</span></span></h2>
+      </div>
+      <div class="join rv">
+        <article class="jcard r-card" style="--i:0">
+          <figure class="ph"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/join-owner-420.avif?v=ff58c86c 420w, /os/assets/img/site/photos/join-owner-840.avif?v=ff58c86c 840w, /os/assets/img/site/photos/join-owner-1260.avif?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><source type="image/webp" srcset="/os/assets/img/site/photos/join-owner-420.webp?v=ff58c86c 420w, /os/assets/img/site/photos/join-owner-840.webp?v=ff58c86c 840w, /os/assets/img/site/photos/join-owner-1260.webp?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><img src="/os/assets/img/site/photos/join-owner-840.webp?v=ff58c86c" alt="AI-generated image: a desk at night with a lamp, a closed laptop and a ring of keys" width="1260" height="709" loading="lazy"></picture></div></div><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
+          <p class="label"><span class="num">A</span> <b>· Wholesale business owner</b></p><h3 class="d-m">Run your wholesale business</h3>
+          <p>Get a private workspace for your leads, calls, deals and buyers. Apply in one minute. We review every request by hand.</p>
+          <a class="btn btn--ink" href="https://www.ogdeals.company/join">Open your workspace <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+          <div class="jcard-foot"><p class="small">Free during early access. Your data stays yours.</p><span class="opens">Opens ogdeals.company</span></div>
+        </article>
+        <article class="jcard r-card" style="--i:1">
+          <figure class="ph"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/join-investor-420.avif?v=ff58c86c 420w, /os/assets/img/site/photos/join-investor-840.avif?v=ff58c86c 840w, /os/assets/img/site/photos/join-investor-1260.avif?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><source type="image/webp" srcset="/os/assets/img/site/photos/join-investor-420.webp?v=ff58c86c 420w, /os/assets/img/site/photos/join-investor-840.webp?v=ff58c86c 840w, /os/assets/img/site/photos/join-investor-1260.webp?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><img src="/os/assets/img/site/photos/join-investor-840.webp?v=ff58c86c" alt="AI-generated image: three modest houses side by side at dusk, each with a lit window" width="1260" height="709" loading="lazy"></picture></div></div><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
+          <p class="label"><span class="num">B</span> <b>· Investor</b></p><h3 class="d-m">Buy houses as an investor</h3>
+          <p>For people and companies that buy houses with their own money. The OG investor network is by invitation.</p>
+          <a class="btn btn--ink" href="https://www.ogdeals.company/invest">See how it works <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+          <div class="jcard-foot"><p class="small">Deals are assignments of purchase contracts. Numbers are estimates. This is not investment advice or an offer of securities.</p><span class="opens">Opens ogdeals.company</span></div>
+        </article>
+        <article class="jcard r-card" style="--i:2">
+          <figure class="ph"><div class="ph-w"><div class="ph-c"><picture><source type="image/avif" srcset="/os/assets/img/site/photos/join-rep-420.avif?v=ff58c86c 420w, /os/assets/img/site/photos/join-rep-840.avif?v=ff58c86c 840w, /os/assets/img/site/photos/join-rep-1260.avif?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><source type="image/webp" srcset="/os/assets/img/site/photos/join-rep-420.webp?v=ff58c86c 420w, /os/assets/img/site/photos/join-rep-840.webp?v=ff58c86c 840w, /os/assets/img/site/photos/join-rep-1260.webp?v=ff58c86c 1260w" sizes="(max-width:1000px) min(560px, 90vw), 420px"><img src="/os/assets/img/site/photos/join-rep-840.webp?v=ff58c86c" alt="AI-generated image: a desk by a window at dusk with a headset on a notepad and a small lamp" width="1260" height="709" loading="lazy"></picture></div></div><span class="tag tag--in"><span class="t-ai">AI image</span><span class="t-tmp">Temp photo</span></span></figure>
+          <p class="label"><span class="num">C</span> <b>· Sales rep for OG Group</b></p><h3 class="d-m">Become an OG sales rep</h3>
+          <p>Call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes.</p>
+          <a class="btn btn--ink" href="/os/reps.html">Apply as a sales rep <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg></a>
+          <div class="jcard-foot"><p class="small">Not a job offer. No income is promised. OG Group is a new business.</p><span class="opens">Stays on this site</span></div>
+        </article>
+      </div>
+      <div class="join-after rv"><p class="r-rise">Not sure? Email us at <a class="inline" href="mailto:og.group.holdings.llc@gmail.com">og.group.holdings.llc@gmail.com</a>.</p>
+        <img class="lockup-full r-fade" style="--i:2" src="/os/assets/img/brand/og-group-name-528.webp" srcset="/os/assets/img/brand/og-group-name-352.webp 2x, /os/assets/img/brand/og-group-name-528.webp 3x" alt="OG Group" width="176" height="94" loading="lazy"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="#top" aria-label="OG OS, back to top"><span class="brand-mark"><img src="/os/assets/img/brand/og-mark.webp" alt="" width="560" height="385" loading="lazy"></span><span class="brand-name">OG OS</span></a>
+      <p class="label">By OG Group Holdings LLC</p>
+      <p class="small">The app lives at ogdeals.company. OG Group is not a real estate broker or agent.</p>
+      <p class="small">Contact: <a class="inline" href="mailto:og.group.holdings.llc@gmail.com">og.group.holdings.llc@gmail.com</a></p>
+    </div>
+    <div class="foot-notes">
+      <p><b>Photographs.</b> Photographs on this site are AI-generated illustrations. They do not show real properties, places or people. App screens are real screens filled with sample data.</p>
+      <p><b>Sample data.</b> The people, phone numbers, addresses and deal numbers on these screens are made up. Market figures come from public sources.</p>
+      <p><b>Market figures.</b> U.S. Department of Housing and Urban Development (Small Area Fair Market Rents), U.S. Census Bureau (American Community Survey), Zillow Research. Grades and estimates are OG Group's own calculations. They are estimates, they can be wrong or out of date, and they are not an appraisal or advice. The sources do not endorse OG OS. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+      <p class="t-tmp"><b>Preview note.</b> The photographs in this preview are temporary stand-ins. They are replaced by the AI series before the site goes live.</p>
+    </div>
+    <div class="foot-base">
+      <p class="small">© 2026 OG Group Holdings LLC. Other names and logos belong to their owners.</p>
+      <p class="small foot-links"><a href="https://www.ogdeals.company/legal/terms">Terms</a><a href="https://www.ogdeals.company/legal/workspace">Business Workspace Terms</a><a href="https://www.ogdeals.company/legal/privacy">Privacy</a><span class="opens">Open ogdeals.company</span></p>
     </div>
   </div>
 </footer>
 
-<script>
-/* nav */
-const nav = document.getElementById('nav');
-addEventListener('scroll', ()=>nav.classList.toggle('scrolled', scrollY>40), {passive:true});
-
-/* reveal */
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* hero parallax + flatten */
-const hf = document.getElementById('heroFrame');
-addEventListener('scroll', ()=>{
-  const t = Math.min(scrollY/520, 1);
-  hf.style.transform = `rotateX(${6*(1-t)}deg)`;
-}, {passive:true});
-
-/* faq */
-document.querySelectorAll('.qi button').forEach(b=>{
-  b.addEventListener('click', ()=>{
-    const qi = b.parentElement, a = qi.querySelector('.a'), open = qi.classList.contains('open');
-    document.querySelectorAll('.qi.open').forEach(o=>{o.classList.remove('open');o.querySelector('.a').style.maxHeight='0';});
-    if(!open){qi.classList.add('open');a.style.maxHeight = a.scrollHeight+'px';}
-  });
-});
-
-/* reduced motion */
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  document.querySelectorAll('.rv').forEach(el=>el.classList.add('on'));
-  document.getElementById('ticker').querySelector('.in').style.animation='none';
+<!-- TOUR DATA: the one place for the numbers on the tour cards and for the deep links of the chapters.
+     screens / minutes: real numbers from tools/manifests (null hides the line; never invent them).
+     scenes: the scene id of the Admin tour that each chapter links to (the part after # in the tour address; null = the tour's start). -->
+<script type="application/json" id="tour-data">
+{
+  "admin":    { "screens": null, "minutes": null, "scenes": { "lobby": null, "newcity": null, "fieldmap": null, "followups": null } },
+  "sales":    { "screens": null, "minutes": null },
+  "investor": { "screens": null, "minutes": null }
 }
-/* ---------- early-access form ----------
-   Same delivery path as the seller form (FormSubmit ajax, read the body, fall back
-   to a hidden-iframe POST), but its own subject and source so OS requests never
-   mix with seller leads. Diagnostic: window.OG_LAST_SUBMIT */
-(function(){
-  const EP='https://formsubmit.co/ajax/c46ef7933753685c01ab0f71af26c3b0';
-  const SOURCE='os.oggroupholdingsllc.com';
-  const f=document.getElementById('accForm'); if(!f)return;
-  const btn=document.getElementById('accBtn'), errEl=document.getElementById('accErr');
-  f.addEventListener('input',e=>{if(e.target.classList)e.target.classList.remove('bad');});
-  const LABELS={name:'Full name',company:'Company',email:'Email',phone:'Phone',markets:'Markets',team:'Team size',
-    deals:'Deals closed (12 mo)',want:'Wants',tools:'Current tools',heard:'Heard about us'};
-  const data=()=>{const o={};Object.keys(LABELS).forEach(k=>{o[k]=(f.elements[k].value||'').trim();});return o;};
-  const text=d=>Object.keys(LABELS).map(k=>LABELS[k]+': '+(d[k]||'—')).join('\n')+'\n\nSource: '+SOURCE;
-  const subject=d=>'OG OS access request — '+(d.company||'(no company)');
-  const diag=(stage,detail)=>{window.OG_LAST_SUBMIT={stage,detail,at:new Date().toISOString()};try{console.info('[OG OS form]',stage,detail);}catch(_){}};
-  function done(title,msg,fb){
-    f.hidden=true;const d=document.getElementById('accDone');d.hidden=false;
-    document.getElementById('accDoneT').textContent=title;document.getElementById('accDoneM').textContent=msg;
-    document.getElementById('accFb').hidden=!fb;
-  }
-  function iframePost(d){
-    try{const fr=document.createElement('iframe');fr.name='ogospost';fr.style.display='none';document.body.appendChild(fr);
-      const ff=document.createElement('form');ff.method='POST';ff.action=EP.replace('/ajax/','/');ff.target='ogospost';ff.style.display='none';
-      const fields=Object.assign({},...Object.keys(LABELS).map(k=>({[LABELS[k]]:d[k]||'—'})),
-        {Source:SOURCE,_subject:subject(d),_template:'table',_captcha:'false'});
-      Object.keys(fields).forEach(k=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];ff.appendChild(i);});
-      document.body.appendChild(ff);ff.submit();return true;}catch(_){return false;}
-  }
-  document.getElementById('accCopy').addEventListener('click',()=>{
-    const t=text(data());
-    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject())
-      .then(()=>{document.getElementById('accCopy').textContent='Copied ✓';},()=>{});
-  });
-  f.addEventListener('submit',e=>{
-    e.preventDefault();
-    const d=data();let bad=false;
-    ['name','company','email','phone','markets'].forEach(k=>{
-      const el=f.elements[k];const v=d[k];
-      const ok=k==='email'?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):k==='phone'?v.replace(/\D/g,'').length>=7:!!v;
-      el.classList.toggle('bad',!ok);if(!ok)bad=true;});
-    errEl.classList.toggle('on',bad);if(bad)return;
-    btn.disabled=true;const label=btn.innerHTML;btn.innerHTML='Sending…';
-    const body=Object.assign({},d,{source:SOURCE,_subject:subject(d),_template:'table',_captcha:'false',message:text(d)});
-    diag('posting',{endpoint:EP,origin:location.origin});
-    fetch(EP,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-      .then(r=>r.text().then(t=>{let j=null;try{j=JSON.parse(t);}catch(_){}return {status:r.status,ok:r.ok,json:j,text:t.slice(0,400)};}))
-      .then(res=>{
-        btn.disabled=false;btn.innerHTML=label;
-        const delivered=res.ok&&(!res.json||String(res.json.success)!=='false');
-        diag(delivered?'delivered':'refused',res);
-        if(!delivered)throw new Error((res.json&&res.json.message)||('status '+res.status));
-        done('Request received.','Thanks — we review every request by hand and get back to you within 2 business days with a walkthrough time.',false);
-      })
-      .catch(err=>{
-        btn.disabled=false;btn.innerHTML=label;
-        diag('fetch-failed',String((err&&err.message)||err));
-        if(iframePost(d))done('Sent — and here’s a second way to reach us.','Your request is on its way, but we can’t confirm receipt from this screen. If you don’t hear from us within 2 business days, call (216) 677-9031 or email us.',true);
-        else done('We couldn’t send it from here.','Please copy your answers and email them to og.group.holdings.llc@gmail.com, or call (216) 677-9031.',true);
-      });
-  });
-})();
 </script>
+<script src="/os/assets/js/site.js?v=74431cbf"></script>
 </body>
 </html>

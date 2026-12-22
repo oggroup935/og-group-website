@@ -19,7 +19,7 @@ async function open(o) {
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
   page.on("requestfailed", (r) => errors.push("failed: " + r.url()));
-  const url = (o.url || "http://localhost:4477/os/tour_demo.html") + (o.hash ? "#" + o.hash : "");
+  const url = (o.url || "http://localhost:4477/os/tour_admin.html") + (o.hash ? "#" + o.hash : "");
   await page.goto(url);
   await idle(page);
   return { browser, context, page, errors };

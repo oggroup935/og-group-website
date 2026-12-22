@@ -8,12 +8,15 @@
   "rewrites": [
     { "source": "/", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/index.html" },
     { "source": "/tour_admin", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_admin.html" },
-    { "source": "/tour_investor", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_investor.html" }
+    { "source": "/tour_sales", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_sales.html" },
+    { "source": "/tour_investor", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_investor.html" },
+    { "source": "/reps", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/reps.html" }
   ],
   "headers": [
     { "source": "/os/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/os", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/os/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+    { "source": "/os/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
+    { "source": "/os/shots/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
   ]
 }
