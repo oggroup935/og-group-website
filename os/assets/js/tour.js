@@ -1073,10 +1073,10 @@
       i.src = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADybWV0YQAAAAAAAAAoaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAGxpYmF2aWYAAAAADnBpdG0AAAAAAAEAAAAeaWxvYwAAAABEAAABAAEAAAABAAABGgAAABoAAAAoaWluZgAAAAAAAQAAABppbmZlAgAAAAABAABhdjAxQ29sb3IAAAAAamlwcnAAAABLaXBjbwAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAAAxhdjFDgQ0MAAAAABNjb2xybmNseAACAAIAAYAAAAAXaXBtYQAAAAAAAAABAAEEAQKDBAAAACJtZGF0EgAKCBgADsgQEAwgMgwf8AAAWAAAAACvJ+o=';
     });
   }
-  /* leaving: back to the place on the main page the visitor came from (history), otherwise the link's own address */
+  /* leaving: back to the place on the page the visitor came from (main, investor or rep page; history), otherwise the link's own address */
   function onClose(e) {
     var ref = document.referrer, same = false;
-    try { var u = new URL(ref); same = u.origin === location.origin && (/^\/os\/?(index\.html)?$/.test(u.pathname) || u.pathname === '/'); } catch (err) {}
+    try { var u = new URL(ref); same = u.origin === location.origin && (/^\/os\/?(index\.html)?$/.test(u.pathname) || u.pathname === '/' || /^\/(os\/)?(investors|reps)(\.html)?$/.test(u.pathname)); } catch (err) {}
     if (same && !pushed && history.length > 1) { e.preventDefault(); history.back(); }
   }
   function boot() {

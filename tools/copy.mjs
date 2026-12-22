@@ -15,3 +15,14 @@ export const AI_BODY = "Photographs on this site are AI-generated illustrations.
 
 /** the standard footnote for market figures (05, section 5): its last sentence is the notice the Census Bureau's Data API asks for */
 export const FIGURES_BODY = "U.S. Department of Housing and Urban Development (Small Area Fair Market Rents), U.S. Census Bureau (American Community Survey), Zillow Research. Grades and estimates are OG Group's own calculations. They are estimates, they can be wrong or out of date, and they are not an appraisal or advice. The sources do not endorse OG OS. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.";
+
+/** The reservation terms the owner set on 22 Dec 2026: the fee, and the days to cancel after paying. The pictures of the reserve
+    screens show the same two numbers, and so does the app. Change them here only together with new pictures and the app's settings. */
+export const RESERVE_FEE = "$20";
+export const CANCEL_DAYS = 10;
+
+/** what a deal is, wherever a deal is shown to investors (05, "Ohio points"; the app's own open-deal page says the same) */
+export const ASSIGN_BODY = "A deal here is an assignment of a purchase contract. The wholesaler who offers it holds that contract. The wholesaler is not the owner of the house and is not a licensed real estate agent or broker. Every number is an estimate, not an appraisal.";
+
+/** the small line of the investor join card, the tour's last card and the invitation form (05, section 4b, word for word) */
+export const INVEST_SMALL = "Deals are assignments of purchase contracts. Numbers are estimates. This is not investment advice or an offer of securities.";

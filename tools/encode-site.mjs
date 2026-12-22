@@ -146,7 +146,7 @@ fs.writeFileSync(INDEX_FILE, JSON.stringify(index, null, 1) + "\n");
    It changes only when a file changes: a visitor who came before sees the new pictures at once. */
 const stamp = sha(fs.readdirSync(OUT).filter((f) => /\.(avif|webp)$/.test(f)).sort().map((f) => f + ":" + fs.statSync(path.join(OUT, f)).size));
 const stamped = [];
-for (const page of ["os/index.html", "os/reps.html"]) {
+for (const page of ["os/index.html", "os/reps.html", "os/investors.html"]) {
   const f = path.join(ROOT, page);
   if (!fs.existsSync(f)) continue;
   const html = fs.readFileSync(f, "utf8"), next = html.replace(/(img\/site\/screens\/[a-z0-9-]+\.(?:avif|webp))\?v=[a-z0-9]+/g, `$1?v=${stamp.slice(0, 8)}`);

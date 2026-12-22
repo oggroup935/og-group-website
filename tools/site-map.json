@@ -415,6 +415,81 @@
         912,
         1368
       ]
+    },
+    "inv-buybox": {
+      "use": "investor page, step 1 base picture: the My Buy Box screen of the portal (1280 x 800).",
+      "shot": "investors/02-buybox",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-buybox-form": {
+      "use": "investor page, step 1 sharp crop where the camera lands (desktop): the whole buy box form. Same numbers as data-cam 'to'.",
+      "shot": "investors/02-buybox",
+      "crop": [140, 78, 1000, 625],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-buybox-form-phone": {
+      "use": "investor page, step 1 sharp crop on phones: the first rows of the left column (fields run past the right edge). Same numbers as data-cam 'phone'.",
+      "shot": "investors/02-buybox",
+      "crop": [150, 140, 400, 250],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-deals": {
+      "use": "investor page, step 2 base picture: the My Deals screen (1280 x 800). The map runs past the bottom of the window, so its credit is printed under the frame.",
+      "shot": "investors/03-my-deals",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-deals-list": {
+      "use": "investor page, step 2 sharp crop where the camera lands (desktop): the three matched deals whole, a strip of the market map on the left. Same numbers as data-cam 'to'.",
+      "shot": "investors/03-my-deals",
+      "crop": [526, 216, 614, 383.75],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-deals-list-phone": {
+      "use": "investor page, step 2 sharp crop on phones: two matched deals, whole. Same numbers as data-cam 'phone'.",
+      "shot": "investors/03-my-deals",
+      "crop": [766, 217, 368, 230],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-research": {
+      "use": "investor page, step 3 base picture: the deal research page (1280 x 1060). The camera starts on its top 1280 x 800.",
+      "shot": "investors/05-research-top",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-research-numbers": {
+      "use": "investor page, step 3 sharp crop where the camera lands (desktop): the photo's lower part, the photo strip, and price, ARV and repair estimate. Same numbers as data-cam 'to'.",
+      "shot": "investors/05-research-top",
+      "crop": [142, 440, 600, 375],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-research-numbers-phone": {
+      "use": "investor page, step 3 sharp crop on phones: the photo strip, price and ARV. Same numbers as data-cam 'phone'.",
+      "shot": "investors/05-research-top",
+      "crop": [146, 566, 400, 250],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-reserve": {
+      "use": "investor page, step 4 base picture: the deal page in a 900 px window, taken tall (900 x 1000): the sold comps on the map above, the reserve panel below. In this narrower window the panel's long lines wrap, so the close-up holds them whole. The map's own credit line is in the picture.",
+      "shot": "investors/07-reserve-open-n900t",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-reserve-panel": {
+      "use": "investor page, step 4 sharp crop where the camera lands (desktop): the last sold comps, the reserve panel whole and the two buttons. Same numbers as data-cam 'to'.",
+      "shot": "investors/07-reserve-open-n900t",
+      "crop": [18, 459, 864, 540],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-reserve-pbase": {
+      "use": "investor page, step 4 on PHONES: a base picture of its own, from the phone capture of the same screen (390 px wide), so every line of the panel wraps and reads whole. The camera travels down from the sold comps to the panel (data-cam 'p'). No separate close-up: this picture is already the size of the frame.",
+      "shot": "investors/07-reserve-open-phone",
+      "crop": [0, 256, 390, 523],
+      "widths": [720, 1080]
     }
   }
 }

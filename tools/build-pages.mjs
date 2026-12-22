@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-/* Writes os/index.html and os/reps.html of the website repo. Plain static HTML comes out; this script only saves typing the
+/* Writes os/index.html, os/reps.html and os/investors.html of the website repo. Plain static HTML comes out; this script only saves typing the
    picture markup by hand. Run: node tools/build-pages.mjs   (keeps data-photos as it is). Never edit the two pages by hand:
-   change this file and run it again. */
+   change this file and run it again. Build the tours first: the pages take their numbers and scene links from them. */
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { SAMPLE_BODY, SAMPLE_SHORT, AI_BODY, FIGURES_BODY } from "./copy.mjs";
+import { SAMPLE_BODY, SAMPLE_SHORT, AI_BODY, FIGURES_BODY, RESERVE_FEE, CANCEL_DAYS, ASSIGN_BODY, INVEST_SMALL } from "./copy.mjs";
 
 const REPO =path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const P = "/os/assets/img/site/photos/", S = "/os/assets/img/site/screens/", B = "/os/assets/img/brand/";
@@ -39,7 +39,7 @@ const pic = ({ base, slot, ws, sizes, alt, w, h, cls = "", lazy = true, fb, attr
 const aiTag = (long) => `<span class="tag tag--in"><span class="t-ai">${long ? "AI-generated image. Not a real property." : "AI image"}</span><span class="t-tmp">Temp photo</span></span>`;
 const photo = ({ slot, ws, sizes, alt, w, h, i, ticks = true }) =>
   `<figure class="ph"${i != null ? ` style="--i:${i}"` : ""}><div class="ph-w"><div class="ph-c">${pic({ base: P, slot, ws, sizes, alt, w, h })}</div></div>${ticks ? '<span class="ticks"></span>' : ""}${aiTag(false)}</figure>`;
-const bar = (addr, tag = "Sample data") => `<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr">${LOCK}${addr}</span><span class="tag">${tag}</span></div>`;
+const bar = (addr, tag = "Sample data") => `<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="frame-addr">${LOCK}<span>${addr}</span></span><span class="tag">${tag}</span></div>`;
 
 const FEAT_W = [640, 760, 1040, 1280, 1520];
 const FEAT_SIZES = "(max-width:1000px) min(640px, 90vw), (max-width:1239px) 520px, (max-width:1439px) 640px, 760px";
@@ -50,6 +50,8 @@ const WORK_SIZES = "(max-width:888px) 640px, (max-width:1066px) 800px, 960px";
 const headScript = `<script>
 /* runs before the first paint: marks JS, and names the screen a visitor left from so the tour's frame can shrink back into it */
 (function(){var d=document,h=d.documentElement;h.classList.add('js');
+/* arriving at a place (an address with #, or back from another page): the page stands there at once. The slow scroll is for links inside the page only */
+try{var n=performance.getEntriesByType('navigation')[0];if(location.hash.length>1||(n&&n.type==='back_forward')){h.style.scrollBehavior='auto';addEventListener('load',function(){setTimeout(function(){h.style.scrollBehavior='';},600);});}}catch(e){}
 try{var id=sessionStorage.getItem('ogos-stage');if(id&&/^[a-z0-9-]+$/.test(id)&&/\\/tour_/.test(d.referrer)){var s=d.createElement('style');s.id='vt-stage';s.textContent='#'+id+'{view-transition-name:og-stage}';d.head.appendChild(s);}}catch(e){}
 addEventListener('pagereveal',function(e){var done=function(){var s=d.getElementById('vt-stage');if(s)s.remove();var m=d.querySelectorAll('[style*="view-transition-name"]');for(var i=0;i<m.length;i++)m[i].style.viewTransitionName='';};
 if(e.viewTransition)e.viewTransition.finished.then(done,done);else done();});})();
@@ -128,24 +130,28 @@ const footer = (home) => `<footer class="foot">
 </footer>`;
 
 /* ---------- a feature chapter with a camera ---------- */
-const chapter = ({ id, flip, label, h3, body, cam, base, detail, phone, chip, addr, alt, scene, extra = "" }) => `
+/* pbase: a base picture of its own for phones (a phone-wide capture; data-cam "p" holds its framings, site.js setCams()).
+   chipAt: where the note stands on wide windows when the lower right corner holds something to read ("mid" = beside the panel's button). */
+const chapter = ({ id, flip, label, h3, body, cam, base, pbase, detail, phone, chip, chipAt, addr, alt, scene, go, tag, extra = "" }) => `
       <div class="feat${flip ? " feat--flip" : ""} rv">
         <div class="feat-text">
           <span class="rule r-draw"></span>
           <p class="label r-rise" style="--i:1">${label}</p>
           <h3><span class="line" style="--i:2"><span>${h3[0]}</span></span><span class="line" style="--i:3"><span>${h3[1]}</span></span></h3>
           ${body}
-          <a class="go r-rise" style="--i:6" href="${sceneHref(scene)}" data-scene="admin:${scene}">See it in the Admin tour ${ARROW}</a>
+          <a class="go r-rise" style="--i:6" href="${go ? go.href : sceneHref(scene)}"${go ? "" : ` data-scene="admin:${scene}"`}>${go ? go.text : "See it in the Admin tour"} ${ARROW}</a>
         </div>
         <div class="feat-shot r-screen" style="--i:2">
           <div class="frame" id="f-${id}">
-            ${bar(addr)}
+            ${bar(addr, tag)}
             <div class="frame-view"><div class="settle"><div class="cam" data-cam='${JSON.stringify(cam)}'>
-              ${pic({ base: S, slot: base.slot, ws: FEAT_W, sizes: FEAT_SIZES, alt, w: base.w, h: base.h, cls: "base", fb: 1280 })}
+              ${pbase
+    ? `<picture>${sources(S, pbase.slot, [720, 1080], "90vw", `media="(max-width:640px)" width="${pbase.w}" height="${pbase.h}" `)}${sources(S, base.slot, FEAT_W, FEAT_SIZES)}<img class="base" src="${S}${base.slot}-1280.webp${ver(S)}" alt="${alt}" width="${base.w}" height="${base.h}" loading="lazy"></picture>`
+    : pic({ base: S, slot: base.slot, ws: FEAT_W, sizes: FEAT_SIZES, alt, w: base.w, h: base.h, cls: "base", fb: 1280 })}
               ${pic({ base: S, slot: detail.slot, ws: FEAT_W, sizes: FEAT_SIZES, alt: "", w: 1520, h: 950, cls: "detail", fb: 1280, attrs: `data-for="desk" data-box="${cam.to.join(",")}"` })}${phone ? `
               ${pic({ base: S, slot: phone.slot, ws: [720, 1080], sizes: "90vw", alt: "", w: 1080, h: 675, cls: "detail", fb: 720, attrs: `data-for="phone" data-box="${cam.phone.join(",")}"` })}` : ""}
             </div></div></div>
-            <span class="cam-note chip">${chip}</span>
+            <span class="cam-note chip${chipAt ? ` cam-note--${chipAt}` : ""}">${chip}</span>
           </div>${extra}
         </div>
       </div>`;
@@ -175,7 +181,7 @@ const index = `${head({
   <div class="door door--l"><span class="door-glow"></span><span class="door-edge"></span></div>
   <div class="door door--r"><span class="door-glow"></span><span class="door-edge"></span></div>
   <div class="entry-mark"><div class="entry-mark-in"><img src="${B}og-mark.webp" alt="" width="560" height="385"><span class="sheen"><i></i></span></div></div>
-  <div class="entry-title">OG OS<small>BY OG GROUP · CLEVELAND, OHIO</small></div>
+  <div class="entry-title">OG OS<small>BY OG GROUP HOLDINGS LLC</small></div>
 </div>
 
 ${nav(true)}
@@ -187,7 +193,7 @@ ${nav(true)}
     <div class="hero-scrim"></div>
     <div class="wrap">
       <span class="rule e"></span>
-      <p class="label e">OG OS <b>· by OG Group · Cleveland, Ohio</b></p>
+      <p class="label e">OG OS <b>· by OG Group Holdings LLC</b></p>
       <h1 class="d-xl e"><span class="line"><span>One app</span></span><span class="line"><span>to run your</span></span><span class="line"><span>wholesale business.</span></span></h1>
       <p class="lead e">Leads, calls, deals and buyers in one place. Built in Cleveland by a wholesale business, for its own daily work.</p>
       <div class="cta">
@@ -356,8 +362,8 @@ ${chapter({
           ${photo({ slot: "join-investor", ws: [420, 840, 1260], sizes: "(max-width:1000px) min(560px, 90vw), 420px", alt: "AI-generated image: three modest houses side by side at dusk, each with a lit window", w: 1260, h: 709, ticks: false })}
           <p class="label"><span class="num">B</span> <b>· Investor</b></p><h3 class="d-m">Buy houses as an investor</h3>
           <p>For people and companies that buy houses with their own money. The OG investor network is by invitation.</p>
-          <a class="btn btn--ink" href="/os/tour_investor.html">See how it works ${ARROW}</a>
-          <div class="jcard-foot"><p class="small">Deals are assignments of purchase contracts. Numbers are estimates. This is not investment advice or an offer of securities.</p><span class="opens">Opens the investor tour</span></div>
+          <a class="btn btn--ink" href="/os/investors.html">See how it works ${ARROW}</a>
+          <div class="jcard-foot"><p class="small">${INVEST_SMALL}</p><span class="opens">Opens a page on this site</span></div>
         </article>
         <article class="jcard r-card" style="--i:2">
           ${photo({ slot: "join-rep", ws: [420, 840, 1260], sizes: "(max-width:1000px) min(560px, 90vw), 420px", alt: "AI-generated image: a desk by a window at dusk with a headset on a notepad and a small lamp", w: 1260, h: 709, ticks: false })}
@@ -523,6 +529,215 @@ ${footer(false)}
 </html>
 `;
 
+/* =====================================================================  INVESTOR PAGE
+   The owner's decision of 22 Dec 2026: the app's old public investor page is not shown anywhere on this site. This page takes its
+   place: what the network is, how it works on four real portal screens, the house, what it costs, and a way to ask for an
+   invitation by email. Sign in stays on the app. Wording: council/05-trust-legal-copy.md (sections 3 and 4b) and the portal's own
+   "How it works" texts. The fee and the days to cancel come from tools/copy.mjs. */
+const invScene = (id) => `/os/tour_investor.html${TOURS.investor && (TOURS.investor.scenes || []).some((x) => x.id === id) ? "#" + id : ""}`;
+const invGo = (id) => ({ href: invScene(id), text: "See it in the Investor Portal tour" });
+const invHeroW = has3840("investors-hero") ? [...heroW, 3840] : heroW;
+const INV_HERO_SIZES = "max(100vw, 178vh)";   // the hero fills the first screen: a 16:9 photo is 1.78 x the screen height wide
+const investors = `${head({
+  title: "For investors · OG OS",
+  desc: "The OG investor network is for people and companies that buy houses with their own money. Say what you buy, see the deals that fit, check the numbers and decide. By invitation.",
+  expect: "network",
+  url: "/investors",
+  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "investors-hero", invHeroW, "avif")}" imagesizes="${INV_HERO_SIZES}" fetchpriority="high">`,
+})}
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+${nav(false).replace(/ e e-nav| class="e"/g, "")}
+
+<main id="main">
+  <!-- HERO. Photo slot investors-hero (the house stands in the right half of the picture, the words on the open sky). -->
+  <section class="hero hero--reps hero--inv rv" id="top">
+    <div class="hero-photo r-fade"><picture>${sources(P, "investors-hero", invHeroW, INV_HERO_SIZES)}<img src="${P}investors-hero-1920.webp?v=${QV}" alt="AI-generated image: a small white house at dusk with its porch light on and a path to the door" width="2880" height="1620" fetchpriority="high"></picture></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap">
+      <span class="rule r-draw"></span>
+      <p class="label r-rise" style="--i:1">For investors <b><i class="dot">· </i>by invitation</b></p>
+      <h1 class="d-xl"><span class="line" style="--i:2"><span>See the numbers.</span></span><span class="line" style="--i:3"><span>You decide.</span></span></h1>
+      <p class="lead r-rise" style="--i:4">For people and companies that buy houses with their own money.</p>
+      <div class="cta r-rise" style="--i:5"><a class="btn btn--gold" href="#invite">Ask for an invitation ${ARROW}</a><a class="btn btn--ghost" href="/os/tour_investor.html">Take the tour</a></div>
+    </div>
+    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+  </section>
+
+  <!-- 01 THE PLAIN WORDS -->
+  <section class="sec" id="network">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">01</span> <b>/ 05 ·</b> The network</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>In plain words.</span></span></h2>
+      </div>
+      <div class="inwords rv">
+        <div class="inwords-text">
+          <p class="lead r-rise" style="--i:0">The OG investor network is for people and companies that buy houses directly, with their own money. It is by invitation.</p>
+          <p class="lead r-rise" style="--i:1">You say what you buy. Your home screen shows the deals that fit, and the Deal Board holds every approved deal. A person at OG reviews each deal before it goes out. You see the price, the repair estimate and the estimated value after repairs.</p>
+          <p class="lead r-rise" style="--i:2">The numbers are estimates. You check them, you walk the house, and you decide. OG Group does not manage anyone's money.</p>
+        </div>
+        <ul class="facts r-rise" style="--i:3" aria-label="The four facts">
+          <li><span class="num">01</span>By invitation</li>
+          <li><span class="num">02</span>Free to join and to look</li>
+          <li><span class="num">03</span>A ${RESERVE_FEE} fee only when you reserve a deal</li>
+          <li><span class="num">04</span>${CANCEL_DAYS} days to cancel and get the fee back</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 HOW IT WORKS: four real screens of the Investor Portal, each with the tour's own move (the screen, then its main feature).
+       Camera boxes as on the main page: "to" and "phone" equal the crops of the sharp slots inv-* in tools/site-map.json. -->
+  <section class="sec" id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">02</span> <b>/ 05 ·</b> How it works</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>How it works,</span></span><span class="line" style="--i:3"><span>screen by screen.</span></span></h2>
+      </div>
+      <div class="feats">
+${chapter({
+  id: "inv-buybox", label: "My Buy Box <b>· Investor Portal</b>", h3: ["Say what", "you buy."], go: invGo("buy-box"),
+  body: `<p class="r-rise" style="--i:5">Your buy box is what you want to buy: the areas, the price range, the kind of house and your plan. You can change it whenever you like.</p>`,
+  cam: { lw: 1280, from: [0, 0, 1280], to: [140, 78, 1000], phone: [150, 140, 400] },
+  base: { slot: "inv-buybox", w: 1280, h: 800 }, detail: { slot: "inv-buybox-form" }, phone: { slot: "inv-buybox-form-phone" },
+  chip: "Areas, price range, kind of house, plan", addr: "ogdeals.company/portal/investor", alt: "The My Buy Box screen of the Investor Portal, moving in on the form: markets, ZIP codes, property types, strategy and price range, all filled in",
+})}
+${chapter({
+  id: "inv-deals", flip: true, label: "My Deals <b>· Investor Portal</b>", h3: ["Only deals", "that fit."], go: invGo("my-deals"),
+  body: `<p class="r-rise" style="--i:5">Your home screen lists the deals that fit your buy box, each with its match score. Every approved deal is also on the Deal Board. OG's review is not a guarantee: check the deal yourself.</p>`,
+  cam: { lw: 1280, from: [0, 0, 1280], to: [526, 216, 614], phone: [766, 217, 368] },
+  base: { slot: "inv-deals", w: 1280, h: 800 }, detail: { slot: "inv-deals-list" }, phone: { slot: "inv-deals-list-phone" },
+  chip: "Matched to your buy box", addr: "ogdeals.company/portal/investor", alt: "The My Deals screen of the Investor Portal: a market map beside three deals matched to the investor, moving in on the three deals",
+  extra: `
+          <p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
+})}
+${chapter({
+  id: "inv-research", label: "Deal research <b>· Investor Portal</b>", h3: ["The numbers", "on one page."], go: invGo("deal-research"), tag: "Sample data · AI images",
+  body: `<p class="r-rise" style="--i:5">The price, the estimated value after repairs (ARV), the repair estimate, photos and sold comps (similar houses sold nearby). Before you reserve you see the area and the ZIP code, not the exact address.</p>`,
+  cam: { lw: 1280, from: [0, 0, 1280], to: [142, 440, 600], phone: [146, 566, 400] },
+  base: { slot: "inv-research", w: 1280, h: 1060 }, detail: { slot: "inv-research-numbers" }, phone: { slot: "inv-research-numbers-phone" },
+  chip: "Every number is an estimate", addr: "ogdeals.company/portal/deals", alt: "A deal research page of the Investor Portal: photos of the house and a row of numbers, moving in on the price, the ARV and the repair estimate",
+})}
+${chapter({
+  id: "inv-reserve", flip: true, label: "Reserve <b>· Investor Portal</b>", h3: ["One deal,", "one investor."], go: invGo("reserve"),
+  body: `<p class="r-rise" style="--i:5">Reserving holds the deal for you alone while you send the ${RESERVE_FEE} reservation fee. When the payment is confirmed you get the exact address and the wholesaler's contact. You have ${CANCEL_DAYS} days from your payment to cancel and get the fee back.</p>`,
+  // the deal page in a 900 px window, taken tall: the camera travels from the sold comps down to the panel. Phones: their own capture (pbase)
+  cam: { lw: 900, from: [0, 0, 900], to: [18, 459, 864], p: { lw: 390, from: [0, 0, 390], to: [0, 279, 390] } },
+  base: { slot: "inv-reserve", w: 900, h: 1000 }, pbase: { slot: "inv-reserve-pbase", w: 390, h: 523 }, detail: { slot: "inv-reserve-panel" },
+  chip: `${RESERVE_FEE} to reserve · ${CANCEL_DAYS} days to cancel`, chipAt: "mid", addr: "ogdeals.company/portal/deals", alt: "A deal page: the sold comps on a map and in a list, and under them the panel Reserve this deal, with its fee and its refund line",
+  extra: `<p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
+})}
+      </div>
+      <p class="small foot-fig rv"><span class="r-fade" style="display:block">${SAMPLE_SHORT} ${ASSIGN_BODY}</span></p>
+    </div>
+  </section>
+
+  <!-- 03 THE HOUSE. Photo slots inv-band-main, ch-walk, inv-band-wide. No place name beside a house. -->
+  <section class="sec" id="house" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">03</span> <b>/ 05 ·</b> Step by step</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>From a match</span></span><span class="line" style="--i:3"><span>to the closing.</span></span></h2>
+      </div>
+      <div class="band rv">
+        ${photo({ slot: "inv-band-main", ws: [860, 1280, 1720], sizes: "(max-width:1000px) 90vw, min(856px, 60vw)", alt: "AI-generated image: three modest houses side by side at dusk, each with a lit window", w: 1720, h: 1075, i: 0 })}
+        ${photo({ slot: "ch-walk", ws: [640, 960, 1600], sizes: "(max-width:1000px) 38vw, min(432px, 31vw)", alt: "AI-generated image: an empty kitchen with old wooden cabinets and a worn floor, lit from the next room", w: 1600, h: 2000, i: 2 })}
+        <p class="lead band-line r-rise" style="--i:5">When your payment is confirmed you get the exact address. Walk the house, compare what you see with the numbers, and ask the wholesaler in the deal room.</p>
+        ${photo({ slot: "inv-band-wide", ws: [640, 1280, 1600], sizes: "(max-width:1000px) 96vw, min(636px, 45vw)", alt: "AI-generated image: a neighborhood of small houses at night, seen from above, with its street lights on", w: 1600, h: 900, i: 4 })}
+      </div>
+      <!-- the six steps, in the app's own order (its How it works screen). Time limits are settings of the app and are left to its screens. -->
+      <ol class="steps rv" aria-label="The six steps">
+        <li class="r-rise" style="--i:0"><span class="num">01</span><h3>You get a match</h3><p>A deal that fits your buy box arrives by notification and email.</p><span class="meta">Free</span></li>
+        <li class="r-rise" style="--i:1"><span class="num">02</span><h3>You research</h3><p>The numbers, the photos and the sold comps are on one page. The exact address and the wholesaler's name stay hidden for now.</p><span class="meta">Free</span></li>
+        <li class="r-rise" style="--i:2"><span class="num">03</span><h3>You reserve</h3><p>You send the ${RESERVE_FEE} reservation fee. The deal is held for you alone while you pay, and OG confirms the payment.</p><span class="meta">${RESERVE_FEE}</span></li>
+        <li class="r-rise" style="--i:3"><span class="num">04</span><h3>The details open</h3><p>You get the exact address and the wholesaler's name, phone and email.</p><span class="meta">When the payment is confirmed</span></li>
+        <li class="r-rise" style="--i:4"><span class="num">05</span><h3>You sign</h3><p>You and the wholesaler sign the assignment. The wholesaler uploads it, and you confirm it is the document you signed.</p><span class="meta">With the wholesaler</span></li>
+        <li class="r-rise" style="--i:5"><span class="num">06</span><h3>You close</h3><p>Earnest money and the closing go through the title company.</p><span class="meta">Through the title company</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 WHAT IT COSTS. Photo slot ch-deals. -->
+  <section class="sec" id="cost" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="rule r-draw"></span>
+        <p class="label r-rise" style="--i:1"><span class="num">04</span> <b>/ 05 ·</b> What it costs</p>
+        <h2 class="d-l"><span class="line" style="--i:2"><span>Free until you</span></span><span class="line" style="--i:3"><span>reserve a deal.</span></span></h2>
+      </div>
+      <div class="costs rv">
+        <div class="costs-text">
+          <ul class="sources costs-list r-rise" style="--i:0" aria-label="What it costs">
+            <li><b>Joining and looking</b><span>Your buy box, your matched deals, the research pages and your questions to the wholesaler</span><i>$0</i></li>
+            <li><b>Reserving a deal</b><span>Holds the deal for you alone while you send the fee. Then you get the address and the wholesaler's contact.</span><i>${RESERVE_FEE}</i></li>
+            <li><b>If you cancel</b><span>Within ${CANCEL_DAYS} days of your payment, for any reason</span><i>Fee back</i></li>
+            <li><b>If the deal falls through</b><span>On the wholesaler or title side</span><i>Fee back</i></li>
+          </ul>
+          <p class="r-rise" style="--i:2">The reservation fee is a fee for the platform. It is not earnest money and it is not part of the price. Earnest money and the closing go through the title company, as in any assignment. OG Group never holds deal funds.</p>
+          <a class="go r-rise" style="--i:3" href="${invScene("how-it-works")}">See every step in the Investor Portal tour ${ARROW}</a>
+        </div>
+        ${photo({ slot: "ch-deals", ws: [640, 960, 1600], sizes: "(max-width:1000px) min(560px, 90vw), min(432px, 31vw)", alt: "AI-generated image: a ring of keys and a pen on a sheet of paper under a desk lamp", w: 1600, h: 2000, i: 1 })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 THE FORM. No server: it writes an email in the visitor's own email app (mailto), like the sales rep form. -->
+  <section class="sec paper" id="invite">
+    <div class="wrap">
+      <div class="sheet">
+        <div class="head rv">
+          <span class="rule r-draw"></span>
+          <p class="label r-rise" style="--i:1"><span class="num">05</span> <b>/ 05 ·</b> Your invitation</p>
+          <h2 class="d-l"><span class="line" style="--i:2"><span>Ask for</span></span><span class="line" style="--i:3"><span>an invitation.</span></span></h2>
+          <p class="lead r-rise" style="--i:5">Fill in the form. Your own email app then opens with your answers, and you send the email yourself. This site does not keep what you type here.</p>
+        </div>
+        <form class="form rv" id="invite-form" action="mailto:${EMAIL}" method="post" enctype="text/plain" data-to="${EMAIL}">
+          <div class="r-rise" style="display:grid;gap:var(--s-5)">
+          ${field("i-name", "Full name", `<input id="i-name" name="name" type="text" autocomplete="name" required maxlength="80">`)}
+          <div class="field-row">
+            ${field("i-email", "Email", `<input id="i-email" name="email" type="email" autocomplete="email" required maxlength="120">`)}
+            ${field("i-phone", "Phone", `<input id="i-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">`, true)}
+          </div>
+          ${field("i-company", "Company", `<input id="i-company" name="company" type="text" autocomplete="organization" maxlength="100">`, true)}
+          ${field("i-areas", "Where do you buy?", `<input id="i-areas" name="areas" type="text" required maxlength="160" placeholder="Cities or ZIP codes">`)}
+          <div class="field-row">
+            ${field("i-kind", "What kind of houses?", `<input id="i-kind" name="kind" type="text" maxlength="100" placeholder="For example: single family, rentals">`, true)}
+            ${field("i-price", "Price range", `<input id="i-price" name="price" type="text" maxlength="60" placeholder="For example: $40,000 to $90,000">`, true)}
+          </div>
+          ${field("i-heard", "How did you hear about us?", `<input id="i-heard" name="heard" type="text" maxlength="100">`, true)}
+          ${field("i-msg", "Message", `<textarea id="i-msg" name="message" maxlength="600" rows="4"></textarea>`, true)}
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="adult" value="yes" required> <span>I am 18 or older.</span></label>
+            <label class="check"><input type="checkbox" name="agree" value="yes" required> <span>I agree that OG Group Holdings LLC may use these details to review my request and contact me about it by email or phone. See the <a class="inline" href="https://www.ogdeals.company/legal/privacy" target="_blank" rel="noopener">Privacy Policy</a> (opens ogdeals.company in a new tab).</span></label>
+            <label class="check"><input type="checkbox" name="texts" value="yes"> <span>You may also text me about my request. Message and data rates may apply. Reply STOP to opt out. <span class="hint">(optional)</span></span></label>
+          </div>
+          <div class="send">
+            <div class="send-row"><button class="btn btn--ink" type="submit">Write the email ${ARROW}</button><button class="btn btn--ghost" type="button" id="invite-copy">Copy my answers</button></div>
+            <p class="says">This opens your email app. Nothing is sent until you press send.</p>
+            <p class="form-status" id="invite-status" role="status" aria-live="polite" hidden></p>
+            <p class="small">${INVEST_SMALL}</p>
+            <p class="small">The email goes to ${EMAIL}. We read every request and reply by email. Already invited? <a class="inline" href="https://www.ogdeals.company/login">Sign in</a> (opens ogdeals.company).</p>
+          </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+${footer(false)}
+
+<script src="/os/assets/js/site.js?v=${hash("os/assets/js/site.js")}"></script>
+</body>
+</html>
+`;
+
 fs.writeFileSync(path.join(REPO, "os/index.html"), index);
 fs.writeFileSync(path.join(REPO, "os/reps.html"), reps);
-console.log("os/index.html", index.length, "bytes · os/reps.html", reps.length, "bytes · photos:", PHOTOS, "· picture versions", PV, QV);
+fs.writeFileSync(path.join(REPO, "os/investors.html"), investors);
+console.log("os/index.html", index.length, "bytes · os/reps.html", reps.length, "bytes · os/investors.html", investors.length, "bytes · photos:", PHOTOS, "· picture versions", PV, QV);

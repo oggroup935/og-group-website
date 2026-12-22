@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22T07:46:22.540Z",
+ "made": "2026-12-22T09:53:34.921Z",
  "settings": {
   "avif": {
    "quality": 84,
@@ -1130,6 +1130,558 @@
      "avifKey": "69303db6f7bb",
      "webp": 121626,
      "webpKey": "029d7e5fd4cf"
+    }
+   }
+  },
+  "inv-buybox": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 15041,
+     "avifKey": "909865025eb4",
+     "webp": 17330,
+     "webpKey": "4d7ae610ecbc"
+    },
+    "760": {
+     "h": 475,
+     "avif": 20012,
+     "avifKey": "84058c438197",
+     "webp": 23294,
+     "webpKey": "db29cd7f83dd"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 31537,
+     "avifKey": "b036489fd2e2",
+     "webp": 37186,
+     "webpKey": "5a93d11ce1b7"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 42093,
+     "avifKey": "a8e37e61a184",
+     "webp": 50074,
+     "webpKey": "e8639b8e7821"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 54004,
+     "avifKey": "f5efd035273a",
+     "webp": 64526,
+     "webpKey": "e6deb1f4ff31"
+    }
+   }
+  },
+  "inv-buybox-form": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    140,
+    78,
+    1000,
+    625
+   ],
+   "density": 4,
+   "cropPx": [
+    4000,
+    2500
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 14184,
+     "avifKey": "00b209b5e31b",
+     "webp": 16266,
+     "webpKey": "73d2d57c2336"
+    },
+    "760": {
+     "h": 475,
+     "avif": 18735,
+     "avifKey": "9f0f00e5b83d",
+     "webp": 20792,
+     "webpKey": "4b811cb437c1"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 30091,
+     "avifKey": "b9cfc809c444",
+     "webp": 34044,
+     "webpKey": "e0028bc9b4ac"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 39079,
+     "avifKey": "659755f18ec8",
+     "webp": 45638,
+     "webpKey": "112d69a3ed59"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 48544,
+     "avifKey": "28838f4c2476",
+     "webp": 58324,
+     "webpKey": "6f61a11ef04f"
+    }
+   }
+  },
+  "inv-buybox-form-phone": {
+   "shot": "investors/02-buybox",
+   "wanted": "investors/02-buybox",
+   "state": "master",
+   "crop": [
+    150,
+    140,
+    400,
+    250
+   ],
+   "density": 4,
+   "cropPx": [
+    1600,
+    1000
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 12186,
+     "avifKey": "0866fe7c7300",
+     "webp": 14190,
+     "webpKey": "23abb2fff0d8"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 18224,
+     "avifKey": "9e50e664ca10",
+     "webp": 24094,
+     "webpKey": "6c07747e523e"
+    }
+   }
+  },
+  "inv-deals": {
+   "shot": "investors/03-my-deals",
+   "wanted": "investors/03-my-deals",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    800
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    3200
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 35266,
+     "avifKey": "5b628cd28f48",
+     "webp": 39740,
+     "webpKey": "2067f09b683c"
+    },
+    "760": {
+     "h": 475,
+     "avif": 46310,
+     "avifKey": "9004ef0af56f",
+     "webp": 52514,
+     "webpKey": "e75b99f81b55"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 72654,
+     "avifKey": "12b643fe55c8",
+     "webp": 87596,
+     "webpKey": "a1eff5964d89"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 96487,
+     "avifKey": "fa25c93317cb",
+     "webp": 117826,
+     "webpKey": "acc8d0548d69"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 121618,
+     "avifKey": "e6146efe4af5",
+     "webp": 148558,
+     "webpKey": "9e70e839fb21"
+    }
+   }
+  },
+  "inv-deals-list": {
+   "shot": "investors/03-my-deals",
+   "wanted": "investors/03-my-deals",
+   "state": "master",
+   "crop": [
+    526,
+    216,
+    614,
+    383.75
+   ],
+   "density": 4,
+   "cropPx": [
+    2456,
+    1535
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 30280,
+     "avifKey": "3a5a1775ce35",
+     "webp": 36024,
+     "webpKey": "51a022b72fe2"
+    },
+    "760": {
+     "h": 475,
+     "avif": 37473,
+     "avifKey": "7ef933a12fd8",
+     "webp": 45774,
+     "webpKey": "2cfc23b574cb"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 55283,
+     "avifKey": "2a40a623c4d3",
+     "webp": 67848,
+     "webpKey": "03f6dfb00aef"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 68169,
+     "avifKey": "beb0132055ab",
+     "webp": 85812,
+     "webpKey": "f01238afbd09"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 81966,
+     "avifKey": "338d6716b206",
+     "webp": 105462,
+     "webpKey": "1dd3d3f7d21b"
+    }
+   }
+  },
+  "inv-deals-list-phone": {
+   "shot": "investors/03-my-deals",
+   "wanted": "investors/03-my-deals",
+   "state": "master",
+   "crop": [
+    766,
+    217,
+    368,
+    230
+   ],
+   "density": 4,
+   "cropPx": [
+    1472,
+    920
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 18313,
+     "avifKey": "fe355d7c1d7d",
+     "webp": 22386,
+     "webpKey": "a8bc558a9b6d"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 27690,
+     "avifKey": "c33b18bee7a4",
+     "webp": 35448,
+     "webpKey": "214bb1d7ba0f"
+    }
+   }
+  },
+  "inv-research": {
+   "shot": "investors/05-research-top",
+   "wanted": "investors/05-research-top",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    1280,
+    1060
+   ],
+   "density": 4,
+   "cropPx": [
+    5120,
+    4240
+   ],
+   "files": {
+    "640": {
+     "h": 530,
+     "avif": 51944,
+     "avifKey": "0d33c6b810a5",
+     "webp": 66674,
+     "webpKey": "823c818896f3"
+    },
+    "760": {
+     "h": 629,
+     "avif": 71500,
+     "avifKey": "d1d132b533cb",
+     "webp": 90712,
+     "webpKey": "c2b04dc025ad"
+    },
+    "1040": {
+     "h": 861,
+     "avif": 124956,
+     "avifKey": "1ee0f3b740d4",
+     "webp": 160344,
+     "webpKey": "6154d90e29ec"
+    },
+    "1280": {
+     "h": 1060,
+     "avif": 174921,
+     "avifKey": "469f97dec2a9",
+     "webp": 226052,
+     "webpKey": "86c771032f4b"
+    },
+    "1520": {
+     "h": 1259,
+     "avif": 230017,
+     "avifKey": "6d2bb21e9530",
+     "webp": 292282,
+     "webpKey": "792373e625f2"
+    }
+   }
+  },
+  "inv-research-numbers": {
+   "shot": "investors/05-research-top",
+   "wanted": "investors/05-research-top",
+   "state": "master",
+   "crop": [
+    142,
+    440,
+    600,
+    375
+   ],
+   "density": 4,
+   "cropPx": [
+    2400,
+    1500
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 53963,
+     "avifKey": "e4b6ef354b50",
+     "webp": 67420,
+     "webpKey": "89adbdd1da06"
+    },
+    "760": {
+     "h": 475,
+     "avif": 69589,
+     "avifKey": "60887e4cfbdb",
+     "webp": 85060,
+     "webpKey": "6a6ee4a98780"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 105755,
+     "avifKey": "b871e3254111",
+     "webp": 134340,
+     "webpKey": "83410bcba069"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 140357,
+     "avifKey": "7ac4925f221a",
+     "webp": 179420,
+     "webpKey": "c7e2a6e79139"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 178587,
+     "avifKey": "ce92037f790b",
+     "webp": 237748,
+     "webpKey": "1d1481fa2f4f"
+    }
+   }
+  },
+  "inv-research-numbers-phone": {
+   "shot": "investors/05-research-top",
+   "wanted": "investors/05-research-top",
+   "state": "master",
+   "crop": [
+    146,
+    566,
+    400,
+    250
+   ],
+   "density": 4,
+   "cropPx": [
+    1600,
+    1000
+   ],
+   "files": {
+    "720": {
+     "h": 450,
+     "avif": 48749,
+     "avifKey": "a0fdd3fea02a",
+     "webp": 61230,
+     "webpKey": "2422f4f371ee"
+    },
+    "1080": {
+     "h": 675,
+     "avif": 86783,
+     "avifKey": "29a2a3435f39",
+     "webp": 111124,
+     "webpKey": "9e6ad94fddc5"
+    }
+   }
+  },
+  "inv-reserve": {
+   "shot": "investors/07-reserve-open-n900t",
+   "wanted": "investors/07-reserve-open-n900t",
+   "state": "master",
+   "crop": [
+    0,
+    0,
+    900,
+    1000
+   ],
+   "density": 4,
+   "cropPx": [
+    3600,
+    4000
+   ],
+   "files": {
+    "640": {
+     "h": 711,
+     "avif": 56930,
+     "avifKey": "4f5ddbe7c81d",
+     "webp": 66162,
+     "webpKey": "096ea8d829e1"
+    },
+    "760": {
+     "h": 844,
+     "avif": 74018,
+     "avifKey": "06883d210ac7",
+     "webp": 86070,
+     "webpKey": "8966ae5a6ac8"
+    },
+    "1040": {
+     "h": 1156,
+     "avif": 116775,
+     "avifKey": "47a5771f0300",
+     "webp": 135476,
+     "webpKey": "106bd88c5c8a"
+    },
+    "1280": {
+     "h": 1422,
+     "avif": 153304,
+     "avifKey": "6363272470fc",
+     "webp": 178934,
+     "webpKey": "1b76114413e3"
+    },
+    "1520": {
+     "h": 1689,
+     "avif": 187234,
+     "avifKey": "5c442a79ebac",
+     "webp": 223038,
+     "webpKey": "7146343ad311"
+    }
+   }
+  },
+  "inv-reserve-panel": {
+   "shot": "investors/07-reserve-open-n900t",
+   "wanted": "investors/07-reserve-open-n900t",
+   "state": "master",
+   "crop": [
+    18,
+    459,
+    864,
+    540
+   ],
+   "density": 4,
+   "cropPx": [
+    3456,
+    2160
+   ],
+   "files": {
+    "640": {
+     "h": 400,
+     "avif": 20880,
+     "avifKey": "2ecde2a09e90",
+     "webp": 23560,
+     "webpKey": "7b8914943590"
+    },
+    "760": {
+     "h": 475,
+     "avif": 28970,
+     "avifKey": "f096173f7c4a",
+     "webp": 30586,
+     "webpKey": "4b20e426e015"
+    },
+    "1040": {
+     "h": 650,
+     "avif": 46890,
+     "avifKey": "be6e00076ff7",
+     "webp": 49184,
+     "webpKey": "e112bfdf0bf8"
+    },
+    "1280": {
+     "h": 800,
+     "avif": 59680,
+     "avifKey": "23b30815d3f8",
+     "webp": 68252,
+     "webpKey": "7afd32278711"
+    },
+    "1520": {
+     "h": 950,
+     "avif": 73886,
+     "avifKey": "c0ebfc669696",
+     "webp": 85408,
+     "webpKey": "fa2bb31b84f4"
+    }
+   }
+  },
+  "inv-reserve-pbase": {
+   "shot": "investors/07-reserve-open-phone",
+   "wanted": "investors/07-reserve-open-phone",
+   "state": "master",
+   "crop": [
+    0,
+    256,
+    390,
+    523
+   ],
+   "density": 4,
+   "cropPx": [
+    1560,
+    2092
+   ],
+   "files": {
+    "720": {
+     "h": 966,
+     "avif": 62226,
+     "avifKey": "e0adf9ec8dbf",
+     "webp": 76810,
+     "webpKey": "0f01f286f5c4"
+    },
+    "1080": {
+     "h": 1448,
+     "avif": 101165,
+     "avifKey": "aab5595c234d",
+     "webp": 128154,
+     "webpKey": "981d30275968"
     }
    }
   }

@@ -12,9 +12,9 @@ tools/build-tours.mjs              manifest + index -> os/tour_<tour>.html (tour
 tools/tour-lib.mjs                 shared: reads manifests and capture .json files, resolves boxes, finds problems
 tools/copy.mjs                     the notices that tours and pages share, written once (sample data, AI photos, figures)
 tools/check/                       local checks: frame strips, sharpness proof, input tests, step walks, smoothness scan
-tools/build-pages.mjs              writes os/index.html and os/reps.html (the main page and the rep page are GENERATED: never edit them by hand)
+tools/build-pages.mjs              writes os/index.html, os/reps.html and os/investors.html (the three pages are GENERATED: never edit them by hand)
 tools/site-map.json + encode-site.mjs   screen pictures of the main page: slots -> os/assets/img/site/screens/
-tools/place-photos.mjs             puts the chosen photos into os/assets/img/site/photos/ in every size
+tools/place-photos.mjs             puts the chosen photos into os/assets/img/site/photos/ in every size (give it a folder with ONLY the pictures to place)
 tools/serve.mjs                    tiny preview server for the repo root
 os/assets/js/tour.js               the player (plain JavaScript, no dependencies)
 os/assets/css/tour.css             the look; the first block holds every token (art direction, sections 2 and 9)
@@ -411,6 +411,8 @@ node tools/check/page-entry.cjs                                                 
 node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
 node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
 node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
+node tools/check/tour-notes.cjs investor [outdir]                                      # the "Sources and notes" window of a tour at six window sizes
+node tools/check/investor-page.cjs [outdir]                                            # investor page: cameras (laptop, phone), arrival at #invite, tour links and the way back, the form, reduced motion, no-JS, 7 sizes
 ```
 
 ## What was measured in round 2
@@ -634,3 +636,48 @@ beside it: take the pictures again if the setting changes.
 **Phones show a small part of a wide screen.** A close-up on a phone is about 407 x 254 picture px (see "Phones").
 For a wide panel, give a `phoneBox` (tours) or a `phone` slot and camera box (pages) that holds whole lines. Where a
 panel's lines are wider than that, they are cut at the right: the true fix is a phone-wide capture of that screen.
+
+## The investor page (22 Dec 2026): `os/investors.html`
+
+The owner's decision of 22.12: investors get a page of their own on this site, in the same design line as the main
+page. The app's old public page (`ogdeals.company/invest`) is not shown and not linked. Sign in stays on the app.
+
+**It is generated.** `tools/build-pages.mjs` writes it with the main page and the rep page (block "INVESTOR PAGE").
+The fee, the cancel window and the two legal lines come from `tools/copy.mjs` (`RESERVE_FEE`, `CANCEL_DAYS`,
+`ASSIGN_BODY`, `INVEST_SMALL`): change them there, never in the page. Short address on the live host: `/investors`
+(`vercel.json`). The join card B of the main page and the last card of the Investor tour both lead to it
+(`WORLDS.investor` in `tools/tour-lib.mjs` points at `/os/investors.html#invite`).
+
+**Its parts.** A first screen that fills the window (photo slot `investors-hero`; the house stands in the right half,
+the words on the open sky; stacked on phones and upright tablets). 01 the network in plain words. 02 four chapters
+with a camera, each one real screen of the Investor Portal (slots `inv-*` in `tools/site-map.json`). 03 a photo band
+and the six steps from a match to the closing, in the app's own order (its How it works screen); time limits are
+settings of the app and are left to its screens. 04 what it costs. 05 the invitation form: no server, it writes an
+email in the visitor's own email app, like the rep form (`inviteForm()` in `site.js`).
+
+**A base picture of its own for phones (`pbase`, data-cam `p`).** The Reserve panel's lines are about 850 px long
+on a laptop, so no phone close-up of the laptop capture can hold them whole. That chapter therefore has two base
+pictures: `inv-reserve` (the deal page in a 900 px window, taken tall, 900 x 1000: the camera travels from the sold
+comps down to the panel) and `inv-reserve-pbase` (the same screen captured at phone width, 390 px). The `<picture>`
+chooses by `media="(max-width:640px)"`, and `setCams()` in `site.js` reads the phone framings from `p: { lw, from,
+to }`. The phone picture is already the size of the frame, so no close-up is laid over it. This is the pattern for
+any chapter whose phone close-up cuts lines (the main page's Follow-Ups chapter is the next one): take the screen
+at 390 px (`...PHONE` in the capture spec), add a `-pbase` slot with a crop that starts at the first framing, and
+give the chapter `pbase` and `cam.p`.
+
+**The note beside a button (`chipAt: "mid"`).** A chapter's note normally stands in the lower right corner of the
+frame. Where that corner holds something to read (Reserve: the Pass button), `chipAt: "mid"` lifts it to the empty
+place beside the panel's own button (`.cam-note--mid`, a height in percent of the frame: measure it on the close-up).
+
+**Arrival.** An address with `#` (the tour's last card leads to `#invite`) and a return with the browser's Back
+button land at once: the head script switches the page's slow scroll off until the page stands. The slow scroll is
+for links inside the page only.
+
+**`tools/place-photos.mjs`: give it a folder that holds ONLY the pictures to place.** The tool re-encodes every slot
+whose picture it finds in the folder, and it deletes a slot's optional 3840 px files when the source is smaller.
+`final/site/` still holds old 2560 px versions of `hero.png` and `reps-hero.png`: running the tool on that folder
+overwrote both heroes and removed their 3840 files (22.12; put back from git). The investor page's three pictures
+live in their own folder, `final/investors/` (`investors-hero`, `inv-band-main`, `inv-band-wide`, `_crop.json`).
+
+**Checks.** `tools/check/investor-page.cjs` (above). `page-checks.cjs` and `hero-fit.cjs` still know the main page
+and the rep page only.

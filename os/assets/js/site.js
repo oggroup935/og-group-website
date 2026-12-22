@@ -43,17 +43,20 @@
   function setCams() {
     $$('.cam[data-cam]').forEach(cam => {
       let c; try { c = JSON.parse(cam.dataset.cam); } catch (e) { return; }
-      const phone = PHONE.matches && c.phone, to = phone ? c.phone : c.to;
-      const tf = b => `translate(${(-b[0] / b[2] * 100).toFixed(4)}%,${(-b[1] / b[2] * 160).toFixed(4)}%) scale(${(c.lw / b[2]).toFixed(5)})`;
+      /* c.p: phones have a base picture of their own (a phone-wide capture, chosen by the <picture>'s media source) with its
+         own framings. It is already the size of the frame, so no close-up picture is laid over it. */
+      const own = PHONE.matches && c.p ? c.p : null;
+      const phone = !own && PHONE.matches && c.phone, lw = own ? own.lw : c.lw, from = own ? own.from : c.from, to = own ? own.to : phone ? c.phone : c.to;
+      const tf = b => `translate(${(-b[0] / b[2] * 100).toFixed(4)}%,${(-b[1] / b[2] * 160).toFixed(4)}%) scale(${(lw / b[2]).toFixed(5)})`;
       cam.classList.add('is-still');                       // a new layout never starts a slow drift
-      if (c.from) cam.style.setProperty('--cam-from', tf(c.from));
+      if (from) cam.style.setProperty('--cam-from', tf(from));
       if (to) cam.style.setProperty('--cam', tf(to));
       $$('.detail', cam).forEach(img => {
-        const b = img.dataset.box.split(',').map(Number), mine = (img.dataset.for === 'phone') === !!phone || !c.phone;
+        const b = img.dataset.box.split(',').map(Number), mine = !own && ((img.dataset.for === 'phone') === !!phone || !c.phone);
         img.classList.toggle('is-off', !mine);
-        img.style.setProperty('--dx', (b[0] / c.lw * 100) + '%');
-        img.style.setProperty('--dy', (b[1] / c.lw * 160) + '%');
-        img.style.setProperty('--dw', (b[2] / c.lw * 100) + '%');
+        img.style.setProperty('--dx', (b[0] / lw * 100) + '%');
+        img.style.setProperty('--dy', (b[1] / lw * 160) + '%');
+        img.style.setProperty('--dw', (b[2] / lw * 100) + '%');
       });
       requestAnimationFrame(() => requestAnimationFrame(() => cam.classList.remove('is-still')));
     });
@@ -237,7 +240,38 @@
       const m = compose();
       /* a mailto: address is handed to the visitor's own email app. Nothing here is sent to a server. */
       location.href = `mailto:${TO}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
-      say(`Your email app should now show an email with your answers. Nothing is sent until you press send. If no email app opened, use "Copy my answers" and send them to ${TO}.`);
+      say(`Your email app should now show an email with your answers. If no email app opened, use "Copy my answers" and send them to ${TO}.`);
+    });
+    if (copy) copy.addEventListener('click', () => {
+      if (!form.reportValidity()) return;
+      const m = compose(), text = `To: ${TO}\nSubject: ${m.subject}\n\n${m.body}`;
+      const done = () => say(`Copied. Paste your answers into an email to ${TO}.`);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => say(`Copying did not work on this device. Please write to ${TO}.`));
+      else say(`Copying is not available on this device. Please write to ${TO}.`);
+    });
+  }
+
+  /* ---------------- the invitation form of the investor page: the same idea, its own questions ---------------- */
+  function inviteForm() {
+    const form = $('#invite-form'); if (!form) return;
+    const TO = form.dataset.to, status = $('#invite-status'), copy = $('#invite-copy');
+    const v = n => (form.elements[n] && form.elements[n].value || '').trim();
+    const compose = () => {
+      const rows = [['Full name', v('name')], ['Email', v('email')], ['Phone', v('phone')], ['Company', v('company')], ['Where I buy', v('areas')],
+        ['Kind of houses', v('kind')], ['Price range', v('price')], ['How I heard about OG Group', v('heard')], ['Message', v('message')]];
+      const lines = ['Request for an invitation to the OG investor network', ''];
+      rows.forEach(([k, val]) => { if (val) lines.push(`${k}: ${val}`); });
+      lines.push('', 'I am 18 or older: Yes', 'I agree that OG Group Holdings LLC may use these details to review my request and contact me about it by email or phone: Yes',
+        `You may also text me about my request: ${form.elements.texts.checked ? 'Yes' : 'No'}`);
+      return { subject: `Invitation request: ${v('name')}`, body: lines.join('\n') };
+    };
+    const say = msg => { status.textContent = msg; status.hidden = false; };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const m = compose();
+      /* a mailto: address is handed to the visitor's own email app. Nothing here is sent to a server. */
+      location.href = `mailto:${TO}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+      say(`Your email app should now show an email with your answers. If no email app opened, use "Copy my answers" and send them to ${TO}.`);
     });
     if (copy) copy.addEventListener('click', () => {
       if (!form.reportValidity()) return;
@@ -250,5 +284,5 @@
 
   tourData(); setCams();
   PHONE.addEventListener && PHONE.addEventListener('change', setCams);
-  runEntry(); fieldMap(); if (qs.get('manual') !== '1') watchReveals(); watchNav(); tourLinks(); repForm();
+  runEntry(); fieldMap(); if (qs.get('manual') !== '1') watchReveals(); watchNav(); tourLinks(); repForm(); inviteForm();
 })();
