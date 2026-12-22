@@ -2,37 +2,23 @@
  "investor": {
   "name": "Investor Portal tour",
   "href": "/os/tour_investor.html",
-  "screens": 15,
-  "minutes": 6,
-  "line": "15 screens · about 6 minutes",
+  "screens": 13,
+  "minutes": 5,
+  "line": "13 screens · about 5 minutes",
   "scenes": [
    {
-    "id": "invest-page",
-    "href": "/os/tour_investor.html#invest-page",
-    "name": "OG Investor Network",
-    "chapter": "The way in",
-    "shot": "01-invest-public"
-   },
-   {
-    "id": "invitation",
-    "href": "/os/tour_investor.html#invitation",
-    "name": "Member invitation",
-    "chapter": "The way in",
-    "shot": "01-join-card"
+    "id": "my-deals",
+    "href": "/os/tour_investor.html#my-deals",
+    "name": "My Deals",
+    "chapter": "Your deals, your buy box",
+    "shot": "03-my-deals"
    },
    {
     "id": "buy-box",
     "href": "/os/tour_investor.html#buy-box",
     "name": "My Buy Box",
-    "chapter": "The way in",
+    "chapter": "Your deals, your buy box",
     "shot": "02-buybox"
-   },
-   {
-    "id": "my-deals",
-    "href": "/os/tour_investor.html#my-deals",
-    "name": "My Deals",
-    "chapter": "The way in",
-    "shot": "03-my-deals"
    },
    {
     "id": "deal-board",
@@ -131,14 +117,14 @@
     "id": "pool",
     "href": "/os/tour_sales.html#pool",
     "name": "My Calls: Pool",
-    "chapter": "Choose who to call",
+    "chapter": "Fill today's list",
     "shot": "02-pool-before"
    },
    {
     "id": "new-people",
     "href": "/os/tour_sales.html#new-people",
     "name": "My Calls: New people",
-    "chapter": "Choose who to call",
+    "chapter": "Fill today's list",
     "shot": "03-new-person"
    },
    {

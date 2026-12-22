@@ -3,10 +3,10 @@
   "name": "Investor Portal tour",
   "world": "investor",
   "captures": "investors",
-  "description": "For investors who buy houses directly. See the price, the estimated repairs and the estimated value of each deal, with the sold homes behind them. You decide.",
+  "description": "For investors who buy houses with their own money. See the price, the estimated repairs and the estimated after-repair value (ARV) of each deal, with the sold homes behind them. You decide.",
   "intro": {
     "title": "See the numbers. You decide.",
-    "text": "A tour for investors who buy houses directly.",
+    "text": "For investors who buy houses with their own money. See the price, the estimated repairs and the after-repair value of each deal before you pay anything.",
     "photo": {
       "src": "/os/assets/img/site/photos/intro-investor-1600.avif",
       "fallback": "/os/assets/img/site/photos/intro-investor-1600.webp",
@@ -33,58 +33,6 @@
     }
   ],
   "shots": {
-    "01-invest-public": {
-      "boxes": {
-        "pageTop": {
-          "x": 190,
-          "y": 2,
-          "w": 4,
-          "h": 4
-        }
-      }
-    },
-    "01-invest-cost": {
-      "boxes": {
-        "costBlock": {
-          "x": 20,
-          "y": 30,
-          "w": 350,
-          "h": 265
-        },
-        "pageTop": {
-          "x": 190,
-          "y": 2,
-          "w": 4,
-          "h": 4
-        }
-      }
-    },
-    "01-invest-link": {
-      "boxes": {
-        "pageTop": {
-          "x": 190,
-          "y": 2,
-          "w": 4,
-          "h": 4
-        }
-      }
-    },
-    "01-join-card": {
-      "boxes": {
-        "inviteBlock": {
-          "x": 45,
-          "y": 140,
-          "w": 300,
-          "h": 120
-        },
-        "cardView": {
-          "x": 190,
-          "y": 641,
-          "w": 4,
-          "h": 4
-        }
-      }
-    },
     "02-buybox": {
       "boxes": {
         "buyboxPhone": {
@@ -367,85 +315,10 @@
   "chapters": [
     {
       "id": "way-in",
-      "title": "The way in",
+      "title": "Your deals, your buy box",
       "card": false,
-      "text": "The OG investor network is by invitation. You join from a link, then say what you buy.",
+      "text": "The deals matched to you, and the buy box that decides which ones reach you.",
       "scenes": [
-        {
-          "id": "invest-page",
-          "shot": "01-invest-public",
-          "frame": "phone",
-          "address": "ogdeals.company/invest",
-          "keep": "pageTop",
-          "name": "OG Investor Network",
-          "title": "It starts with an invitation",
-          "alt": "The public page of the OG Investor Network on a phone: a headline, a Sign in button and the words Invitation only.",
-          "beats": [
-            {
-              "text": "This public page explains the OG investor network. You join by invitation."
-            },
-            {
-              "shot": "01-invest-cost",
-              "box": "costBlock",
-              "pad": 20,
-              "label": "What it costs",
-              "title": "Free until you reserve",
-              "alt": "The same page further down, under the heading What it costs: joining and browsing are free, reserving a deal has a fee.",
-              "text": "Joining and browsing are free. You pay a fee only when you reserve a deal."
-            },
-            {
-              "shot": "01-invest-link",
-              "box": "accept",
-              "pad": 24,
-              "label": "With your link",
-              "title": "One button lets you in",
-              "alt": "The same page opened from a personal invitation link: the button now reads Accept my invitation.",
-              "text": "Your personal link opens the same page. Now one button accepts your invitation."
-            }
-          ]
-        },
-        {
-          "id": "invitation",
-          "shot": "01-join-card",
-          "frame": "phone",
-          "address": "ogdeals.company/portal/join",
-          "keep": "cardView",
-          "name": "Member invitation",
-          "title": "Name, password, done",
-          "alt": "The invitation card on a phone: the invited email, a name, a password field and a Continue with Google button.",
-          "beats": [
-            {
-              "glide": 180,
-              "text": "One card creates your account, with a password or with Google."
-            },
-            {
-              "box": "inviteBlock",
-              "pad": 45,
-              "title": "You know who invited you",
-              "text": "The card names the network you join and the email your invitation is for."
-            }
-          ]
-        },
-        {
-          "id": "buy-box",
-          "shot": "02-buybox",
-          "address": "ogdeals.company/portal/investor",
-          "name": "My Buy Box",
-          "title": "Say what you buy",
-          "alt": "The My Buy Box form in the investor portal: markets, ZIP codes, property types, strategy, price range and funding, all filled in.",
-          "beats": [
-            {
-              "text": "Your buy box is what you want to buy: areas, price range, property type and plan."
-            },
-            {
-              "box": "buybox",
-              "phoneBox": "buyboxPhone",
-              "pad": 14,
-              "highlight": false,
-              "text": "You tell the network exactly what you buy. It decides which deals reach you."
-            }
-          ]
-        },
         {
           "id": "my-deals",
           "shot": "03-my-deals",
@@ -467,6 +340,26 @@
               "text": "Only deals that fit your buy box arrive here, each with its match score."
             }
           ]
+        },
+        {
+          "id": "buy-box",
+          "shot": "02-buybox",
+          "address": "ogdeals.company/portal/investor",
+          "name": "My Buy Box",
+          "title": "Say what you buy",
+          "alt": "The My Buy Box form in the investor portal: markets, ZIP codes, property types, strategy, price range and funding, all filled in.",
+          "beats": [
+            {
+              "text": "Your buy box is what you want to buy: areas, price range, property type and plan."
+            },
+            {
+              "box": "buybox",
+              "phoneBox": "buyboxPhone",
+              "pad": 14,
+              "highlight": false,
+              "text": "You say exactly what you buy. Only deals that fit it reach you."
+            }
+          ]
         }
       ]
     },
@@ -485,7 +378,7 @@
           "alt": "The Network Deal Board: cards of approved deals, each with a photo, a ZIP code, a score, a price, an ARV and a rehab figure.",
           "beats": [
             {
-              "text": "The Deal Board shows every approved deal in the network, not only your matches."
+              "text": "The Deal Board shows every deal OG has approved, not only your matches."
             },
             {
               "box": "twoCards",
@@ -526,7 +419,7 @@
               "label": "Further down",
               "title": "Why it reached you",
               "alt": "The same page further down: what the seller said, why this deal reached you and who is behind it.",
-              "text": "You see what the seller said, how well the deal matches your buy box, and who sent it."
+              "text": "You see the wholesaler's report on the seller, your match with the buy box, and who sent it."
             },
             {
               "shot": "05-research-comps",
@@ -542,7 +435,7 @@
           "shot": "06-inbox",
           "address": "ogdeals.company/portal/inbox",
           "name": "Inbox",
-          "title": "Every room, next step",
+          "title": "Each room, its next step",
           "alt": "The Inbox: three open deal rooms, each with its status and its next step with a due date.",
           "beats": [
             {
@@ -604,7 +497,7 @@
               "pad": 8,
               "phonePad": 8,
               "title": "Held for you alone",
-              "text": "You pay a reservation fee to hold the deal for you alone. The first confirmed payment wins."
+              "text": "Reserve, and the deal is held for you alone while you send the $20 reservation fee."
             },
             {
               "shot": "07-reserve-held",
@@ -614,8 +507,8 @@
               "phonePad": 8,
               "label": "Next step",
               "title": "Reservation held",
-              "alt": "The same page after reserving: the panel now reads Reservation held, complete the payment, with the time limit to pay.",
-              "text": "The deal is held for you. You send the fee before a deadline, or you cancel."
+              "alt": "The same page after reserving: the panel now reads Reservation held, complete the payment, with the time limit to pay and the 10 days to cancel.",
+              "text": "Pay before the deadline shown. Then you have 10 days to cancel and get the fee back."
             },
             {
               "shot": "07-reserve-won",
@@ -655,8 +548,8 @@
               "phoneBox": "controlsPhone",
               "pad": 211,
               "phonePad": 14,
-              "title": "One question at a time",
-              "text": "Color the map by one question: Rental, Flip or Investor Demand. The scores are the app's own estimates."
+              "title": "One view at a time",
+              "text": "Color the map by Rental, Flip or Investor Demand. The scores are the app's own estimates."
             }
           ]
         },
@@ -698,7 +591,7 @@
               "pad": 14,
               "phonePad": 10,
               "highlight": false,
-              "text": "Six steps. Open any step to see what happens and how long it takes."
+              "text": "Open any step to see what happens, how long it takes and what protects you."
             }
           ]
         },
@@ -707,7 +600,7 @@
           "shot": "09-sample-step1",
           "address": "ogdeals.company/portal/sample-deal",
           "name": "Sample deal",
-          "title": "A practice deal inside",
+          "title": "Practice on a sample deal",
           "alt": "The sample deal, step 1 of 6: a made-up property with its price, after-repair value, repairs estimate and spread estimate.",
           "beats": [
             {
@@ -732,7 +625,7 @@
     {
       "id": "buyers",
       "title": "A business's buyers",
-      "text": "A wholesale business can give its own buyers the same portal, under its own name.",
+      "text": "A wholesale business can give its own buyers a simpler portal, under its own name.",
       "scenes": [
         {
           "id": "buyer-portal",
@@ -743,14 +636,14 @@
           "alt": "A buyer portal under the name Your Business: one tab, My Deals, and two open deals with price, ARV and rehab.",
           "beats": [
             {
-              "text": "This is the same portal for a wholesale business's own buyers. It carries the business's name."
+              "text": "This portal belongs to one wholesale business. Its name stands where you see Your Business."
             },
             {
               "box": "dealsBlock",
               "phoneBox": "dealsPhone",
               "pad": 20,
               "phonePad": 14,
-              "text": "Buyers see only that business's open deals, each with price, estimated value and estimated repairs."
+              "text": "Buyers see only that business's open deals, each with price, ARV and estimated repairs."
             }
           ]
         },
@@ -765,13 +658,13 @@
           "alt": "An open deal page on a phone under the name Your Business: a single-family house in Parma 44129 with its price, ARV, rehab estimate and spread.",
           "beats": [
             {
-              "text": "A business can send one deal as a link: the price, the estimated value, the estimated repairs."
+              "text": "A business can send one deal as a link: the price, the ARV and the estimated repairs."
             },
             {
               "box": "estimates",
               "pad": 24,
               "title": "Estimates show their range",
-              "text": "The value and the repairs are estimates. Each one shows its range."
+              "text": "The ARV and the repairs are estimates. Each one shows its range."
             }
           ]
         }

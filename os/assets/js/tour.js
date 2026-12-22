@@ -67,7 +67,7 @@
     app: $('tour'), main: $('t-main'), stage: $('t-stage'), device: $('t-device'), screen: $('t-screen'), card: $('t-card'),
     addr: $('t-addr-text'), tag: $('t-tag'), hl: $('t-hl'), under: $('t-under'), credit: $('t-credit'), cap: $('t-cap'),
     rail: $('t-rail'), auto: $('t-auto'), prev: $('t-prev'), next: $('t-next'), status: $('t-status'), bar: $('t-bar'),
-    ctl: $('t-ctl'), hint: $('t-hint'), close: $('t-close')
+    ctl: $('t-ctl'), hint: $('t-hint'), close: $('t-close'), notes: $('t-notes'), notesClose: $('t-notes-close'), notesX: $('t-notes-x'), notesBody: $('t-notes-body')
   };
   var capEl = { count: $('t-count'), chapter: $('t-chapter'), rule: $('t-rule'), label: $('t-kicker'), title: $('t-title'), body: $('t-body'), bars: $('t-beats') };
   var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -578,6 +578,29 @@
     return b;
   }
   function link(cls, text, href) { var a = h('a', cls, text); a.href = href; return a; }
+  /* "Sources and notes": the three notices in full (sample data, photographs, market figures), in a dialog over the tour.
+     While it is open the tour does not listen to keys or the wheel (onKey, onWheel). It closes with its button, Escape,
+     or a click beside it, and fades out before it goes. */
+  function notesOpen() { return !!(els.notes && els.notes.open); }
+  function openNotes(e) {
+    if (e) e.stopPropagation();
+    if (!els.notes || !els.notes.showModal || els.notes.open) return;
+    stopAuto(); els.notes.removeAttribute('data-closing'); els.notes.showModal();
+    if (els.notesBody) els.notesBody.scrollTop = 0;
+  }
+  function closeNotes() {
+    var d = els.notes;
+    if (!d || !d.open || d.hasAttribute('data-closing')) return;
+    if (reduced()) { d.close(); return; }
+    d.setAttribute('data-closing', '1');
+    setTimeout(function () { d.removeAttribute('data-closing'); if (d.open) d.close(); }, 220);
+  }
+  function notesButton() {
+    if (!els.notes || !els.notes.showModal) return null;
+    var b = h('button', 't-link t-notes-open', 'Sources and notes'); b.type = 'button';
+    b.addEventListener('click', openNotes);
+    return b;
+  }
   /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
   var PHOTO_MIN = 124, PHOTO_MIN_TIGHT = 112;
   /* the words of a card are taller than the room the card has (their own height: a child that is on its way in does not count) */
@@ -622,7 +645,9 @@
       go.addEventListener('click', function (e) { e.stopPropagation(); stopAuto(); stepBy(1); });
       au.addEventListener('click', function (e) { e.stopPropagation(); startAuto(); stepBy(1, { keepAuto: true }); });
       row.appendChild(go); row.appendChild(au); inner.appendChild(row);
-      (I.notices || []).forEach(function (t, i) { inner.appendChild(h('p', 't-small' + (i ? '' : ' t-card__notice'), t)); });
+      /* one short line of small print; the three notices in full open from the button (the dialog #t-notes) */
+      if (I.note) inner.appendChild(h('p', 't-small t-card__notice', I.note));
+      var nb = notesButton(); if (nb) { var nr = h('p', 't-small t-notes-row'); nr.appendChild(nb); inner.appendChild(nr); }
     } else if (st.type === 'chapter') {
       var ch = D.chapters[st.ch], lab = h('p', 't-label', 'Chapter ' + (st.ch + 1) + ' '), names = [];
       lab.appendChild(h('b', '', '/ ' + D.chapters.length));
@@ -655,6 +680,7 @@
       var more = h('p', 't-card__row'), again = h('button', 't-link', 'Watch again'); again.type = 'button';
       again.addEventListener('click', function (e) { e.stopPropagation(); request(0, { push: true }); });
       more.appendChild(again); more.appendChild(link('t-link', 'Back to OG OS', D.home));
+      var nb2 = notesButton(); if (nb2) { nb2.className = 't-link'; more.appendChild(nb2); }
       more.style.gap = '24px'; inner.appendChild(more);
     }
     c.appendChild(inner);
@@ -955,6 +981,7 @@
      climb again after they had clearly fallen, which is what a new push looks like. Everything else is dropped. */
   var wh = { t: 0, locked: false, lockT: 0, peak: 0, low: 0 };
   function onWheel(e) {
+    if (notesOpen()) return;                                  // the notes dialog scrolls by itself; the tour stays where it is
     if (e.ctrlKey) return;                                    // pinch zoom / browser zoom: leave it alone
     var dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? 600 : 1);
     if (Math.abs(e.deltaX) > Math.abs(dy)) { e.preventDefault(); return; }
@@ -977,6 +1004,7 @@
     if (a > wh.peak) wh.peak = wh.low = a; else if (a < wh.low) wh.low = a;
   }
   function onKey(e) {
+    if (notesOpen()) return;                                  // the notes dialog has the keys (Escape closes it)
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var t = e.target, tag = t && t.tagName, k = e.key, d = 0;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -1071,6 +1099,12 @@
     els.next.addEventListener('click', function (e) { e.stopPropagation(); stepBy(1); });
     els.auto.addEventListener('click', function (e) { e.stopPropagation(); if (auto.on) stopAuto(); else { startAuto(); if (cur === 0) stepBy(1, { keepAuto: true }); } });
     if (els.close) els.close.addEventListener('click', onClose);
+    if (els.notes) {
+      els.notes.addEventListener('cancel', function (e) { e.preventDefault(); closeNotes(); });                  // Escape
+      els.notes.addEventListener('click', function (e) { if (e.target === els.notes) closeNotes(); });            // a click beside the sheet
+      if (els.notesClose) els.notesClose.addEventListener('click', closeNotes);
+      if (els.notesX) els.notesX.addEventListener('click', closeNotes);
+    }
     window.addEventListener('popstate', function () { request(indexOfHash(location.hash), { fromHistory: true }); });
     window.addEventListener('hashchange', function () { var i = indexOfHash(location.hash); if (i !== (busy ? target : cur)) request(i, { fromHistory: true }); });
     var rz = 0;

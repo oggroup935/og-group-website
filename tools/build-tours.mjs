@@ -14,13 +14,20 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { ROOT, MAN, WORLDS, readManifest, capturesDir, shotLoader, resolveTour, printProblems, listTours } from "./tour-lib.mjs";
+import { SAMPLE_BODY, AI_BODY, FIGURES_BODY } from "./copy.mjs";
 
 const hash = (s) => crypto.createHash("sha1").update(s).digest("hex").slice(0, 8);
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* wording: council/05-trust-legal-copy.md, sections 1 and 2 (do not edit here without the copy owner) */
-const NOTICE = "Sample data. The people, phone numbers, addresses and deal numbers on these screens are made up. Market figures come from public sources.";
-const AI_NOTICE = "Photographs on this site are AI-generated illustrations. They do not show real properties, places or people. App screens are real screens filled with sample data.";
+/* wording: tools/copy.mjs (council/05-trust-legal-copy.md, sections 1, 2 and 5). The tours show market figures at full size,
+   so each tour carries the market-figures footnote too (review 16, finding 9). Three full notices under the buttons pushed the
+   opening card off a small laptop window, so the card shows one short line and a "Sources and notes" button; the button opens
+   the three notices in full (the dialog below). Without JavaScript all three are printed (noscript). */
+const NOTICE = "Sample data. " + SAMPLE_BODY;
+const AI_NOTICE = AI_BODY;
+const FIGURES_NOTICE = "Market figures: " + FIGURES_BODY;
+const NOTE_LINE = "Sample data. The people, leads, deals and money figures on these screens are made up. The photographs are AI-generated illustrations.";
+const NOTES = [["Sample data.", SAMPLE_BODY], ["Photographs.", AI_BODY], ["Market figures.", FIGURES_BODY]];
 const HOME = "/os/";
 /* the same six files as the main page (art direction, section 2) */
 const FONTS = [
@@ -63,7 +70,7 @@ function build(tour, capArg) {
   const W = WORLDS[m.world] || null, name = m.name || tour, E = m.end || {};
   const data = {
     tour, name, base: `/os/shots/${tour}/`, fb: idx.fallback || "jpg", home: HOME, joinHref: HOME + "#join", minutes: R.minutes,
-    intro: { ...(m.intro || {}), notices: [NOTICE, AI_NOTICE], photo: photoOf(m.intro) },
+    intro: { ...(m.intro || {}), note: NOTE_LINE, photo: photoOf(m.intro) },
     end: { kicker: E.kicker, title: E.title || (W ? W.title : "That is the tour."), text: E.text || (W ? W.text : ""), join: W ? { button: W.button, href: W.href, small: W.small } : undefined, photo: photoOf(E) },
     others: m.others || [], chapters: R.chapters, shots, scenes: R.scenes,
   };
@@ -150,6 +157,17 @@ ${PRELOAD.map((id) => `<link rel="preload" href="/os/assets/fonts/${id}.woff2" a
   <nav class="t-rail" id="t-rail" aria-label="Screens of this tour"></nav>
   <p class="t-sr" id="t-status" role="status"></p>
 </div>
+<dialog class="t-notes" id="t-notes" aria-labelledby="t-notes-h">
+  <div class="t-notes__head">
+    <p class="t-label">Sources and notes</p>
+    <button class="t-close" id="t-notes-x" type="button" aria-label="Close the notes"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  </div>
+  <div class="t-notes__body" id="t-notes-body" tabindex="-1">
+    <h2 class="t-notes__title" id="t-notes-h">About these screens</h2>
+${NOTES.map(([lead, body]) => `    <p><b>${esc(lead)}</b> ${esc(body)}</p>`).join("\n")}
+    <button class="t-btn t-btn--ghost" id="t-notes-close" type="button">Close</button>
+  </div>
+</dialog>
 <noscript>
   <div class="t-noscript">
     <h1>${esc(name)}</h1>
@@ -158,6 +176,7 @@ ${PRELOAD.map((id) => `<link rel="preload" href="/os/assets/fonts/${id}.woff2" a
     <p>${W ? `<a href="${esc(W.href)}">${esc(W.button)}</a> · ` : ""}<a href="${HOME}#join">Other ways to join</a> · <a href="${HOME}">Back to OG OS</a></p>
     <p>${esc(NOTICE)}</p>
     <p>${esc(AI_NOTICE)}</p>
+    <p>${esc(FIGURES_NOTICE)}</p>
   </div>
 </noscript>
 <script type="application/json" id="tour-data">${json}</script>

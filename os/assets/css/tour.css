@@ -243,6 +243,32 @@ html[data-layout="desktop"] .t-card[data-scroll] { -webkit-mask-image: linear-gr
 .t-small { margin-top: var(--s-3); max-width: 44em; font: 400 13.5px/1.5 var(--font-sans); letter-spacing: .005em; color: var(--mist-400); }
 .t-card__notice { margin-top: var(--s-6); }
 .t-card__notice + .t-small { margin-top: var(--s-2); }
+/* "Sources and notes": a text button in the small print of a card, and the dialog it opens (the three notices in full) */
+.t-notes-open { padding: 4px 0; font-size: 13.5px; font-weight: 600; letter-spacing: .005em; color: var(--mist-300); text-decoration: underline; text-decoration-color: var(--line-gold); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.t-notes-open::after { content: none; }
+@media (hover: hover) { .t-notes-open:hover { color: var(--gold-200); text-decoration-color: var(--gold-300); } }
+.t-notes-open:focus-visible { color: var(--gold-200); text-decoration-color: var(--gold-300); }
+.t-notes { --notes-pad: clamp(22px, 4.2vw, 40px); width: min(620px, calc(100vw - 32px)); max-width: none; max-height: min(720px, calc(100dvh - 40px)); margin: auto; padding: 0; border: 0; border-radius: var(--r-4); background: var(--night-800); color: var(--mist-300); box-shadow: 0 0 0 1px var(--line-night-strong), 0 40px 80px -30px rgba(0, 0, 0, .70); overflow: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.t-notes[open] { display: flex; flex-direction: column; }
+.t-notes::backdrop { background: rgba(8, 13, 23, .74); }
+/* the head (label and the close button) stands still; the words scroll under it when the window is short */
+.t-notes__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-4) 0 var(--notes-pad); }
+.t-notes .t-label { margin: 0; }
+.t-notes__body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: var(--s-2) var(--notes-pad) var(--notes-pad); outline: none; }
+.t-notes__title { margin: 0; font: 400 clamp(26px, 3vw, 34px)/1.12 var(--font-display); letter-spacing: -.012em; color: var(--mist-50); }
+.t-notes__body p { margin: var(--s-4) 0 0; font: 400 14.5px/1.6 var(--font-sans); letter-spacing: .003em; text-wrap: pretty; }
+.t-notes__body p b { font-weight: 600; color: var(--mist-50); }
+.t-notes .t-btn { margin-top: var(--s-6); height: 46px; }
+@media (prefers-reduced-motion: no-preference) {
+  .t-notes[open] { animation: t-notes-in var(--dur-2) var(--ease-out) both; }
+  .t-notes[open]::backdrop { animation: t-notes-veil var(--dur-2) linear both; }
+  .t-notes[data-closing] { animation: t-notes-out 220ms var(--ease-in) both; }
+  .t-notes[data-closing]::backdrop { animation: t-notes-veil-out 220ms linear both; }
+}
+@keyframes t-notes-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes t-notes-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px); } }
+@keyframes t-notes-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-notes-veil-out { from { opacity: 1; } to { opacity: 0; } }
 .t-others { margin-top: var(--s-7); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); max-width: 560px; }
 .t-others a { display: block; padding: 18px 18px 16px; border-radius: var(--r-3); background: var(--night-800); box-shadow: var(--shadow-card-night); text-decoration: none; transition: background-color var(--dur-2) var(--ease-out); }
 .t-others a .t-label { margin-top: 0; }

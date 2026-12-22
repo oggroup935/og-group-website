@@ -15,11 +15,11 @@ export const CAPTURE_ROOT = "/home/user/demo-env/capture/out";
 export const Cam = require(path.join(ROOT, "os/assets/js/tour.js"));      // the player's own camera math
 export const LIMITS = { titleWords: 5, titleChars: 40, textWords: 18, textChars: 150, chapterWords: 30, nameChars: 22 };
 export const WORLDS = {
-  admin: { button: "Open your workspace", href: "https://www.ogdeals.company/join", small: "Opens ogdeals.company. Free during early access. Your data stays yours.",
+  admin: { button: "Request your workspace", href: "https://www.ogdeals.company/join", small: "Opens ogdeals.company. Free during early access. Your data stays yours.",
     title: "That is the whole Admin side.", text: "Want to use it for your own business? Apply in one minute. We review every request by hand." },
   sales: { button: "Apply as a sales rep", href: "/os/reps.html", small: "Not a job offer. No income is promised. OG Group is a new business.",
-    title: "That is the Sales Workspace.", text: "Call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes." },
-  investor: { button: "See how it works", href: "https://www.ogdeals.company/invest", small: "Opens ogdeals.company. Deals are assignments of purchase contracts. Numbers are estimates. This is not investment advice or an offer of securities.",
+    title: "That is the Sales Workspace.", text: "Want to work in it? You can call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes." },
+  investor: { button: "Ask for an invitation", href: "mailto:og.group.holdings.llc@gmail.com?subject=Invitation%20to%20the%20OG%20investor%20network", small: "Opens your email app. Deals are assignments of purchase contracts. Numbers are estimates. This is not investment advice or an offer of securities.",
     title: "That is the Investor Portal.", text: "For people and companies that buy houses with their own money. The OG investor network is by invitation." },
 };
 /* wording rules of council/05-trust-legal-copy.md, section 7 (a hit is a warning, never silently changed) */

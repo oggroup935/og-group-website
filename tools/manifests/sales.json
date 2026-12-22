@@ -44,7 +44,7 @@
       ]
     },
     {
-      "id": "choose", "title": "Choose who to call", "text": "Fill today's calling list, then go through it one person at a time.",
+      "id": "choose", "title": "Fill today's list", "text": "Fill today's calling list, then go through it one person at a time.",
       "scenes": [
         {
           "id": "pool", "shot": "02-pool-before", "address": "ogdeals.company/rep/queue",
@@ -60,7 +60,7 @@
               "phoneBox": { "x": 253, "y": 416, "w": 344, "h": 212 }, "phonePad": 4,
               "label": "After the press", "title": "One press fills your list",
               "alt": "The Pool tab after the press: a green line says 50 people were added to the list.",
-              "text": "The app adds the best people still free to your list for today." }
+              "text": "The app adds the highest-scoring people nobody has picked yet to your list for today." }
           ]
         },
         {
@@ -72,11 +72,11 @@
             { "name": "New people", "box": { "x": 273, "y": 322, "w": 590, "h": 231.5 }, "pad": 38,
               "phoneBox": { "x": 273, "y": 325, "w": 291, "h": 157 }, "phonePad": 6,
               "title": "Know why before you dial",
-              "text": "Each card shows why to call, the estimated value and a suggested top offer before you dial." },
+              "text": "Each card shows why to call, a rough after-repair value (ARV) and a suggested top offer." },
             { "name": "New people", "shot": "03-new-person-result", "box": "what", "phonePad": 14,
-              "label": "After the call", "title": "Then say what happened",
-              "alt": "The same card after the call: the question What happened, a large Answered button and four other results.",
-              "text": "After the call, tell the app what happened. Answered opens the full call screen." }
+              "label": "After you dial", "title": "Then say what happened",
+              "alt": "The same card after dialing: the question What happened, a large Answered button and four other results.",
+              "text": "Your phone dials. Then tell the app what happened. Answered opens the full call screen." }
           ]
         }
       ]
@@ -92,7 +92,7 @@
           "beats": [
             { "text": "One page holds everything for one call: the owner, the house and the numbers." },
             { "box": "mao", "title": "The numbers before you dial",
-              "text": "You see the numbers for this call before you dial. The last tile is the suggested top offer." }
+              "text": "Five figures sit at the top, from the owner's price to the suggested top offer." }
           ]
         },
         {
@@ -104,7 +104,7 @@
             { "box": { "x": 228, "y": 327, "w": 704, "h": 440 }, "pad": 0, "highlight": false,
               "phoneBox": { "x": 362, "y": 404, "w": 440, "h": 77 }, "phonePad": 0,
               "title": "You talk, it dials",
-              "text": "It tries each person's best numbers and stops you only when a person answers." }
+              "text": "It tries each person's best numbers and brings you in only when a person answers." }
           ]
         },
         {
@@ -114,7 +114,7 @@
           "beats": [
             { "text": "Sidekick is a small companion for calls you make with another dialer." },
             { "box": { "x": 538, "y": 142, "w": 428, "h": 166 }, "title": "Who you are calling",
-              "text": "The card shows who you are calling, the estimated value and a suggested top offer." }
+              "text": "The card shows who you are calling, the ARV and a suggested top offer." }
           ]
         },
         {
@@ -122,7 +122,7 @@
           "name": "Sidekick on a phone", "title": "Also on your phone",
           "alt": "Sidekick on a phone: the same owner card with two figures and the result buttons.",
           "beats": [
-            { "name": "Sidekick", "label": "On a phone", "text": "On a phone, the same card fills the screen, with the result buttons below." }
+            { "name": "Sidekick", "label": "On a phone", "text": "The same card fills the screen, with the result buttons below." }
           ]
         }
       ]
@@ -137,9 +137,9 @@
           "alt": "Field Intel as it opens: six counts, the layer buttons and the top of a map of the Cleveland area with a list of areas beside it.",
           "beats": [
             { "text": "Field Intel puts your own leads on one map, with sold homes and area research around them." },
-            { "shot": "07-field-intel-map", "label": "Full screen", "title": "Open it full screen",
+            { "shot": "07-field-intel-map", "label": "Full screen", "title": "The whole map",
               "alt": "Field Intel in its full-screen view: a map with lead dots, outlined work areas, sold price tags and a list of areas.",
-              "text": "Full screen gives the map the whole window, with a list of areas beside it." },
+              "text": "The map takes the whole window. The list beside it shows the best areas and your work areas." },
             { "box": { "x": 13, "y": 229, "w": 818, "h": 491 }, "pad": 0, "highlight": false,
               "title": "Leads and sold homes",
               "text": "Each dot is one of your leads. The price tags are homes sold near them." }
@@ -162,9 +162,9 @@
           "name": "Acquisition Mode", "title": "One owner at a time",
           "alt": "Acquisition Mode: a queue of seven owners on the left, one owner's house on a map in the middle, and the next step and the valuation on the right.",
           "beats": [
-            { "label": "Its purpose", "text": "Acquisition Mode is one desk for the owners you already spoke with." },
+            { "text": "Acquisition Mode is one desk for the owners you already spoke with." },
             { "shot": "08-acq-negotiation", "box": { "x": 277, "y": 193, "w": 656, "h": 77 }, "pad": 6,
-              "label": "Main feature", "title": "The ask and the gap",
+              "title": "Asking price and the gap",
               "alt": "Acquisition Mode further down: one row of four figures with the owner's asking price, two offer figures and the gap between them.",
               "text": "One row keeps the owner's asking price beside the suggested top offer, and the gap between them." }
           ]
@@ -176,14 +176,14 @@
       "scenes": [
         {
           "id": "photos", "shot": "09-photos", "address": "ogdeals.company/rep/photos",
-          "name": "Waiting for Photos", "title": "Who still owes you photos",
+          "name": "Waiting for Photos", "title": "Photos you are waiting for",
           "alt": "Waiting for Photos: six owners, each with a badge that says how long the photos have been awaited.",
           "beats": [
-            { "label": "Its purpose", "text": "Waiting for Photos lists the owners who promised photos and have not sent them yet." },
+            { "text": "Waiting for Photos lists the owners who promised photos and have not sent them yet." },
             { "box": { "x": 1001, "y": 192, "w": 75, "h": 434 }, "pad": 108.625,
               "phoneBox": { "x": 1001, "y": 192, "w": 75, "h": 213 }, "phonePad": 14,
               "label": "The badge", "title": "The longest wait first",
-              "text": "The badge shows how long each owner has kept you waiting, so you know who to remind." }
+              "text": "The badge shows how long you have waited for each owner's photos." }
           ]
         },
         {

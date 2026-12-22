@@ -162,14 +162,8 @@
       ]
     },
     "newcity": {
-      "use": "chapter 4b base picture. ONLY the safe part of the Open a new city screen: step 4 (y 608 and below) and panel 3 (x 785 and right) print wording that file 05 keeps off the site, so they are not in the file at all.",
-      "shot": "admin-b/07-newcity-picked",
-      "crop": [
-        0,
-        0,
-        782,
-        604
-      ],
+      "use": "chapter 4b base picture: the whole Open a new city screen during a real run (steps 1 to 3 done with their counts, step 4 working). Since the app's wording change of 22.12 (step 4 and panel 3) nothing on this screen is kept off the site. The camera starts on its top 1280 x 800.",
+      "shot": "admin-b/07-newcity-midrun",
       "widths": [
         640,
         760,
@@ -179,13 +173,13 @@
       ]
     },
     "newcity-steps": {
-      "use": "chapter 4b sharp crop where the camera lands: the city box and steps 1 to 3. Same numbers as data-cam 'to' of the Market Map chapter.",
-      "shot": "admin-b/07-newcity-picked",
+      "use": "chapter 4b sharp crop where the camera lands (desktop): the seven steps of the run, each with its source. The same box as 'run' of the Admin tour's new-city scene. Same numbers as data-cam 'to' of the Market Map chapter.",
+      "shot": "admin-b/07-newcity-midrun",
       "crop": [
-        222,
-        256,
-        552,
-        345
+        250,
+        443,
+        640,
+        400
       ],
       "ratio": "16:10",
       "widths": [
@@ -194,6 +188,21 @@
         1040,
         1280,
         1520
+      ]
+    },
+    "newcity-steps-phone": {
+      "use": "chapter 4b sharp crop on phones: steps 1 to 6 with their sources (inside the card, ends in the gap before step 7). Same numbers as data-cam 'phone'.",
+      "shot": "admin-b/07-newcity-midrun",
+      "crop": [
+        267,
+        483.5,
+        474,
+        296.25
+      ],
+      "ratio": "16:10",
+      "widths": [
+        720,
+        1080
       ]
     },
     "field-comps": {
@@ -340,13 +349,13 @@
       ]
     },
     "followups-call": {
-      "use": "chapter 4d sharp crop where the camera lands (desktop): the call data of two callbacks. Same numbers as data-cam 'to' of the Follow-Ups chapter.",
+      "use": "chapter 4d sharp crop where the camera lands (desktop): two callbacks with their call notes whole (the note is 685 px wide: a narrower crop cuts its sentences). Same numbers as data-cam 'to' of the Follow-Ups chapter.",
       "shot": "admin-a/07-follow-ups",
       "crop": [
         242,
-        672,
-        640,
-        400
+        623,
+        704,
+        440
       ],
       "ratio": "16:10",
       "widths": [
@@ -358,13 +367,13 @@
       ]
     },
     "followups-call-phone": {
-      "use": "chapter 4d sharp crop on phones: the call data of one callback. Same numbers as data-cam 'phone'.",
+      "use": "chapter 4d sharp crop on phones: one callback card, whole in height (the note's lines still run past the right edge: a phone-wide capture of this screen would be the full answer). Same numbers as data-cam 'phone'.",
       "shot": "admin-a/07-follow-ups",
       "crop": [
         244,
-        666,
-        428,
-        267.5
+        630,
+        400,
+        250
       ],
       "ratio": "16:10",
       "widths": [

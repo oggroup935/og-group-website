@@ -902,40 +902,40 @@
    "f": {
     "1280": {
      "avif": [
-      "adf66053",
-      131597
+      "46358f3b",
+      130020
      ],
      "jpg": [
-      "7c96933e",
-      231283
+      "53642231",
+      230208
      ]
     },
     "1600": {
      "avif": [
-      "486a2d9d",
-      181534
+      "4302e7cf",
+      179453
      ]
     },
     "1920": {
      "avif": [
-      "2fdfb530",
-      234907
+      "0649f243",
+      231361
      ]
     },
     "2240": {
      "avif": [
-      "ad0e33eb",
-      283320
+      "93466ee2",
+      279104
      ]
     },
     "2560": {
      "avif": [
-      "2325cbe7",
-      332821
+      "8e00075e",
+      327197
      ],
      "jpg": [
-      "7b3293f3",
-      621267
+      "6efcf604",
+      611945
      ]
     }
    },
@@ -968,40 +968,40 @@
    "f": {
     "1280": {
      "avif": [
-      "1b7a1b81",
-      90516
+      "3198f341",
+      90466
      ],
      "jpg": [
-      "91b1fca5",
-      171081
+      "c8ac2f79",
+      171089
      ]
     },
     "1600": {
      "avif": [
-      "4539e4b4",
-      125285
+      "4923bf77",
+      125512
      ]
     },
     "1920": {
      "avif": [
-      "4f6550e8",
-      164119
+      "ea3a34f9",
+      164142
      ]
     },
     "2240": {
      "avif": [
-      "ca096b17",
-      202048
+      "ef8cb2ec",
+      202162
      ]
     },
     "2560": {
      "avif": [
-      "7a1732de",
-      235454
+      "5a010f30",
+      235848
      ],
      "jpg": [
-      "de082ae6",
-      477423
+      "d429288d",
+      477383
      ]
     }
    },
@@ -3090,140 +3090,140 @@
    "max": 27
   },
   "08-acq-desk-1280.avif": {
-   "key": "16e816a701d69ef7",
-   "file": "08-acq-desk-1280.adf66053.avif",
-   "bytes": 131597,
-   "psnr": 47.18,
+   "key": "b64a26759d574c6a",
+   "file": "08-acq-desk-1280.46358f3b.avif",
+   "bytes": 130020,
+   "psnr": 47.25,
    "max": 25
   },
   "08-acq-desk-1280.jpg": {
-   "key": "c9131549f999f87b",
-   "file": "08-acq-desk-1280.7c96933e.jpg",
-   "bytes": 231283,
-   "psnr": 42.38,
+   "key": "71b2ebd942e171e6",
+   "file": "08-acq-desk-1280.53642231.jpg",
+   "bytes": 230208,
+   "psnr": 42.39,
    "max": 34
   },
   "08-acq-desk-1600.avif": {
-   "key": "7f23ee56b0768808",
-   "file": "08-acq-desk-1600.486a2d9d.avif",
-   "bytes": 181534,
-   "psnr": 47.38,
-   "max": 25
+   "key": "a4369241e4647139",
+   "file": "08-acq-desk-1600.4302e7cf.avif",
+   "bytes": 179453,
+   "psnr": 47.47,
+   "max": 26
   },
   "08-acq-desk-1920.avif": {
-   "key": "dc9ff8f5f1d3fdbb",
-   "file": "08-acq-desk-1920.2fdfb530.avif",
-   "bytes": 234907,
-   "psnr": 47.6,
-   "max": 36
+   "key": "fa56320d86148380",
+   "file": "08-acq-desk-1920.0649f243.avif",
+   "bytes": 231361,
+   "psnr": 47.72,
+   "max": 24
   },
   "08-acq-desk-2240.avif": {
-   "key": "81bb57affdc4a55e",
-   "file": "08-acq-desk-2240.ad0e33eb.avif",
-   "bytes": 283320,
-   "psnr": 47.79,
+   "key": "139cb362b656e7d0",
+   "file": "08-acq-desk-2240.93466ee2.avif",
+   "bytes": 279104,
+   "psnr": 47.93,
    "max": 24
   },
   "08-acq-desk-2560.avif": {
-   "key": "dff4fb59609ed06d",
-   "file": "08-acq-desk-2560.2325cbe7.avif",
-   "bytes": 332821,
-   "psnr": 48.18,
-   "max": 33
+   "key": "18c8637bae4afe12",
+   "file": "08-acq-desk-2560.8e00075e.avif",
+   "bytes": 327197,
+   "psnr": 48.32,
+   "max": 35
   },
   "08-acq-desk-2560.jpg": {
-   "key": "60c627818f3d7aa9",
-   "file": "08-acq-desk-2560.7b3293f3.jpg",
-   "bytes": 621267,
-   "psnr": 44.69,
-   "max": 33
+   "key": "0d28a11ae6a1145d",
+   "file": "08-acq-desk-2560.6efcf604.jpg",
+   "bytes": 611945,
+   "psnr": 44.73,
+   "max": 34
   },
   "08-acq-negotiation-1280.avif": {
-   "key": "245ecc437175ca79",
-   "file": "08-acq-negotiation-1280.1b7a1b81.avif",
-   "bytes": 90516,
+   "key": "394139ff43b3dc96",
+   "file": "08-acq-negotiation-1280.3198f341.avif",
+   "bytes": 90466,
    "psnr": 48.04,
    "max": 21
   },
   "08-acq-negotiation-1280.jpg": {
-   "key": "3f17d4a577aae5b1",
-   "file": "08-acq-negotiation-1280.91b1fca5.jpg",
-   "bytes": 171081,
+   "key": "20b63d4a84ff202c",
+   "file": "08-acq-negotiation-1280.c8ac2f79.jpg",
+   "bytes": 171089,
    "psnr": 43.57,
    "max": 36
   },
   "08-acq-negotiation-1600.avif": {
-   "key": "f16a86a930e922a5",
-   "file": "08-acq-negotiation-1600.4539e4b4.avif",
-   "bytes": 125285,
+   "key": "e60a906c47043bc9",
+   "file": "08-acq-negotiation-1600.4923bf77.avif",
+   "bytes": 125512,
    "psnr": 48.17,
    "max": 22
   },
   "08-acq-negotiation-1920.avif": {
-   "key": "c0d59312de3a0c11",
-   "file": "08-acq-negotiation-1920.4f6550e8.avif",
-   "bytes": 164119,
-   "psnr": 48.37,
+   "key": "acf230dc2da737be",
+   "file": "08-acq-negotiation-1920.ea3a34f9.avif",
+   "bytes": 164142,
+   "psnr": 48.36,
    "max": 29
   },
   "08-acq-negotiation-2240.avif": {
-   "key": "a09d5611b9a8381e",
-   "file": "08-acq-negotiation-2240.ca096b17.avif",
-   "bytes": 202048,
-   "psnr": 48.61,
+   "key": "76868a322061d556",
+   "file": "08-acq-negotiation-2240.ef8cb2ec.avif",
+   "bytes": 202162,
+   "psnr": 48.59,
    "max": 25
   },
   "08-acq-negotiation-2560.avif": {
-   "key": "dd3654331f6c00be",
-   "file": "08-acq-negotiation-2560.7a1732de.avif",
-   "bytes": 235454,
-   "psnr": 48.76,
+   "key": "ed0fe346d1349ee8",
+   "file": "08-acq-negotiation-2560.5a010f30.avif",
+   "bytes": 235848,
+   "psnr": 48.78,
    "max": 29
   },
   "08-acq-negotiation-2560.jpg": {
-   "key": "874a81a330075c74",
-   "file": "08-acq-negotiation-2560.de082ae6.jpg",
-   "bytes": 477423,
+   "key": "aad74c814c416b75",
+   "file": "08-acq-negotiation-2560.d429288d.jpg",
+   "bytes": 477383,
    "psnr": 45.53,
    "max": 35
   },
   "08-acq-negotiation--acquisition-2d-2582.avif": {
-   "key": "26be2e03a72154e0",
+   "key": "61719d6410ee3627",
    "file": "08-acq-negotiation--acquisition-2d-2582.6f628270.avif",
    "bytes": 131869,
    "psnr": 50.67,
    "max": 17
   },
   "08-acq-negotiation--acquisition-2d-2582.jpg": {
-   "key": "d5226cf264fea041",
+   "key": "1c16a2325692a915",
    "file": "08-acq-negotiation--acquisition-2d-2582.94ed0ffb.jpg",
    "bytes": 345514,
    "psnr": 47.86,
    "max": 34
   },
   "08-acq-negotiation--acquisition-2d-1291.avif": {
-   "key": "38ce1bcd1b8279a1",
+   "key": "07d802198ed9a2f0",
    "file": "08-acq-negotiation--acquisition-2d-1291.40011b44.avif",
    "bytes": 60285,
    "psnr": 49.51,
    "max": 17
   },
   "08-acq-negotiation--acquisition-2p-1449.avif": {
-   "key": "e49a2762fa0e8fb2",
+   "key": "26e7ab90c796a8f1",
    "file": "08-acq-negotiation--acquisition-2p-1449.12ee1c4c.avif",
    "bytes": 70070,
    "psnr": 49.81,
    "max": 20
   },
   "08-acq-negotiation--acquisition-2p-1449.jpg": {
-   "key": "1d97bffdbf9321cc",
+   "key": "ea2353d0a86aa043",
    "file": "08-acq-negotiation--acquisition-2p-1449.9692604c.jpg",
    "bytes": 156768,
    "psnr": 45.72,
    "max": 29
   },
   "08-acq-negotiation--acquisition-2p-725.avif": {
-   "key": "c937a485a9cabdf1",
+   "key": "12b14d122179b681",
    "file": "08-acq-negotiation--acquisition-2p-725.e12881e7.avif",
    "bytes": 30447,
    "psnr": 48.61,
@@ -3503,5 +3503,5 @@
    "max": 21
   }
  },
- "encodedAt": "2026-12-22T01:39:54.944Z"
+ "encodedAt": "2026-12-22T07:39:25.207Z"
 }

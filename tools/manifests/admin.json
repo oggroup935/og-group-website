@@ -6,7 +6,7 @@
   "description": "The Admin tour of OG OS: every screen a business owner uses, from the first uploaded list to closing, shown with sample data.",
   "intro": {
     "title": "Your whole business, one screen at a time.",
-    "text": "For the business owner. The Admin side, screen by screen: what each one is for and its one main feature.",
+    "text": "For the business owner. Every screen of the Admin side: what it is for and its one main feature.",
     "photo": {
       "src": "/os/assets/img/site/photos/intro-admin-1600.avif",
       "fallback": "/os/assets/img/site/photos/intro-admin-1600.webp",
@@ -427,10 +427,10 @@
           "h": 400
         },
         "runPhone": {
-          "x": 315,
-          "y": 596,
-          "w": 384,
-          "h": 222
+          "x": 276,
+          "y": 586,
+          "w": 392,
+          "h": 245
         }
       }
     },
@@ -583,7 +583,7 @@
               "phoneBox": "goalcard",
               "phonePad": 14,
               "title": "Your goals, counted for you",
-              "text": "Set goals for the day, the week or the month. Each one shows how far you are."
+              "text": "Set goals for the day, the week or the month. Each goal shows where you stand."
             }
           ]
         }
@@ -628,6 +628,7 @@
               "highlight": false,
               "phoneBox": "receiptLeft",
               "phonePad": 14,
+              "label": "After the import",
               "title": "A receipt for every import",
               "alt": "The Imported step: a receipt that says where the people of the file went.",
               "text": "After the import, a receipt shows where everyone went. One Undo takes it all back."
@@ -701,28 +702,28 @@
               "label": "Research",
               "title": "First, the research",
               "alt": "The map in full screen with the research layer: three graded ZIP areas, and their numbers in the panel.",
-              "text": "In full screen, the research comes first: ZIPs graded by rent against price."
+              "text": "The Best and Good ZIPs, graded by rent against price."
             },
             {
               "shot": "04-field-full-leads",
               "label": "Your leads",
               "title": "Then your leads",
               "alt": "The same map with the leads as dots and the work areas outlined, each with its count of leads.",
-              "text": "Then your leads, each dot colored by its stage, and the areas you work."
+              "text": "Each dot is a lead, colored by its stage. The outlines are the areas you work."
             },
             {
               "shot": "04-field-full-comps",
               "label": "Sold comps",
               "title": "Then the sold comps",
               "alt": "The same map with sold price tags added inside one work area.",
-              "text": "Then the sold comps: houses sold in one work area, each with its price."
+              "text": "Houses sold in one work area, each with its sold price."
             },
             {
               "shot": "04-field-full-all",
               "label": "Buyer demand",
               "title": "Then buyer demand",
               "alt": "The same map with every layer on: research, leads, work areas, sold comps and the tint of buyer demand.",
-              "text": "Then buyer demand: the tinted ZIPs are where your buyers want to buy."
+              "text": "The tinted ZIPs are where your buyers want to buy."
             },
             {
               "shot": "04-field-full-area",
@@ -901,11 +902,11 @@
           "mapCredit": "Map data ©2026 Google",
           "keep": "credit",
           "name": "Acquisition Mode",
-          "title": "One seller at a time",
+          "title": "One owner at a time",
           "alt": "Acquisition Mode: a queue of owners on the left, one owner's card and a map of sold comps in the middle, the next step on the right.",
           "beats": [
             {
-              "text": "Acquisition Mode is a full-screen desk for price talks with owners you already spoke to."
+              "text": "Acquisition Mode is a full-screen desk for price talks with owners you already spoke with."
             },
             {
               "box": "ownerCard",
@@ -994,7 +995,8 @@
               "box": "step4",
               "pad": 34,
               "phonePad": 5,
-              "title": "A deadline for the buyer",
+              "label": "The next step",
+              "title": "Find a buyer in time",
               "text": "The next step carries its own deadline: find a buyer before the last day to cancel."
             }
           ]
@@ -1202,7 +1204,7 @@
           "alt": "The Comps screen: counts of sold homes, a chart of sales by month and a table with one row for each ZIP.",
           "beats": [
             {
-              "text": "Comps are sold homes. This screen holds the ones behind every estimated value, ZIP by ZIP."
+              "text": "Comps are sold homes. You upload them, and they stand behind every estimated value, ZIP by ZIP."
             },
             {
               "shot": "05-comps-44125",
@@ -1252,7 +1254,7 @@
           "alt": "The Open a new city screen: a box with the city typed in, the button Open this city, seven steps with their sources, and a card for the result.",
           "beats": [
             {
-              "text": "Pick a US metro area from HUD's list and press one button. Nobody types a number."
+              "text": "Pick a U.S. metro area from HUD's list and press one button. The app does the rest."
             },
             {
               "shot": "07-newcity-midrun",
@@ -1264,7 +1266,7 @@
               "label": "The sources",
               "title": "Each step names its source",
               "alt": "The same screen during a real run: three steps done, the fourth working, three waiting, each with its source beside it.",
-              "text": "The app pulls rents from HUD, area numbers from the U.S. Census and home values from Zillow."
+              "text": "Rent limits come from HUD, area figures from the U.S. Census Bureau, home values from Zillow Research."
             }
           ]
         },
@@ -1302,7 +1304,7 @@
           "title": "Every number names its source",
           "address": "ogdeals.company/admin/market",
           "mapCredit": false,
-          "alt": "A close view of the ZIP panel: twelve rent numbers and six home value numbers, each with its source (U.S. Census, HUD or Zillow) and the month of its data.",
+          "alt": "A close view of the ZIP panel: twelve rent numbers and six home value numbers, each with its source (U.S. Census Bureau, HUD or Zillow Research) and the month of its data.",
           "beats": [
             {
               "name": "Market Map",
@@ -1315,7 +1317,7 @@
               "name": "Market Map",
               "label": "How it updates",
               "title": "Checked again every 30 days",
-              "text": "Nobody types these numbers in. The app goes back to HUD, the Census and Zillow by itself."
+              "text": "The app checks each source about every 30 days. HUD and the Census Bureau publish yearly, Zillow monthly."
             }
           ]
         }
@@ -1366,7 +1368,7 @@
               "phoneBox": "tasksPhone",
               "phonePad": 0,
               "title": "Overdue tasks come first",
-              "text": "Each task has an owner and a due date. Overdue tasks come first."
+              "text": "Each task has one person in charge and a due date."
             }
           ]
         },
@@ -1395,7 +1397,7 @@
           "id": "integrations",
           "shot": "11-integrations",
           "name": "Integrations",
-          "title": "Your services, connected",
+          "title": "Connect your services",
           "address": "ogdeals.company/admin/integrations",
           "keep": "mapsCard",
           "alt": "The Integrations screen: cards for Google Maps, Claude API, sold homes data and email, each with its status.",

@@ -10,6 +10,7 @@ tools/manifests/_tours.json        numbers and deep links of every built tour, f
 tools/encode-shots.mjs             capture masters (PNG + .json) -> os/shots/<tour>/*.avif|jpg
 tools/build-tours.mjs              manifest + index -> os/tour_<tour>.html (tour inlined);  --check validates a manifest
 tools/tour-lib.mjs                 shared: reads manifests and capture .json files, resolves boxes, finds problems
+tools/copy.mjs                     the notices that tours and pages share, written once (sample data, AI photos, figures)
 tools/check/                       local checks: frame strips, sharpness proof, input tests, step walks, smoothness scan
 tools/build-pages.mjs              writes os/index.html and os/reps.html (the main page and the rep page are GENERATED: never edit them by hand)
 tools/site-map.json + encode-site.mjs   screen pictures of the main page: slots -> os/assets/img/site/screens/
@@ -200,9 +201,9 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
           "beats": [ { "text": "This screen shows AI photos inside the app, so its tag says so." } ]
         },
         {
-          "id": "phone-view", "shot": "30-portal-phone", "frame": "phone", "address": "ogdeals.company/invest",
+          "id": "phone-view", "shot": "30-portal-phone", "frame": "phone", "address": "ogdeals.company/invest/open",
           "name": "On a phone", "title": "The same deal on a phone",
-          "alt": "The investor page on a phone.",
+          "alt": "An open deal page on a phone.",
           "beats": [
             { "text": "A 390 px wide capture sits in a quiet phone frame." },
             { "box": "price", "text": "The camera pushes in on a phone picture the same way." }
@@ -610,3 +611,26 @@ cancelled animation then counts as done.
 backward, and fails if a step never comes to rest. Keep it in the list of checks after any change to the player's
 timing.
 
+
+## 22 Dec 2026, later: shared notices, the notes window, the Investor tour
+
+**One text, one place.** `tools/copy.mjs` holds the notices that more than one page prints: what "SAMPLE DATA" means,
+what "AI IMAGE" means, and where the market figures come from. `build-tours.mjs` and `build-pages.mjs` both read them.
+Change a notice there and rebuild the tours, then the pages.
+
+**"Sources and notes" in a tour.** The opening card and the closing card each carry a small link. It opens a window
+with the three notices. The tour does not move while it is open; Escape, its button and a click beside it close it,
+and the focus goes back to the link. `node tools/check/tour-notes.cjs <tour>` opens it at six window sizes and checks
+that the step number stays, that it closes all three ways and that Next still works after.
+
+**The Investor tour opens inside the portal.** The owner's rule of 22.12: the app's old public investor page
+(`ogdeals.company/invest`) is never shown on this site. The tour starts with My Deals and My Buy Box, and its last
+button leads to an invitation, not to that page. Do not bring a picture of that page back.
+
+**The reservation fee and the cancel window are sample settings.** The private copy runs with a $20 reservation fee
+and 10 days to cancel after paying, the owner's figures of 22.12. A caption that names them must match the picture
+beside it: take the pictures again if the setting changes.
+
+**Phones show a small part of a wide screen.** A close-up on a phone is about 407 x 254 picture px (see "Phones").
+For a wide panel, give a `phoneBox` (tours) or a `phone` slot and camera box (pages) that holds whole lines. Where a
+panel's lines are wider than that, they are cut at the right: the true fix is a phone-wide capture of that screen.
