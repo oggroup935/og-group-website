@@ -549,11 +549,14 @@ fieldset.field{border:0;padding:0;min-width:0}
 @media (min-width:800px) and (max-height:680px){
   .hero:not(.hero--reps) .rule{opacity:0}
 }
-/* STACKED: a phone, a narrow window, a tablet held upright, a square or tall window, a phone on its side. The photo is the
+/* STACKED: a phone, a narrow window, a tablet held upright, a square or tall window, a low window. The photo is the
    top band with the whole house in it, and the words stand under it. Side by side, the house would lose its right side or
    stand behind the words. Two rows: the words take the height they need, the photo takes the rest of the first screen and
-   never less than --band-min, which is what the whole house needs between the header and its tag. */
+   never less than --band-min, which is what the whole house needs between the header and its tag.
+   A phone held the wide way is left out (the inner "not all and ..." of this block and of the three stacked blocks after
+   it): it has a first screen of its own, see "a phone held the wide way" below. */
 @media (max-width:799px),(max-aspect-ratio:6/5),(max-width:959px) and (max-aspect-ratio:13/10),(max-width:1000px) and (max-height:520px){
+@media not all and (min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4){
   .hero:not(.hero--reps){--band-min:calc(124px + 35.2vw);grid-template-rows:minmax(var(--band-min),1fr) auto}
   .hero:not(.hero--reps) .hero-photo,
   .hero:not(.hero--reps) .hero-scrim{position:relative;inset:auto;grid-area:1/1;height:auto;min-height:0}
@@ -568,10 +571,11 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero:not(.hero--reps) .lead{max-width:31em}
   /* the picture's tag is its caption here: on the lower left of the band, under the house */
   .hero:not(.hero--reps) .tag--in{position:absolute;left:var(--page-pad);right:auto;top:auto;bottom:calc(100% + var(--s-4));margin:0}
-}
-/* rep page hero, STACKED in the same windows (without the phone on its side): the desk photo is the top band, its tag is
-   its caption, and the words stand under it */
+}}
+/* rep page hero, STACKED in the same windows: the desk photo is the top band, its tag is its caption, and the words
+   stand under it */
 @media (max-width:799px),(max-aspect-ratio:6/5),(max-width:959px) and (max-aspect-ratio:13/10){
+@media not all and (min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4){
   .hero--reps{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(250px,42svh,560px) auto}
   .hero--reps .hero-photo,
   .hero--reps .hero-scrim{position:relative;inset:auto;grid-area:1/1;height:auto;min-height:0}
@@ -579,7 +583,7 @@ fieldset.field{border:0;padding:0;min-width:0}
   .hero--reps .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.74) 0,rgba(8,13,23,.10) 110px,rgba(8,13,23,0) 170px,rgba(12,19,32,0) 80%,rgba(12,19,32,.88) 95%,#0C1320 100%)}
   .hero--reps .wrap{grid-area:2/1;width:100%;height:auto;margin-inline:0;justify-self:center;justify-content:flex-start;padding-top:var(--s-4);padding-bottom:var(--s-7)}
   .hero--reps .tag--in{position:relative;inset:auto;grid-area:1/1;align-self:end;justify-self:start;margin:0 0 var(--s-4) var(--page-pad)}
-}
+}}
 @media (max-width:640px){
   /* phone, rep page: the label breaks at its dot into two tidy lines */
   .hero--reps .label b{display:block;margin-top:5px}
@@ -635,18 +639,74 @@ fieldset.field{border:0;padding:0;min-width:0}
 .hero--inv .lead{max-width:min(30em,40vw)}
 .hero--inv .cta{margin-top:var(--s-6)}
 @media (max-width:799px),(max-aspect-ratio:6/5),(max-width:959px) and (max-aspect-ratio:13/10){
+@media not all and (min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4){
   /* stacked: the photo band takes the height the words leave, so the first screen ends under the buttons */
   .hero--inv{height:auto;min-height:100svh;grid-template-rows:minmax(clamp(250px,42svh,560px),1fr) auto}
   .hero--inv .hero-photo img{object-position:100% 46%}
   .hero--inv .lead{max-width:31em}
-}
+}}
 /* the photo's tag stands on the left edge of the words, also in windows wider than the page (rep page too) */
 .hero--reps .tag--in{left:max(var(--page-pad),calc(50% - var(--page-max)/2))}
 @media (max-width:799px),(max-aspect-ratio:6/5),(max-width:959px) and (max-aspect-ratio:13/10){
+@media not all and (min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4){
   .hero--reps .tag--in{left:auto}
-}
+}}
 /* a short wide window (a phone on its side): the tag moves to the right, clear of the buttons */
 @media (min-width:800px) and (max-height:520px){.hero--inv .tag--in{left:auto;right:var(--page-pad)}}
+
+/* ---------- a phone held the wide way: the first screen of the three pages
+   A window 641 to 1000px wide, at most 520px tall and at least 7:4 wide to tall (the stacked blocks above leave these
+   windows out). Everything a visitor needs first stands in the first view, side by side: the header, the headline, the
+   first button, and the whole photo subject with its tag.
+   Main page: the photo keeps its whole height, so it is as wide as 16:9 of the hero's height and stands at the right; its
+   left edge fades into the page. The house's left side is then at 103vw - 0.93 x the hero's height, and --col is the room
+   the words have left of it (28px clear). The headline's size follows --col (its longest line is 8.75 x its size) and the
+   window's height (three lines, the lead, and two rows of buttons must fit under the header).
+   Check with: node tools/check/hero-fit.cjs (main page) and node tools/check/land-fit.cjs (all three pages). */
+@media (min-width:641px) and (max-width:1000px) and (max-height:520px) and (min-aspect-ratio:7/4){
+  :root{--nav-h:64px;--peek:0px}
+  .brand-mark{width:54px;height:37px} .brand-name{font-size:15px}
+  .nav .btn{height:36px;padding:0 13px;font-size:13.5px}
+  .signin .opens{top:calc(100% + 4px);font-size:10px;letter-spacing:.1em}
+  .hero{--hh:max(100svh,300px)}
+  .hero .wrap{justify-content:center;padding-top:calc(var(--nav-h) + 6px);padding-bottom:12px}
+  .hero .rule{display:none}
+  .hero .label{margin-top:0}
+  .hero h1{margin-top:8px}
+  .hero .lead{margin-top:8px;font-size:15px}
+  .hero .cta{margin-top:12px;margin-bottom:0;gap:8px}
+  .hero .cta .btn{height:42px;padding:0 14px;font-size:14px}
+  /* the photo's tag: small, in a lower corner clear of the words and of the photo's subject */
+  .hero .tag--in{position:absolute;left:auto;right:var(--page-pad);top:auto;bottom:10px;margin:0;font-size:9px;letter-spacing:.12em}
+  /* main page */
+  .hero:not(.hero--reps){min-height:var(--hh);--col:calc(98vw - .93*var(--hh) - 28px);--rows:clamp(0px,calc((472px - var(--col))*999),50px)}
+  .hero:not(.hero--reps) .hero-photo{left:auto;right:-3%;width:calc(1.7778*var(--hh));
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%);mask-image:linear-gradient(90deg,transparent 0,#000 36%)}
+  .hero:not(.hero--reps) .hero-photo img{object-position:50% 50%}
+  .hero:not(.hero--reps) .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),linear-gradient(0deg,#0C1320 0,rgba(12,19,32,0) 18%)}
+  .hero:not(.hero--reps) .wrap{justify-content:center;padding-top:calc(var(--nav-h) + 6px);padding-bottom:12px}
+  .hero:not(.hero--reps) h1{max-width:none;font-size:clamp(26px,min(calc(var(--col)/9.1),calc((var(--hh) - 196px - var(--rows))/3.09)),44px)}
+  .hero:not(.hero--reps) .lead{margin-top:8px;max-width:var(--col)}
+  .hero:not(.hero--reps) .cta{margin-top:12px;margin-bottom:0;max-width:var(--col)}
+  .hero:not(.hero--reps) .cta--film{flex-direction:row;align-items:center;width:auto;--link-ml:4px;--btn-jc:flex-start}
+  .hero:not(.hero--reps) .cta--film .link{align-self:auto;padding:14px 0}
+  /* the tag stands under the house, its two sentences one under the other: one line would reach the buttons in a wide low window */
+  .hero:not(.hero--reps) .tag--in{position:absolute;align-self:auto;margin:0;bottom:6px;line-height:1.35;text-align:right}
+  .hero:not(.hero--reps) .tag--in .t-ai span{display:block}
+  /* rep page and investor page: the hero is the first screen, whatever its height */
+  .hero--reps{height:var(--hh);min-height:0}
+  .hero--reps .hero-scrim{background:linear-gradient(180deg,rgba(8,13,23,.78) 0,rgba(8,13,23,.46) 64px,rgba(8,13,23,0) 136px),linear-gradient(90deg,rgba(8,13,23,.90) 0,rgba(8,13,23,.66) 32%,rgba(8,13,23,0) 62%),linear-gradient(0deg,#0C1320 0,rgba(12,19,32,.86) 12%,rgba(12,19,32,0) 40%)}
+  .hero--reps h1{font-size:clamp(28px,min(4.6vw,11.5svh),44px)}
+  .hero--inv{--col:calc(47vw - 28px)}
+  .hero--inv .lead{max-width:min(var(--col),20em)}
+  .hero--inv .cta{margin-top:12px;max-width:var(--col)}
+  /* rep page: the label breaks at its dot (its one line would reach the lamp), and the tag stands lower left, on the wall */
+  .hero--reps:not(.hero--inv) .label b{display:block;margin-top:5px}
+  .hero--reps:not(.hero--inv) .label .dot{display:none}
+  .hero--reps:not(.hero--inv) .tag--in{left:var(--page-pad);right:auto}
+  .hero--reps:not(.hero--inv) .wrap{padding-bottom:44px}                                   /* room for the tag under the button */
+  .hero--reps:not(.hero--inv) .hero-photo{right:calc(-12% - max(0px,(780px - 100vw)*.6))}   /* a narrow window: the lamp stands further right, clear of the label */
+}
 /* the six steps (investor page): a numbered row under the photo band */
 .steps{list-style:none;margin:var(--s-8) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s-7)}
 .steps li{border-top:1px solid var(--line-night);padding-top:var(--s-4)}
@@ -658,6 +718,7 @@ fieldset.field{border:0;padding:0;min-width:0}
 @media (max-width:640px){.steps{grid-template-columns:minmax(0,1fr);row-gap:var(--s-6)}}
 /* a map's credit, printed under a frame whose picture cuts the map's own credit line */
 .feat-shot .credit{position:relative;margin-top:10px;text-align:right;font:600 10px/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mist-400)}
+@media (max-width:640px){.feat-shot .credit--wide{display:none}}   /* a frame whose phone capture (pbase) has no map in it */
 /* what it costs: the list, and a photo beside it */
 .costs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--s-7);align-items:center;margin-top:var(--s-8)}
 .costs-text{grid-column:1/span 7}
