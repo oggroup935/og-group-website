@@ -3175,53 +3175,53 @@
    "f": {
     "1280": {
      "avif": [
-      "b36c86ab",
-      167708
+      "24cb31cc",
+      148947
      ],
      "jpg": [
-      "c455bcaf",
-      295701
+      "154c26e3",
+      265042
      ]
     },
     "1600": {
      "avif": [
-      "1637f122",
-      213105
+      "c70679c9",
+      187106
      ]
     },
     "1920": {
      "avif": [
-      "0296ecae",
-      261625
+      "113b4805",
+      228342
      ]
     },
     "2240": {
      "avif": [
-      "0c4a4f3c",
-      306640
+      "c75832c1",
+      274401
      ]
     },
     "2560": {
      "avif": [
-      "47ba212b",
-      360592
+      "cd45a6bf",
+      312906
      ],
      "jpg": [
-      "5a8889ac",
-      774709
+      "1e098d97",
+      685524
      ]
     }
    },
    "boxes": {
     "rental": {
      "x": 16,
-     "y": 2.6,
+     "y": 2.7,
      "w": 352,
      "h": 234
     },
     "sales": {
      "x": 16,
-     "y": 248.6,
+     "y": 248.7,
      "w": 352,
      "h": 126
     },
@@ -5265,18 +5265,18 @@
    "f": {
     "719": {
      "avif": [
-      "88109164",
-      50437
+      "b3273355",
+      44981
      ]
     },
     "1437": {
      "avif": [
-      "08585227",
-      115098
+      "419331c3",
+      99005
      ],
      "jpg": [
-      "3a2e7940",
-      212752
+      "80aaf36c",
+      188293
      ]
     }
    }
@@ -8648,74 +8648,74 @@
    "max": 26
   },
   "08-newcity-zip-sources-1280.avif": {
-   "key": "9dbbb8a5e45c56bc",
-   "file": "08-newcity-zip-sources-1280.b36c86ab.avif",
-   "bytes": 167708,
-   "psnr": 46.92,
-   "max": 17
+   "key": "dd93892479b288bd",
+   "file": "08-newcity-zip-sources-1280.24cb31cc.avif",
+   "bytes": 148947,
+   "psnr": 47.82,
+   "max": 19
   },
   "08-newcity-zip-sources-1280.jpg": {
-   "key": "e777f0dffbe19cd0",
-   "file": "08-newcity-zip-sources-1280.c455bcaf.jpg",
-   "bytes": 295701,
-   "psnr": 44.1,
-   "max": 20
+   "key": "8c69922dc6897fcc",
+   "file": "08-newcity-zip-sources-1280.154c26e3.jpg",
+   "bytes": 265042,
+   "psnr": 44.42,
+   "max": 19
   },
   "08-newcity-zip-sources-1600.avif": {
-   "key": "4e106e57db722276",
-   "file": "08-newcity-zip-sources-1600.1637f122.avif",
-   "bytes": 213105,
-   "psnr": 47.63,
-   "max": 18
+   "key": "2fa8ba9af009c07e",
+   "file": "08-newcity-zip-sources-1600.c70679c9.avif",
+   "bytes": 187106,
+   "psnr": 48.58,
+   "max": 19
   },
   "08-newcity-zip-sources-1920.avif": {
-   "key": "5dba72ee51d06ea8",
-   "file": "08-newcity-zip-sources-1920.0296ecae.avif",
-   "bytes": 261625,
-   "psnr": 48.17,
-   "max": 16
-  },
-  "08-newcity-zip-sources-2240.avif": {
-   "key": "2017ae3d7418782c",
-   "file": "08-newcity-zip-sources-2240.0c4a4f3c.avif",
-   "bytes": 306640,
-   "psnr": 48.57,
-   "max": 21
-  },
-  "08-newcity-zip-sources-2560.avif": {
-   "key": "43336816c9ca4979",
-   "file": "08-newcity-zip-sources-2560.47ba212b.avif",
-   "bytes": 360592,
-   "psnr": 48.88,
+   "key": "bf5395f860b8b45d",
+   "file": "08-newcity-zip-sources-1920.113b4805.avif",
+   "bytes": 228342,
+   "psnr": 49.18,
    "max": 18
   },
+  "08-newcity-zip-sources-2240.avif": {
+   "key": "1768d8ecacdbdf56",
+   "file": "08-newcity-zip-sources-2240.c75832c1.avif",
+   "bytes": 274401,
+   "psnr": 49.19,
+   "max": 17
+  },
+  "08-newcity-zip-sources-2560.avif": {
+   "key": "b0fc0ee7daf21b15",
+   "file": "08-newcity-zip-sources-2560.cd45a6bf.avif",
+   "bytes": 312906,
+   "psnr": 49.61,
+   "max": 17
+  },
   "08-newcity-zip-sources-2560.jpg": {
-   "key": "d61bb0910331984b",
-   "file": "08-newcity-zip-sources-2560.5a8889ac.jpg",
-   "bytes": 774709,
-   "psnr": 46.31,
-   "max": 21
+   "key": "9e72f51c64e13635",
+   "file": "08-newcity-zip-sources-2560.1e098d97.jpg",
+   "bytes": 685524,
+   "psnr": 46.81,
+   "max": 20
   },
   "08-newcity-zip-sources--new-city-sources-2p-1437.avif": {
-   "key": "92ab54d310e050ff",
-   "file": "08-newcity-zip-sources--new-city-sources-2p-1437.08585227.avif",
-   "bytes": 115098,
-   "psnr": 47.43,
-   "max": 16
+   "key": "f344db1be8d20346",
+   "file": "08-newcity-zip-sources--new-city-sources-2p-1437.419331c3.avif",
+   "bytes": 99005,
+   "psnr": 48.29,
+   "max": 17
   },
   "08-newcity-zip-sources--new-city-sources-2p-1437.jpg": {
-   "key": "5a82db1ad878ae01",
-   "file": "08-newcity-zip-sources--new-city-sources-2p-1437.3a2e7940.jpg",
-   "bytes": 212752,
-   "psnr": 44.55,
-   "max": 23
+   "key": "6cfa29da0308a165",
+   "file": "08-newcity-zip-sources--new-city-sources-2p-1437.80aaf36c.jpg",
+   "bytes": 188293,
+   "psnr": 44.88,
+   "max": 20
   },
   "08-newcity-zip-sources--new-city-sources-2p-719.avif": {
-   "key": "b61969445c852de9",
-   "file": "08-newcity-zip-sources--new-city-sources-2p-719.88109164.avif",
-   "bytes": 50437,
-   "psnr": 45.52,
-   "max": 17
+   "key": "b01e8a44a3b5ba10",
+   "file": "08-newcity-zip-sources--new-city-sources-2p-719.b3273355.avif",
+   "bytes": 44981,
+   "psnr": 46.15,
+   "max": 20
   },
   "09-team-1280.avif": {
    "key": "3f9852bcead8032d",
@@ -9152,5 +9152,5 @@
    "max": 14
   }
  },
- "encodedAt": "2026-12-22T01:42:45.874Z"
+ "encodedAt": "2026-12-22T02:08:04.110Z"
 }

@@ -203,6 +203,8 @@ html[data-loading] .t-progress span { animation: t-wait 900ms linear infinite al
 .t-device[data-frame="phone"] .t-tagbox { position: absolute; left: 0; right: 0; bottom: 0; height: var(--phone-bottom); align-items: center; justify-content: center; }
 .t-device[data-frame="phone"] .t-tag { border: 0; padding: 0; font-size: 9px; }
 .t-device[data-frame="phone"] .t-screen { border-radius: calc(var(--phone-radius) - var(--phone-edge)); }
+/* the frame shows only the top of the phone's screen: the picture fades into the frame at its lower edge instead of being cut through a line */
+.t-device[data-crop] .t-screen::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; z-index: 6; background: linear-gradient(to bottom, rgba(17, 26, 43, 0), var(--night-800)); pointer-events: none; }
 
 /* ── cards: intro, chapter, end (text on the left, a 4:5 photo on the right) ── */
 .t-card { position: absolute; inset: 0 var(--tour-rail) 0 0; z-index: 4; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-8); align-items: center; padding: var(--s-7) var(--s-6) var(--s-7) clamp(32px, 7vw, 120px); overflow-y: auto; visibility: hidden; opacity: 0; touch-action: pan-y; }
@@ -273,7 +275,12 @@ html[data-layout="phone"] .t-ctl { padding-top: var(--s-4); }
 html[data-layout="phone"] .t-btn--next { flex: 1; justify-content: space-between; }
 html[data-layout="phone"] .t-under span:last-child:empty { display: none; }
 html[data-layout="phone"] .t-under[data-credit="1"] span:first-child { display: none; }
-html[data-layout="phone"] .t-cap { overflow-y: auto; }
+html[data-layout="phone"] .t-cap { overflow-y: auto; padding-bottom: 0; scrollbar-width: none; }
+html[data-layout="phone"] .t-cap::-webkit-scrollbar { display: none; }
+html[data-layout="phone"] .t-count { flex: none; }
+html[data-layout="phone"] .t-chapter { flex: 0 1 auto; min-width: 0; }
+/* the buttons never leave the window: when the words are taller than their place (a very small phone), they scroll under the buttons */
+html[data-layout="phone"] .t-ctl { position: sticky; bottom: 0; z-index: 1; padding-bottom: var(--s-3); background: linear-gradient(to bottom, transparent, var(--tour-bg) 14px); }
 html[data-layout="phone"] .t-rail { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 34px; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 var(--page-pad); }
 html[data-layout="phone"] .t-rail__ch, html[data-layout="phone"] .t-rail__list { flex-direction: row; align-items: center; }
 html[data-layout="phone"] .t-rail__dot { width: 16px; height: 34px; margin: 0; }
@@ -291,3 +298,48 @@ html[data-layout="phone"] .t-card__title { font-size: clamp(30px, 8.6vw, 40px); 
 html[data-layout="phone"] .t-card__row { margin-top: var(--s-6); }
 html[data-layout="phone"] .t-card__row .t-btn { flex: 1 1 100%; justify-content: space-between; }
 html[data-layout="phone"] .t-others { margin-top: var(--s-6); }
+
+
+/* ── short windows (set by the player as [data-tight] when the words would not fit; see measure() in tour.js) ── */
+/* one column, a short phone window (a small iPhone with the browser's bars showing): the picture keeps its width, the words close up */
+html[data-layout="phone"][data-tight="1"] { --tour-top: 48px; }
+html[data-layout="phone"][data-tight="1"] .t-main { padding-bottom: 28px; }
+html[data-layout="phone"][data-tight="1"] .t-rail { height: 28px; }
+html[data-layout="phone"][data-tight="1"] .t-rail__dot { height: 28px; }
+html[data-layout="phone"][data-tight="1"] .t-card { inset: 0 0 28px 0; }
+html[data-layout="phone"][data-tight="1"] .t-cap { padding-top: 10px; }
+html[data-layout="phone"][data-tight="1"] .t-rule, html[data-layout="phone"][data-tight="1"] .t-beat { margin-top: var(--s-2); }
+html[data-layout="phone"][data-tight="1"] .t-title { margin-top: 6px; font-size: 21px; }
+html[data-layout="phone"][data-tight="1"] .t-text { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+html[data-layout="phone"][data-tight="1"] .t-beats { margin-top: 10px; }
+html[data-layout="phone"][data-tight="1"] .t-ctl { padding-top: 10px; padding-bottom: var(--s-2); }
+html[data-layout="phone"][data-tight="1"] .t-btn { height: 44px; }
+html[data-layout="phone"][data-tight="1"] .t-btn--prev { width: 44px; }
+html[data-layout="phone"][data-tight="1"] .t-card { gap: var(--s-4); padding-top: var(--s-4); }
+html[data-layout="phone"][data-tight="1"] .t-card .t-label { margin-top: var(--s-4); }
+html[data-layout="phone"][data-tight="1"] .t-card__title { margin-top: var(--s-2); font-size: 28px; }
+html[data-layout="phone"][data-tight="1"] .t-card__lead { margin-top: var(--s-3); font-size: 15.5px; line-height: 1.45; }
+html[data-layout="phone"][data-tight="1"] .t-card__row { margin-top: var(--s-5); }
+html[data-layout="phone"][data-tight="1"] .t-card__row .t-btn { height: 46px; }
+/* two columns, a short laptop window: the hint goes and the gaps close a little */
+html[data-layout="desktop"][data-tight] .t-hint { display: none; }
+html[data-layout="desktop"][data-tight] .t-cap { padding-top: var(--s-6); padding-bottom: var(--s-5); }
+html[data-layout="desktop"][data-tight] .t-rule, html[data-layout="desktop"][data-tight] .t-beats { margin-top: var(--s-5); }
+/* two columns, a very short window (a phone on its side): small type, one line for the count and the chapter, the buttons held in view */
+html[data-layout="desktop"][data-tight="2"] { --tour-top: 48px; --tour-pad: 12px; --tour-side: clamp(236px, 36vw, 300px); --frame-bar-h: 30px; --tour-under-h: 16px; }
+html[data-layout="desktop"][data-tight="2"] .t-top { gap: var(--s-4); padding: 0 var(--s-4) 0 var(--s-5); }
+html[data-layout="desktop"][data-tight="2"] .t-brand__mark { width: 47px; height: 32px; }
+html[data-layout="desktop"][data-tight="2"] .t-brand__name { font-size: 15px; }
+html[data-layout="desktop"][data-tight="2"] .t-name { display: none; }
+html[data-layout="desktop"][data-tight="2"] .t-cap { padding: var(--s-4) var(--s-4) 0 var(--s-5); overflow-y: auto; scrollbar-width: none; }
+html[data-layout="desktop"][data-tight="2"] .t-cap::-webkit-scrollbar { display: none; }
+html[data-layout="desktop"][data-tight="2"] .t-cap__top { display: flex; align-items: baseline; gap: var(--s-3); }
+html[data-layout="desktop"][data-tight="2"] .t-count { flex: none; }
+html[data-layout="desktop"][data-tight="2"] .t-chapter { flex: 0 1 auto; min-width: 0; margin-top: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-layout="desktop"][data-tight="2"] .t-rule, html[data-layout="desktop"][data-tight="2"] .t-beat { margin-top: var(--s-2); }
+html[data-layout="desktop"][data-tight="2"] .t-title { margin-top: 6px; font-size: 20px; }
+html[data-layout="desktop"][data-tight="2"] .t-text { margin-top: 6px; font-size: 14.5px; line-height: 1.45; }
+html[data-layout="desktop"][data-tight="2"] .t-beats { margin-top: 10px; }
+html[data-layout="desktop"][data-tight="2"] .t-ctl { position: sticky; bottom: 0; z-index: 1; padding-top: 10px; padding-bottom: var(--s-3); background: linear-gradient(to bottom, transparent, var(--tour-bg) 14px); }
+html[data-layout="desktop"][data-tight="2"] .t-btn { height: 40px; padding: 0 18px; }
+html[data-layout="desktop"][data-tight="2"] .t-btn--prev { width: 40px; padding: 0; }

@@ -44,14 +44,30 @@ addEventListener('pagereveal',function(e){var done=function(){var s=d.getElement
 if(e.viewTransition)e.viewTransition.finished.then(done,done);else done();});})();
 </script>`;
 
-const head = ({ title, desc, expect, preloads }) => `<!doctype html>
+/* The card a chat app or a social site shows for a pasted link. The picture's address must be a full one, on the live host.
+   The AI tag is drawn into the picture itself (place-photos gets it that way), because no page text travels with it. */
+const LIVE = "https://os.oggroupholdingsllc.com";
+const SHARE = fs.existsSync(path.join(REPO, "os/assets/img/site/photos/share-1200.jpg")) ? `${LIVE}${P}share-1200.jpg?v=${hash("os/assets/img/site/photos/share-1200.jpg")}` : "";
+const shareTags = ({ title, desc, url }) => SHARE ? `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OG OS">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${LIVE}${url}">
+<meta property="og:image" content="${SHARE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small white house at dusk with its porch light on. AI-generated image, not a real property.">
+<meta name="twitter:card" content="summary_large_image">` : "";
+
+const head = ({ title, desc, expect, preloads, url }) => `<!doctype html>
 <html lang="en" data-photos="${PHOTOS}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex">${shareTags({ title, desc, url })}
 <meta name="theme-color" content="#0C1320">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -126,7 +142,9 @@ const chapter = ({ id, flip, label, h3, body, cam, base, detail, phone, chip, ad
 const layer = (name, alt, on) => `<div class="layer${on ? " on" : ""}"${on ? "" : ' aria-hidden="true"'}><picture>${sources(S, `field-${name}-phone`, [700, 1050], "90vw", 'media="(max-width:640px)" width="554" height="590" ')}${sources(S, `field-${name}`, FEAT_W, FEAT_SIZES)}<img src="${S}field-${name}-1280.webp?v=${PV}" alt="${alt}" width="1280" height="736" loading="lazy"></picture></div>`;
 
 /* =====================================================================  MAIN PAGE  */
-const heroW = [1440, 1920, 2880], heroPW = [780, 1170];
+const heroW = [1440, 1920, 2880];
+// phones show the same 16:9 hero in a band that is 38% of the screen high (290px at least): the photo is 1.78 x that wide
+const PHONE_HERO_SIZES = "max(516px, 68vh)";
 /* hero-3840 is optional: named only when tools/place-photos.mjs has written it (it adds or drops the entry in the page by itself too) */
 const has3840 = ["avif", "webp"].every((f) => fs.existsSync(path.join(REPO, `os/assets/img/site/photos/hero-3840.${f}`)));
 const mainHeroW = has3840 ? [...heroW, 3840] : heroW;
@@ -134,8 +152,9 @@ const index = `${head({
   title: "OG OS · One app to run your wholesale business",
   desc: "OG OS is one app for a wholesale real estate business: leads, calls, deals and buyers in one place. Take the three tours.",
   expect: "tours",
-  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero", mainHeroW, "avif")}" imagesizes="max(100vw, 177.78vh)" media="(min-width:641px)" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero-phone", heroPW, "avif")}" imagesizes="100vw" media="(max-width:640px)" fetchpriority="high">`,
+  url: "/",
+  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero", mainHeroW, "avif")}" imagesizes="max(108vw, 177.78vh)" media="(min-width:641px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero", mainHeroW, "avif")}" imagesizes="${PHONE_HERO_SIZES}" media="(max-width:640px)" fetchpriority="high">`,
 })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -153,7 +172,7 @@ ${nav(true)}
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-photo e"><picture>${sources(P, "hero-phone", heroPW, "100vw", 'media="(max-width:640px)" width="1170" height="1463" ')}${sources(P, "hero", mainHeroW, "max(100vw, 177.78vh)")}<img src="${P}hero-1920.webp?v=${QV}" alt="AI-generated image: a small house at dusk with warm light in its windows" width="2880" height="1620" fetchpriority="high"></picture></div>
+    <div class="hero-photo e"><picture>${sources(P, "hero", mainHeroW, PHONE_HERO_SIZES, 'media="(max-width:640px)" ')}${sources(P, "hero", mainHeroW, "max(108vw, 177.78vh)")}<img src="${P}hero-1920.webp?v=${QV}" alt="AI-generated image: a small house at dusk with warm light in its windows" width="2880" height="1620" fetchpriority="high"></picture></div>
     <div class="hero-scrim"></div>
     <div class="wrap">
       <span class="rule e"></span>
@@ -164,8 +183,8 @@ ${nav(true)}
         <a class="btn btn--gold e" href="#tours">See the three tours ${ARROW}</a>
         <a class="btn btn--ghost e" href="#join">How to join</a>
       </div>
+      <span class="tag tag--in e"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
     </div>
-    <span class="tag tag--in e"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
   </section>
 
   <!-- THE LIT WINDOW: the real app, right under the fold. Picture slots: window, window-phone (tools/site-map.json) -->
@@ -363,7 +382,8 @@ const reps = `${head({
   title: "Become an OG sales rep · OG OS",
   desc: "Call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes. No income is promised.",
   expect: "work",
-  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "reps-hero", heroW, "avif")}" imagesizes="max(100vw, 125vh)" fetchpriority="high">`,
+  url: "/reps",
+  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "reps-hero", heroW, "avif")}" imagesizes="max(112vw, 125vh)" fetchpriority="high">`,
 })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -373,15 +393,15 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
 <main id="main">
   <!-- HERO. Photo slot reps-hero. The rep form mode is data-rep-form on this section's parent: see #apply. -->
   <section class="hero hero--reps rv" id="top">
-    <div class="hero-photo r-fade"><picture>${sources(P, "reps-hero", heroW, "max(100vw, 125vh)")}<img src="${P}reps-hero-1920.webp?v=${QV}" alt="AI-generated image: a small home office corner at dusk with a lamp on and a headset on a notepad" width="2880" height="1620" fetchpriority="high"></picture></div>
+    <div class="hero-photo r-fade"><picture>${sources(P, "reps-hero", heroW, "max(112vw, 125vh)")}<img src="${P}reps-hero-1920.webp?v=${QV}" alt="AI-generated image: a small home office corner at dusk with a lamp on and a headset on a notepad" width="2880" height="1620" fetchpriority="high"></picture></div>
     <div class="hero-scrim"></div>
     <div class="wrap">
       <span class="rule r-draw"></span>
-      <p class="label r-rise" style="--i:1">For OG Group <b>· not part of the software offer</b></p>
+      <p class="label r-rise" style="--i:1">For OG Group <b><i class="dot">· </i>not part of the software offer</b></p>
       <h1 class="d-xl"><span class="line" style="--i:2"><span>Become an</span></span><span class="line" style="--i:3"><span>OG sales rep</span></span></h1>
       <div class="cta r-rise" style="--i:5"><a class="btn btn--ghost" href="#apply">Go to the form</a></div>
     </div>
-    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai">AI-generated image. Not a real property.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
+    <span class="tag tag--in r-fade" style="--i:6"><span class="t-ai">AI-generated image. Not a real place.</span><span class="t-tmp">Temp photo. Final: AI image.</span></span>
   </section>
 
   <!-- THE PLAIN WORDS (council/05, section 4, word for word, in three short paragraphs) -->

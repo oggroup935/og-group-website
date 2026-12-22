@@ -1229,59 +1229,59 @@
    "f": {
     "1280": {
      "avif": [
-      "acf92ae4",
-      150809
+      "44802ec5",
+      159379
      ],
      "jpg": [
-      "251e4446",
-      242333
+      "1551e4bb",
+      256374
      ]
     },
     "1600": {
      "avif": [
-      "43acbcf1",
-      205484
+      "d035b5cc",
+      218486
      ]
     },
     "1920": {
      "avif": [
-      "9b4cd892",
-      267969
+      "379267b2",
+      285358
      ]
     },
     "2240": {
      "avif": [
-      "624a1ab5",
-      323919
+      "03a7aef3",
+      341156
      ]
     },
     "2560": {
      "avif": [
-      "2f75cc64",
-      379263
+      "47f8ca12",
+      397888
      ],
      "jpg": [
-      "45eafbee",
-      673714
+      "fecf5e9b",
+      696556
      ]
     }
    },
    "boxes": {
     "modes": {
      "x": 298.3,
-     "y": 251.8,
+     "y": 121.8,
      "w": 51,
      "h": 23.8
     },
     "controls": {
      "x": 164,
-     "y": 202,
+     "y": 72,
      "w": 360,
      "h": 102
     },
     "controlsPhone": {
      "x": 164,
-     "y": 202,
+     "y": 72,
      "w": 360,
      "h": 194
     }
@@ -2397,36 +2397,36 @@
   "08-market--market-2d": {
    "x": 0,
    "y": 0,
-   "w": 1142,
-   "h": 714,
+   "w": 841,
+   "h": 526,
    "dpr": 4,
-   "density": 2.2472,
+   "density": 3.0534,
    "widths": [
-    2566,
-    1283
+    2568,
+    1284
    ],
    "f": {
-    "1283": {
+    "1284": {
      "avif": [
-      "7e6a96f3",
-      151198
+      "7200df73",
+      103147
      ]
     },
-    "2566": {
+    "2568": {
      "avif": [
-      "8a71dbd9",
-      362856
+      "a05da4ef",
+      238198
      ],
      "jpg": [
-      "83eb2bc0",
-      660060
+      "cfb741a1",
+      490483
      ]
     }
    }
   },
   "08-market--market-2p": {
    "x": 148,
-   "y": 175,
+   "y": 45,
    "w": 392,
    "h": 248,
    "dpr": 4,
@@ -2438,18 +2438,18 @@
    "f": {
     "726": {
      "avif": [
-      "2be2ad5a",
-      14778
+      "10f1ea08",
+      14734
      ]
     },
     "1452": {
      "avif": [
-      "da5537e4",
-      32816
+      "d17ae005",
+      31939
      ],
      "jpg": [
-      "168e515b",
-      107182
+      "2ad9355f",
+      108798
      ]
     }
    }
@@ -3922,95 +3922,95 @@
    "max": 27
   },
   "08-market-1280.avif": {
-   "key": "7d1cfd95867ebc19",
-   "file": "08-market-1280.acf92ae4.avif",
-   "bytes": 150809,
-   "psnr": 44.99,
-   "max": 26
+   "key": "c6d07ba7f3612028",
+   "file": "08-market-1280.44802ec5.avif",
+   "bytes": 159379,
+   "psnr": 44.89,
+   "max": 22
   },
   "08-market-1280.jpg": {
-   "key": "54147429b4706a71",
-   "file": "08-market-1280.251e4446.jpg",
-   "bytes": 242333,
-   "psnr": 41.74,
-   "max": 33
+   "key": "6b923ac291e7905e",
+   "file": "08-market-1280.1551e4bb.jpg",
+   "bytes": 256374,
+   "psnr": 41.7,
+   "max": 30
   },
   "08-market-1600.avif": {
-   "key": "9f941a404f8d6ac3",
-   "file": "08-market-1600.43acbcf1.avif",
-   "bytes": 205484,
-   "psnr": 45.41,
-   "max": 26
+   "key": "ed2babe0cc4a8521",
+   "file": "08-market-1600.d035b5cc.avif",
+   "bytes": 218486,
+   "psnr": 45.32,
+   "max": 24
   },
   "08-market-1920.avif": {
-   "key": "490bf28e33b1eea7",
-   "file": "08-market-1920.9b4cd892.avif",
-   "bytes": 267969,
-   "psnr": 45.69,
+   "key": "82a3a05c288e7164",
+   "file": "08-market-1920.379267b2.avif",
+   "bytes": 285358,
+   "psnr": 45.68,
    "max": 25
   },
   "08-market-2240.avif": {
-   "key": "f9c039d7282a75f7",
-   "file": "08-market-2240.624a1ab5.avif",
-   "bytes": 323919,
-   "psnr": 46.14,
-   "max": 20
-  },
-  "08-market-2560.avif": {
-   "key": "8f344ffccaa4a977",
-   "file": "08-market-2560.2f75cc64.avif",
-   "bytes": 379263,
-   "psnr": 46.4,
+   "key": "e068c432c199d46a",
+   "file": "08-market-2240.03a7aef3.avif",
+   "bytes": 341156,
+   "psnr": 46.11,
    "max": 21
   },
-  "08-market-2560.jpg": {
-   "key": "6ee7df993b2aff0a",
-   "file": "08-market-2560.45eafbee.jpg",
-   "bytes": 673714,
-   "psnr": 44.73,
-   "max": 30
-  },
-  "08-market--market-2d-2566.avif": {
-   "key": "bafd1016373e3220",
-   "file": "08-market--market-2d-2566.8a71dbd9.avif",
-   "bytes": 362856,
-   "psnr": 46.84,
+  "08-market-2560.avif": {
+   "key": "0dfb866e86b60832",
+   "file": "08-market-2560.47f8ca12.avif",
+   "bytes": 397888,
+   "psnr": 46.48,
    "max": 22
   },
-  "08-market--market-2d-2566.jpg": {
-   "key": "6b9ab8616b48ba5a",
-   "file": "08-market--market-2d-2566.83eb2bc0.jpg",
-   "bytes": 660060,
-   "psnr": 45.14,
+  "08-market-2560.jpg": {
+   "key": "ff421bfe62524a54",
+   "file": "08-market-2560.fecf5e9b.jpg",
+   "bytes": 696556,
+   "psnr": 44.83,
+   "max": 32
+  },
+  "08-market--market-2d-2568.avif": {
+   "key": "ef27738b8381abdc",
+   "file": "08-market--market-2d-2568.a05da4ef.avif",
+   "bytes": 238198,
+   "psnr": 47.75,
+   "max": 25
+  },
+  "08-market--market-2d-2568.jpg": {
+   "key": "4420e0f8eef32d66",
+   "file": "08-market--market-2d-2568.cfb741a1.jpg",
+   "bytes": 490483,
+   "psnr": 46.68,
    "max": 35
   },
-  "08-market--market-2d-1283.avif": {
-   "key": "3ce8c33de855eaa5",
-   "file": "08-market--market-2d-1283.7e6a96f3.avif",
-   "bytes": 151198,
-   "psnr": 45.06,
-   "max": 22
+  "08-market--market-2d-1284.avif": {
+   "key": "6bc599901cdf3457",
+   "file": "08-market--market-2d-1284.7200df73.avif",
+   "bytes": 103147,
+   "psnr": 46,
+   "max": 19
   },
   "08-market--market-2p-1452.avif": {
-   "key": "bba5f6cf44e40670",
-   "file": "08-market--market-2p-1452.da5537e4.avif",
-   "bytes": 32816,
-   "psnr": 49.34,
-   "max": 17
+   "key": "450c2f34e6e1f80d",
+   "file": "08-market--market-2p-1452.d17ae005.avif",
+   "bytes": 31939,
+   "psnr": 49.43,
+   "max": 16
   },
   "08-market--market-2p-1452.jpg": {
-   "key": "8dbd3aa2addae79c",
-   "file": "08-market--market-2p-1452.168e515b.jpg",
-   "bytes": 107182,
-   "psnr": 46.98,
-   "max": 34
+   "key": "54f74b6457efded3",
+   "file": "08-market--market-2p-1452.2ad9355f.jpg",
+   "bytes": 108798,
+   "psnr": 46.94,
+   "max": 32
   },
   "08-market--market-2p-726.avif": {
-   "key": "073c0b11cb9d32bd",
-   "file": "08-market--market-2p-726.2be2ad5a.avif",
-   "bytes": 14778,
-   "psnr": 48.33,
-   "max": 14
+   "key": "2fe8841c5a39daf6",
+   "file": "08-market--market-2p-726.10f1ea08.avif",
+   "bytes": 14734,
+   "psnr": 48.45,
+   "max": 19
   },
   "08-brief-1280.avif": {
    "key": "412e321a20160cf7",
@@ -4482,5 +4482,5 @@
    "max": 20
   }
  },
- "encodedAt": "2026-12-22T01:19:35.180Z"
+ "encodedAt": "2026-12-22T02:09:15.857Z"
 }

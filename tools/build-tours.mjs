@@ -74,14 +74,28 @@ function build(tour, capArg) {
   for (const [, , id] of FONTS) if (!fs.existsSync(path.join(ROOT, "os/assets/fonts", id + ".woff2"))) console.log(`  warning: font file os/assets/fonts/${id}.woff2 is missing`);
   const outline = R.scenes.map((sc) => `<li><strong>${esc(sc.name ? sc.name + ": " : "")}${esc(sc.title)}.</strong> ${sc.beats.map((b) => esc(b.text)).join(" ")}</li>`).join("");
   const arrow = `<svg class="t-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4"/></svg>`;
+  const desc = m.description || (m.intro && m.intro.text) || name;
+  /* the card a chat app shows for a pasted link: the main page's share picture (the AI tag is drawn into it), full address on the live host */
+  const sharePic = path.join(ROOT, "os/assets/img/site/photos/share-1200.jpg");
+  const share = fs.existsSync(sharePic) ? `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OG OS">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="https://os.oggroupholdingsllc.com/tour_${esc(tour)}">
+<meta property="og:image" content="https://os.oggroupholdingsllc.com/os/assets/img/site/photos/share-1200.jpg?v=${hash(fs.readFileSync(sharePic))}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A small white house at dusk with its porch light on. AI-generated image, not a real property.">
+<meta name="twitter:card" content="summary_large_image">` : "";
   const html = `<!doctype html>
 <html lang="en" data-tour="${esc(tour)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(m.description || (m.intro && m.intro.text) || name)}">
-<meta name="robots" content="noindex">
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex">${share}
 <meta name="theme-color" content="#0C1320">
 <link rel="icon" href="/favicon.ico">
 ${PRELOAD.map((id) => `<link rel="preload" href="/os/assets/fonts/${id}.woff2" as="font" type="font/woff2" crossorigin>`).join("\n")}

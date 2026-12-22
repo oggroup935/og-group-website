@@ -407,6 +407,7 @@ node tools/check/tour-shot.cjs --url http://localhost:4480/os/tour_admin.html --
 node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html --out /tmp/smooth [--mobile]     # every step change at quarter speed, a frame per 100 ms; flags jumps
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
+node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
 ```
 
 ## What was measured in round 2
@@ -528,3 +529,27 @@ What changed in the player in round 3: a lit window no longer goes dark for one 
 the fading window rides with the camera; the card photo fades in; a two-line label when a step name is long
 (`fitLabel`, class `is-two`); the address pill is never blank.
 
+## The first screen (22 Dec 2026): the photo's subject and the words never share a spot
+
+The hero photo has a subject on its right half (the house; on the rep page the lamp and the window). Rules in
+`os/assets/css/site.css`, block "main hero":
+
+- **Side by side** (words left, subject right) is the base. The photo's box is wider than the hero and runs out on the
+  right (main page 8%, rep page 12%), which moves the subject away from the headline. The headline stops at 78px
+  (rep page 68px): larger, its last line reached the roof on 1536 to 1680 wide screens.
+- **Stacked** (photo band on top, words under it) in a phone, a window narrower than 800px, a window squarer than 6:5,
+  and a phone on its side. Two grid rows: the words take what they need, the photo takes the rest of the first screen
+  and never less than `--band-min`, which is what the whole house needs between the header and its tag.
+- Phones show the same 16:9 photo as desktops (there is no phone cut any more): the whole house must be in view.
+- The photo's tag ("AI-generated image...") is the last child of the text column on the main page. Side by side it
+  closes the column, so it cannot sit on a button in a short window. Stacked it is the picture's caption, on the lower
+  left of the band.
+- In a short window (740px high or less) the steps are tighter and the headline a little smaller, so the first screen
+  still ends on the top edge of the app window.
+
+`node tools/check/hero-fit.cjs` measures all of this on the real page (distance between each piece of text and the
+house's outline, pieces sitting on each other, headline lines, what is below the first screen) and writes one still
+per size. The sizes it still lists are known and accepted: on a tablet on its side the house's right wall runs out of
+the window by 8 to 12%, and in small square windows, small phones and a phone on its side the buttons are below the
+first screen. **A new hero photo needs a new outline**: the constant `HOUSE` at the top of the tool (shares of the
+photo's width and height, traced by eye on a brightened copy).

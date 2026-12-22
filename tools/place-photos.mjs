@@ -5,7 +5,7 @@
  *   node tools/place-photos.mjs <folder> [--final] [--force]
  *
  * <folder> holds one picture per slot, named by the slot id of council/01-art-direction.md section 14:
- *   hero.png  hero-phone.png  spread-main.png  spread-detail.png  spread-wide.png  join-owner.png  join-investor.png  join-rep.png
+ *   hero.png  spread-main.png  spread-detail.png  spread-wide.png  join-owner.png  join-investor.png  join-rep.png
  *   reps-hero.png  intro-admin.png ... end-card.png  share.png            (.png, .jpg, .jpeg or .webp)
  * Optional <folder>/_crop.json: { "<slot>": { "focus": [0.7, 0.45] } }  where to keep the picture when its shape is not the
  * slot's shape (fractions of width and height; default the middle). A picture that already has the slot's shape is not cropped.
@@ -35,7 +35,7 @@ sharp.cache(false);
 const R = { wide: [16, 9], plate: [16, 10], tall: [4, 5] };
 export const SLOTS = {
   "hero": { ratio: R.wide, widths: [1440, 1920, 2880], optional: [3840] },   // optional: written only when the source is that wide; the page names it only when it exists
-  "hero-phone": { ratio: R.tall, widths: [780, 1170] },
+  // phones show the same 16:9 hero in a band on top of the first screen (no own phone cut since 22 Dec 2026: the whole house must be in view)
   "spread-main": { ratio: R.plate, widths: [860, 1280, 1720] },
   "spread-detail": { ratio: R.tall, widths: [420, 840, 1260] },
   "spread-wide": { ratio: R.wide, widths: [640, 1280, 1920] },

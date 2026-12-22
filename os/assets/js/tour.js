@@ -134,40 +134,93 @@
   function sceneStep(si) { for (var i = 0; i < steps.length; i++) if (steps[i].type === 'beat' && steps[i].scene === si) return i; return 0; }
 
   /* ── layout: the screen size is chosen here so pictures land on whole device pixels ── */
-  var L = { mode: 'desktop', dpr: 1, frames: {}, stamp: 0 };
+  var L = { mode: 'desktop', dpr: 1, frames: {}, stamp: 0, tight: 0 };
+  var SHRINK = 0.78;                   // one column, short window: the picture gives up at most this much width before the words scroll
   var QUANT = [1280, 1120, 960, 800, 640, 480];
   function quant(aw, ah) {
     for (var i = 0; i < QUANT.length; i++) if (QUANT[i] <= aw && QUANT[i] / 1.6 <= ah) return QUANT[i];
     return Math.max(200, Math.floor(Math.min(aw, ah * 1.6)));
   }
-  function measure() {
-    L.dpr = window.devicePixelRatio || 1;
-    if (!L.stamp) readTokens();
-    var mode = window.innerWidth < T.bp ? 'phone' : 'desktop';
-    if (mode !== L.mode || !L.stamp) { L.mode = mode; root.setAttribute('data-layout', mode); if (mode === 'phone') els.stage.style.height = '200px'; else els.stage.style.height = ''; }
+  /* one column (the picture above the words) or two (the words beside it). A narrow window is one column and so is an upright
+     tablet; a window too short to stack them (a phone on its side) is two. */
+  function layoutMode() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (h < 500 && w > h * 1.3) return 'desktop';
+    if (w < T.bp) return 'phone';
+    return w < 1100 && h > w * 1.15 ? 'phone' : 'desktop';
+  }
+  /* the tighter sets of sizes for short windows live in tour.css under [data-tight]; the tokens are read again after a change */
+  function setTight(t) {
+    if (L.tight === t) return;
+    L.tight = t;
+    if (t) root.setAttribute('data-tight', String(t)); else root.removeAttribute('data-tight');
     readTokens();
-    var cs = getComputedStyle(els.stage), p = T.px, sw, sh;
+  }
+  /* the tallest block of words in this tour at the column's width (the buttons included), measured on a hidden copy */
+  var needKey = '', needVal = 0, fontsIn = false;
+  function capNeed() {
+    var w = els.cap.getBoundingClientRect().width, key = L.mode + '|' + L.tight + '|' + w + '|' + fontsIn;
+    if (key === needKey) return needVal;
+    var c = els.cap.cloneNode(true), m = {}, max = 0, i, cp;
+    c.removeAttribute('id'); c.removeAttribute('tabindex'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-empty', '0');
+    [].forEach.call(c.querySelectorAll('[id]'), function (e) { m[e.id] = e; e.removeAttribute('id'); });
+    c.style.cssText = 'position:absolute;left:0;top:0;width:' + w + 'px;height:auto;flex:none;overflow:visible;visibility:hidden;pointer-events:none';
+    els.main.appendChild(c);
+    var map = { count: m['t-count'], chapter: m['t-chapter'], label: m['t-kicker'], title: m['t-title'], body: m['t-body'], bars: m['t-beats'] };
+    for (i = 0; i < steps.length; i++) {
+      if (!(cp = capOf(steps[i]))) continue;
+      CAP_KEYS.forEach(function (k) { setCapText(k, cp, map); });
+      max = Math.max(max, c.offsetHeight);
+    }
+    els.main.removeChild(c);
+    needKey = key; needVal = max;
+    return max;
+  }
+  function geometry(mode, last) {
+    var cs = getComputedStyle(els.stage), p = T.px, sw, sh, H, fits, room = 0;
     var pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
-    var W = els.stage.clientWidth - pl - pr, H;
+    var W = els.stage.clientWidth - pl - pr, need = capNeed();
     if (mode === 'desktop') {
       H = els.stage.clientHeight - pt - pb;
       sw = quant(W, H - p.bT); sh = Math.round(sw / 1.6);
+      fits = need <= els.cap.clientHeight + 1;
     } else {
+      /* what is left for the picture once the tallest words of this tour have their place */
+      room = els.main.clientHeight - parseFloat(getComputedStyle(els.main).paddingBottom) - need - pt - pb;
       sw = Math.max(200, Math.floor(W)); sh = Math.round(sw / 1.6);
+      fits = sh + p.bT <= room + 1;
+      if (!fits && last) { sw = Math.max(Math.ceil(sw * SHRINK), Math.min(sw, Math.floor((room - p.bT) * 1.6))); sh = Math.round(sw / 1.6); }
       H = sh + p.bT;
     }
+    return { fits: fits, W: W, H: H, sw: sw, sh: sh, room: room, pad: { l: pl, t: pt, r: pr, b: pb } };
+  }
+  function measure() {
+    L.dpr = window.devicePixelRatio || 1;
+    if (!L.stamp) readTokens();
+    var mode = layoutMode();
+    if (mode !== L.mode || !L.stamp) { L.mode = mode; root.setAttribute('data-layout', mode); if (mode === 'phone') els.stage.style.height = '200px'; else els.stage.style.height = ''; }
+    readTokens();
+    /* the roomy sizes first; when the words would not fit beside or under the picture, the tighter sets, one after the other */
+    var last = mode === 'desktop' ? 2 : 1, g, t;
+    for (t = 0; t <= last; t++) { setTight(t); g = geometry(mode, t === last); if (g.fits) break; }
+    var p = T.px, W = g.W, H = g.H, sw = g.sw, sh = g.sh;
     L.frames.browser = { sw: sw, sh: sh, dw: sw, dh: sh + p.bT, ox: 0, oy: p.bT };
-    var roomH = mode === 'desktop' ? H : Math.round(window.innerHeight * 0.5);
-    var ph = Math.max(200, Math.min(roomH - p.pT - p.pB, 844)), pw = Math.floor(ph * 390 / 844);
+    /* the phone-shaped frame: beside the words it has the room's height; above them at most half the window, never so tall
+       that the words lose their place, and never shorter than the wide frame */
+    var roomH = mode === 'desktop' ? H : Math.max(sh + p.bT, Math.min(Math.round(window.innerHeight * 0.5), g.room));
+    var ph = Math.max(mode === 'desktop' ? 200 : 140, Math.min(roomH - p.pT - p.pB, 844)), pw = Math.floor(ph * 390 / 844);
     if (mode === 'phone') pw = Math.min(Math.floor(W - 2 * p.pE), Math.max(pw, 250));
+    else if (pw < 180) pw = Math.min(Math.floor(W - 2 * p.pE), 250);   // too narrow to read: it keeps its height and shows the top of the screen at a readable width
     else ph = pw * 844 / 390;
     L.frames.phone = { sw: pw, sh: ph, dw: pw + 2 * p.pE, dh: ph + p.pT + p.pB, ox: p.pE, oy: p.pT };
-    L.W = W; L.H = H; L.pad = { l: pl, t: pt, r: pr, b: pb }; L.stamp++;
+    L.W = W; L.H = H; L.pad = g.pad; L.stamp++;
   }
   function applyFrame(kind) {
     var f = L.frames[kind], d = els.device, H = L.mode === 'desktop' ? L.H : f.dh;
     if (L.mode === 'phone') els.stage.style.height = (L.pad.t + f.dh + L.pad.b) + 'px';
     d.setAttribute('data-frame', kind);
+    /* a phone-shaped frame that shows only the top of the phone's screen: the picture fades out at its lower edge (tour.css) */
+    if (kind === 'phone' && f.sh / f.sw < 2) d.setAttribute('data-crop', '1'); else d.removeAttribute('data-crop');
     d.style.width = f.dw + 'px'; d.style.height = f.dh + 'px';
     var x = L.pad.l + Math.round((L.W - f.dw) / 2), y = L.pad.t + Math.round((H - f.dh) / 2);
     d.style.left = x + 'px'; d.style.top = y + 'px';
@@ -343,19 +396,19 @@
     };
   }
   var CAP_KEYS = ['count', 'chapter', 'label', 'title', 'body', 'bars'], capNow = null;
-  function setCapText(k, c) {
-    var el = capEl[k], i;
+  function setCapText(k, c, map) {
+    var el = (map || capEl)[k], i;
     if (k === 'count') { var p = c.count.split(' / '); el.textContent = ''; el.appendChild(h('b', '', p[0])); el.appendChild(h('span', '', '/ ' + p[1])); }
     else if (k === 'bars') { el.textContent = ''; for (i = 0; i < c.n; i++) el.appendChild(h('i')); }
     else if (k === 'label') {
       el.textContent = ''; el.appendChild(h('span', 't-beat__name', c.lname)); el.appendChild(h('span', 't-beat__dot', ' · ')); el.appendChild(h('span', 't-beat__role', c.lrole));
-      fitLabel();
+      fitLabel(el);
     }
     else el.textContent = c[k];
   }
   /* the screen's name and the step's role share one line; when they do not fit, the role takes a line of its own (never one orphan word) */
-  function fitLabel() {
-    var el = capEl.label;
+  function fitLabel(el) {
+    el = el || capEl.label;
     el.classList.remove('is-two');
     if (el.scrollWidth > el.clientWidth + 1) el.classList.add('is-two');
   }
@@ -382,6 +435,7 @@
     capNow = next;
     return Promise.all(outs.map(fin)).then(function () {
       keys.forEach(function (k) { setCapText(k, next); });
+      els.cap.scrollTop = 0;
       setBars(next);
       var lag = Math.max(0, (gap == null ? T.capGap : gap) - (now() - startedAt) * tl.rate), i = 0;
       if (!was) {
@@ -500,6 +554,17 @@
     return b;
   }
   function link(cls, text, href) { var a = h('a', cls, text); a.href = href; return a; }
+  /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
+  var PHOTO_MIN = 150;
+  function fitCardPhoto() {
+    var fig = els.card.querySelector('.t-ph'), cta = els.card.querySelector('.t-cta');
+    if (!fig) return;
+    fig.style.height = '';
+    if (L.mode !== 'phone' || !cta) return;
+    els.card.scrollTop = 0;
+    var over = cta.getBoundingClientRect().bottom + 14 - els.card.getBoundingClientRect().bottom;
+    if (over > 0) fig.style.height = Math.max(PHOTO_MIN, Math.round(fig.getBoundingClientRect().height - over)) + 'px';
+  }
   function fillCard(st, A) {
     var c = els.card, inner = h('div', 't-card__in'), P = photoOf(st), row, n = D.scenes.length;
     c.textContent = ''; c.setAttribute('data-kind', st.type); c.setAttribute('data-photo', P ? '1' : '0');
@@ -580,12 +645,24 @@
       tl.add(els.card, [{ opacity: 1, transform: ty(0) }, { opacity: 0, transform: ty(-T.capLift) }], opt(T.cardOut));
     }
   }
+  /* one column only: a phone-shaped frame and a wide one are not the same height, so the words under them have to move.
+     They glide, and only while the shorter of the two frames is the one on screen: nothing is covered and nothing hops. */
+  function stageShift(from, to) {
+    if (L.mode !== 'phone' || !from || from.type !== 'beat' || to.type !== 'beat') return null;
+    var a = L.frames[D.scenes[from.scene].frame], b = L.frames[D.scenes[to.scene].frame], k = L.pad.t + L.pad.b;
+    return a && b && Math.abs(a.dh - b.dh) >= 1 ? { from: a.dh + k, to: b.dh + k } : null;
+  }
+  function glideStage(tl, shift) {
+    els.stage.style.height = shift.to + 'px';
+    tl.add(els.stage, [{ height: shift.from + 'px' }, { height: shift.to + 'px' }], opt(T.sceneOut));
+  }
   /* the frame (or the card) arrives */
-  function arrive(tl, st, A) {
+  function arrive(tl, st, A, shift) {
     if (st.type === 'beat') {
       var sc = D.scenes[st.scene], first = shownFrame;
       shownFrame = false;
       applyFrame(sc.frame);
+      if (shift) glideStage(tl, shift);
       back.clear(); front.build(st, A);
       front.el.style.visibility = 'visible'; front.el.style.opacity = '1';
       setFrameWords(null, sc);
@@ -608,6 +685,7 @@
     els.device.style.visibility = els.under.style.visibility = 'hidden'; els.device.style.opacity = els.under.style.opacity = '0';
     fillCard(st, A);
     els.card.style.visibility = 'visible'; els.card.style.opacity = '1'; els.card.scrollTop = 0;
+    fitCardPhoto();
     cardParts().forEach(function (el, i) {
       var d = Math.min(i, 5) * T.stagger;
       if (i === 0) { if (!reduced()) tl.add(el, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: T.dur4, easing: T.easeOut }); return; }
@@ -630,12 +708,15 @@
     return captionTo(tl, null);
   }
   function through(from, to, A) {
-    var tl = tlNow = new Timeline();
+    var tl = tlNow = new Timeline(), shift = stageShift(from, to), still = shift && reduced();
     leave(tl, from);
-    var capOut = from && from.type === 'beat' && to.type !== 'beat' ? captionTo(tl, null) : null;
+    /* a taller frame is coming: the words make room while the short one leaves. A shorter one: they follow it in (arrive).
+       With reduced motion nothing glides: the words leave with the old frame and come back with the new one. */
+    if (shift && !still && shift.to > shift.from) glideStage(tl, shift);
+    var capOut = from && from.type === 'beat' && (to.type !== 'beat' || still) ? captionTo(tl, null) : null;
     return tl.end().then(function () { return capOut; }).then(function () {
       var tl2 = tlNow = new Timeline(); tl2.rate = tl.rate;
-      var cap = arrive(tl2, to, A);
+      var cap = arrive(tl2, to, A, shift && !still && shift.to < shift.from ? shift : null);
       return Promise.resolve(cap).then(function () { return tl2.end(); });
     });
   }
@@ -768,7 +849,7 @@
         if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
       }
       clearTimeout(upTimer); upTimer = setTimeout(upgrade, 260);
-    } else applyFrame(L.kind || 'browser');
+    } else { applyFrame(L.kind || 'browser'); fitCardPhoto(); }
   }
   /* the window changed size during a move: glide the short distance to the new layout's camera instead of snapping */
   function resettle() {
@@ -955,6 +1036,8 @@
     var ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1200); })]) : Promise.resolve();
     Promise.all([supportsAvif(), ready]).then(function (v) {
       if (!v[0] || /[?&]fmt=(fallback|webp|jpg)/.test(location.search)) FI = 1;
+      /* the real letters are in: the words are measured again before the first step is drawn */
+      fontsIn = true; measure(); applyFrame(L.kind || 'browser');
       root.setAttribute('data-ready', '1');
       run(first, { fromHistory: true });
     });

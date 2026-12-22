@@ -277,13 +277,13 @@
       "boxes": {
         "controls": {
           "x": 164,
-          "y": 202,
+          "y": 72,
           "w": 360,
           "h": 102
         },
         "controlsPhone": {
           "x": 164,
-          "y": 202,
+          "y": 72,
           "w": 360,
           "h": 194
         }
@@ -642,7 +642,7 @@
           "mapCredit": "Map data ©2026 Google",
           "name": "Market",
           "title": "Check the area yourself",
-          "alt": "The Market screen: a map of the Cleveland area with its ZIP areas colored by score, an address search and buttons that change what the colors show.",
+          "alt": "The Market screen: a map of the Cleveland area with its ZIP areas colored by score, an address search, buttons that change what the colors show, and the color key under the map.",
           "beats": [
             {
               "text": "The Market map lets you check an area yourself. Each ZIP area is colored by a score."
@@ -650,7 +650,7 @@
             {
               "box": "controls",
               "phoneBox": "controlsPhone",
-              "pad": 305,
+              "pad": 211,
               "phonePad": 14,
               "title": "One question at a time",
               "text": "Color the map by one question: Rental, Flip or Investor Demand. The scores are the app's own estimates."
