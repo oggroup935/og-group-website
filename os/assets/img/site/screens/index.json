@@ -1,5 +1,5 @@
 {
- "made": "2026-12-22T09:53:34.921Z",
+ "made": "2026-12-22T10:52:01.926Z",
  "settings": {
   "avif": {
    "quality": 84,
@@ -33,73 +33,73 @@
    "files": {
     "640": {
      "h": 404,
-     "avif": 26878,
-     "avifKey": "e216eaa136f3",
-     "webp": 30964,
-     "webpKey": "2fc3b267e610"
+     "avif": 26720,
+     "avifKey": "175b53879756",
+     "webp": 30408,
+     "webpKey": "f1b0fbc758dd"
     },
     "800": {
      "h": 505,
-     "avif": 36759,
-     "avifKey": "3a09a76c9ce2",
-     "webp": 41896,
-     "webpKey": "29e210b7fb94"
+     "avif": 36294,
+     "avifKey": "0e32eea5b316",
+     "webp": 41396,
+     "webpKey": "6141bee643d0"
     },
     "960": {
      "h": 606,
-     "avif": 48951,
-     "avifKey": "4e200721dee4",
-     "webp": 55430,
-     "webpKey": "77b444f60fba"
+     "avif": 48542,
+     "avifKey": "a32305b61196",
+     "webp": 54882,
+     "webpKey": "84d453012811"
     },
     "1120": {
      "h": 707,
-     "avif": 61746,
-     "avifKey": "ff70322a520a",
-     "webp": 69296,
-     "webpKey": "7e1980f2de8f"
+     "avif": 60679,
+     "avifKey": "cfd0b7d7eb94",
+     "webp": 68486,
+     "webpKey": "643d6b332ee5"
     },
     "1180": {
      "h": 745,
-     "avif": 65139,
-     "avifKey": "7140c3681d5b",
-     "webp": 73430,
-     "webpKey": "571e9db22bee"
+     "avif": 64313,
+     "avifKey": "6fb33e35e45a",
+     "webp": 72452,
+     "webpKey": "f1c345f1a9e7"
     },
     "1280": {
      "h": 808,
-     "avif": 72193,
-     "avifKey": "eb20e73590be",
-     "webp": 80888,
-     "webpKey": "008699a423f4"
+     "avif": 71015,
+     "avifKey": "9be218f37001",
+     "webp": 79590,
+     "webpKey": "d2ed0df92f76"
     },
     "1600": {
      "h": 1010,
-     "avif": 96497,
-     "avifKey": "3aad9cd228f5",
-     "webp": 111534,
-     "webpKey": "767ab1934347"
+     "avif": 94556,
+     "avifKey": "f09829534fbc",
+     "webp": 110112,
+     "webpKey": "a0b88c0a4452"
     },
     "1920": {
      "h": 1212,
-     "avif": 120826,
-     "avifKey": "e1c0f3b9d1c8",
-     "webp": 141216,
-     "webpKey": "3ee5150778e2"
+     "avif": 118260,
+     "avifKey": "3df8a4fbe1ac",
+     "webp": 138194,
+     "webpKey": "9d92b091355a"
     },
     "2240": {
      "h": 1414,
-     "avif": 147062,
-     "avifKey": "de10c3fa2caa",
-     "webp": 174128,
-     "webpKey": "82cec75c477e"
+     "avif": 143491,
+     "avifKey": "8f665c06675e",
+     "webp": 170068,
+     "webpKey": "b2ef9280c71a"
     },
     "2360": {
      "h": 1490,
-     "avif": 154252,
-     "avifKey": "b76b2bfcd008",
-     "webp": 183868,
-     "webpKey": "5d86bc70a972"
+     "avif": 150203,
+     "avifKey": "dbee7f42885b",
+     "webp": 180358,
+     "webpKey": "40a84fae8f17"
     }
    }
   },
@@ -121,24 +121,24 @@
    "files": {
     "456": {
      "h": 480,
-     "avif": 24473,
-     "avifKey": "635717583652",
-     "webp": 27144,
-     "webpKey": "03d1dcdcf67a"
+     "avif": 24433,
+     "avifKey": "71d4d95e3c89",
+     "webp": 27076,
+     "webpKey": "35a8b3375e66"
     },
     "912": {
      "h": 960,
-     "avif": 64343,
-     "avifKey": "c00946ba6452",
-     "webp": 73024,
-     "webpKey": "8d781aa212c4"
+     "avif": 63859,
+     "avifKey": "8c934307bd67",
+     "webp": 72384,
+     "webpKey": "4739fe43de02"
     },
     "1368": {
      "h": 1440,
-     "avif": 106109,
-     "avifKey": "173d7f050c87",
-     "webp": 124902,
-     "webpKey": "e088af587052"
+     "avif": 104139,
+     "avifKey": "99ecc3455897",
+     "webp": 125324,
+     "webpKey": "0c98c7c3e241"
     }
    }
   },
@@ -160,31 +160,31 @@
    "files": {
     "400": {
      "h": 250,
-     "avif": 11751,
-     "avifKey": "9627cbd452bf",
-     "webp": 12990,
-     "webpKey": "b0099ae18ced"
+     "avif": 11605,
+     "avifKey": "b3fdf9475090",
+     "webp": 12922,
+     "webpKey": "2463f31ec608"
     },
     "800": {
      "h": 500,
-     "avif": 32636,
-     "avifKey": "0c1ead39c802",
-     "webp": 35608,
-     "webpKey": "e91e12a19e9a"
+     "avif": 31883,
+     "avifKey": "b2e195b46211",
+     "webp": 35508,
+     "webpKey": "fc7c790a025f"
     },
     "960": {
      "h": 600,
-     "avif": 41662,
-     "avifKey": "1847e71ea000",
-     "webp": 45562,
-     "webpKey": "44e579dc7932"
+     "avif": 40868,
+     "avifKey": "3f9b9a789e05",
+     "webp": 45296,
+     "webpKey": "be492d58a680"
     },
     "1440": {
      "h": 900,
-     "avif": 67351,
-     "avifKey": "7b7d4cd373fe",
-     "webp": 78168,
-     "webpKey": "84ed65c03d14"
+     "avif": 65339,
+     "avifKey": "0feb7d0360e7",
+     "webp": 76524,
+     "webpKey": "e9a3c9c8edf5"
     }
    }
   },
@@ -298,38 +298,38 @@
    "files": {
     "640": {
      "h": 550,
-     "avif": 41003,
-     "avifKey": "f7b5c2c76149",
-     "webp": 47972,
-     "webpKey": "c826eb7dbd89"
+     "avif": 41110,
+     "avifKey": "c20e835c8a26",
+     "webp": 47756,
+     "webpKey": "82c762088ce5"
     },
     "760": {
      "h": 653,
-     "avif": 53143,
-     "avifKey": "4e8a2e06c688",
-     "webp": 63264,
-     "webpKey": "37e949724210"
+     "avif": 53159,
+     "avifKey": "01dc4a32f97e",
+     "webp": 63058,
+     "webpKey": "957bcca82f43"
     },
     "1040": {
      "h": 894,
-     "avif": 85652,
-     "avifKey": "100a5d1afa1f",
-     "webp": 98904,
-     "webpKey": "aa1b67997880"
+     "avif": 85498,
+     "avifKey": "0afb8c800c1c",
+     "webp": 98352,
+     "webpKey": "943349258e28"
     },
     "1280": {
      "h": 1100,
-     "avif": 113049,
-     "avifKey": "88b793c3897b",
-     "webp": 131988,
-     "webpKey": "06aa0704d6f3"
+     "avif": 112563,
+     "avifKey": "12099890ecb2",
+     "webp": 130714,
+     "webpKey": "eef08c3b6951"
     },
     "1520": {
      "h": 1306,
-     "avif": 143625,
-     "avifKey": "0c0974652903",
-     "webp": 168978,
-     "webpKey": "3d7382aa8ef5"
+     "avif": 143073,
+     "avifKey": "04d674393186",
+     "webp": 167800,
+     "webpKey": "195e72144e16"
     }
    }
   },
@@ -351,38 +351,38 @@
    "files": {
     "640": {
      "h": 400,
-     "avif": 23676,
-     "avifKey": "0eeeb59a59bf",
-     "webp": 26086,
-     "webpKey": "4df1bb2c4bad"
+     "avif": 23790,
+     "avifKey": "b803558b1093",
+     "webp": 26326,
+     "webpKey": "e23872cbd554"
     },
     "760": {
      "h": 475,
-     "avif": 29032,
-     "avifKey": "944638d8f1ac",
-     "webp": 32592,
-     "webpKey": "36af1c916a36"
+     "avif": 28899,
+     "avifKey": "01c40c2996db",
+     "webp": 32780,
+     "webpKey": "3bd0f0f56c7b"
     },
     "1040": {
      "h": 650,
-     "avif": 42271,
-     "avifKey": "cd591dcc7f80",
-     "webp": 48384,
-     "webpKey": "2d63f6896514"
+     "avif": 42297,
+     "avifKey": "2d2d1a9bebcb",
+     "webp": 48272,
+     "webpKey": "ab35817df609"
     },
     "1280": {
      "h": 800,
-     "avif": 51832,
-     "avifKey": "601d83d98bfa",
-     "webp": 62488,
-     "webpKey": "5bc7d9803ea7"
+     "avif": 52023,
+     "avifKey": "ed8536833fbe",
+     "webp": 62426,
+     "webpKey": "4acc6c550064"
     },
     "1520": {
      "h": 950,
-     "avif": 60117,
-     "avifKey": "12685d527509",
-     "webp": 75718,
-     "webpKey": "c53f9b4e6852"
+     "avif": 60178,
+     "avifKey": "65667e6be4ee",
+     "webp": 75546,
+     "webpKey": "9ad72286a893"
     }
    }
   },
@@ -404,17 +404,17 @@
    "files": {
     "720": {
      "h": 450,
-     "avif": 14903,
-     "avifKey": "5b769f2d4102",
-     "webp": 17226,
-     "webpKey": "cf321e405c3f"
+     "avif": 14915,
+     "avifKey": "fd58b2a23fa8",
+     "webp": 17322,
+     "webpKey": "725bd5cac23c"
     },
     "1080": {
      "h": 675,
-     "avif": 22456,
-     "avifKey": "ed814d55c98a",
-     "webp": 27086,
-     "webpKey": "f3b9a9d50975"
+     "avif": 22642,
+     "avifKey": "a1c0e0a64c4c",
+     "webp": 27270,
+     "webpKey": "aa076deda2d3"
     }
    }
   },
@@ -436,38 +436,38 @@
    "files": {
     "640": {
      "h": 455,
-     "avif": 27096,
-     "avifKey": "9af17fd535ad",
-     "webp": 31080,
-     "webpKey": "105edf9fc75e"
+     "avif": 27152,
+     "avifKey": "079c15d9c1c0",
+     "webp": 31140,
+     "webpKey": "f7dc54713cc1"
     },
     "760": {
      "h": 540,
      "avif": 36857,
-     "avifKey": "c94c691073da",
-     "webp": 42094,
-     "webpKey": "2750fa2e52f2"
+     "avifKey": "e66c281ded88",
+     "webp": 42084,
+     "webpKey": "d26211568a8a"
     },
     "1040": {
      "h": 739,
-     "avif": 58757,
-     "avifKey": "668dbe76fbe6",
-     "webp": 67692,
-     "webpKey": "f33eb6eccee7"
+     "avif": 59227,
+     "avifKey": "40f89ff3dfd9",
+     "webp": 67926,
+     "webpKey": "5dabdfa6fba3"
     },
     "1280": {
      "h": 910,
-     "avif": 78563,
-     "avifKey": "acfd7e03c4dc",
-     "webp": 90532,
-     "webpKey": "3f1589336021"
+     "avif": 79063,
+     "avifKey": "abf728b098a9",
+     "webp": 90904,
+     "webpKey": "ba69707ef383"
     },
     "1520": {
      "h": 1081,
-     "avif": 101626,
-     "avifKey": "2ebcd7b23df2",
-     "webp": 118616,
-     "webpKey": "59b07a30fce8"
+     "avif": 102068,
+     "avifKey": "f27e8ba1fcb9",
+     "webp": 118888,
+     "webpKey": "01b34197b267"
     }
    }
   },
@@ -489,38 +489,38 @@
    "files": {
     "640": {
      "h": 400,
-     "avif": 20542,
-     "avifKey": "511fd60ec34b",
-     "webp": 24352,
-     "webpKey": "dbcaab3b1bb0"
+     "avif": 20628,
+     "avifKey": "c5c83e161b49",
+     "webp": 23690,
+     "webpKey": "df736e5b0afb"
     },
     "760": {
      "h": 475,
-     "avif": 26464,
-     "avifKey": "e9c16caffb3f",
-     "webp": 30722,
-     "webpKey": "5c3cc0221898"
+     "avif": 26520,
+     "avifKey": "438f436f17c0",
+     "webp": 30792,
+     "webpKey": "add01dc01592"
     },
     "1040": {
      "h": 650,
-     "avif": 41397,
-     "avifKey": "076712a8d893",
-     "webp": 47646,
-     "webpKey": "074c72754139"
+     "avif": 41344,
+     "avifKey": "fd11a4a8bd21",
+     "webp": 47664,
+     "webpKey": "d3b613c34ba6"
     },
     "1280": {
      "h": 800,
-     "avif": 50876,
-     "avifKey": "e8dddcb6c96f",
-     "webp": 60774,
-     "webpKey": "4425f33ec04b"
+     "avif": 50797,
+     "avifKey": "0a10d0d2624a",
+     "webp": 60950,
+     "webpKey": "4eed81c8e606"
     },
     "1520": {
      "h": 950,
-     "avif": 60324,
-     "avifKey": "15cb5050eeae",
-     "webp": 76262,
-     "webpKey": "0e073e2a987e"
+     "avif": 60629,
+     "avifKey": "7017a9f5d9cb",
+     "webp": 76170,
+     "webpKey": "c460037b65e3"
     }
    }
   },
@@ -542,17 +542,17 @@
    "files": {
     "720": {
      "h": 450,
-     "avif": 29866,
-     "avifKey": "41848e54151f",
-     "webp": 33836,
-     "webpKey": "3ad3e2d995a2"
+     "avif": 29927,
+     "avifKey": "bda7252c34a6",
+     "webp": 33846,
+     "webpKey": "92a9dfff332e"
     },
     "1080": {
      "h": 675,
-     "avif": 45766,
-     "avifKey": "7bb4d65c7315",
-     "webp": 57256,
-     "webpKey": "27bca579e8d4"
+     "avif": 45621,
+     "avifKey": "2692d49ad3aa",
+     "webp": 57418,
+     "webpKey": "66087674f519"
     }
    }
   },
@@ -914,38 +914,38 @@
    "files": {
     "640": {
      "h": 650,
-     "avif": 40069,
-     "avifKey": "85848b78d538",
-     "webp": 48110,
-     "webpKey": "1707ee9b9bdb"
+     "avif": 40201,
+     "avifKey": "339f5f1921c4",
+     "webp": 48370,
+     "webpKey": "45b67f4ff438"
     },
     "760": {
      "h": 772,
-     "avif": 54270,
-     "avifKey": "3d6d1562cf7b",
-     "webp": 64416,
-     "webpKey": "381fd93ab270"
+     "avif": 54377,
+     "avifKey": "48766a02898c",
+     "webp": 64298,
+     "webpKey": "e2a3e3d495a0"
     },
     "1040": {
      "h": 1056,
-     "avif": 87232,
-     "avifKey": "438c9cf8fb6d",
-     "webp": 108902,
-     "webpKey": "528d3750e328"
+     "avif": 87111,
+     "avifKey": "9893cdf75e70",
+     "webp": 108304,
+     "webpKey": "053dc44f34e4"
     },
     "1280": {
      "h": 1300,
-     "avif": 117978,
-     "avifKey": "8238639542c1",
-     "webp": 142666,
-     "webpKey": "ceb1c710a896"
+     "avif": 117886,
+     "avifKey": "74f9642978e9",
+     "webp": 141296,
+     "webpKey": "4d97b5e33240"
     },
     "1520": {
      "h": 1544,
-     "avif": 152051,
-     "avifKey": "0b7db5a12e9f",
-     "webp": 187360,
-     "webpKey": "e0c07d85d31a"
+     "avif": 151800,
+     "avifKey": "08b6d6591dbb",
+     "webp": 186410,
+     "webpKey": "1e24d2858c56"
     }
    }
   },
@@ -967,38 +967,38 @@
    "files": {
     "640": {
      "h": 400,
-     "avif": 30046,
-     "avifKey": "c67bb4e5e649",
-     "webp": 38026,
-     "webpKey": "d38885ae31ff"
+     "avif": 29719,
+     "avifKey": "e9ab589ea3fe",
+     "webp": 37972,
+     "webpKey": "389a74f2077f"
     },
     "760": {
      "h": 475,
-     "avif": 38867,
-     "avifKey": "41f217817101",
-     "webp": 49358,
-     "webpKey": "57322a4ce07a"
+     "avif": 39216,
+     "avifKey": "d1819593ad7a",
+     "webp": 48638,
+     "webpKey": "b078c63b90d5"
     },
     "1040": {
      "h": 650,
-     "avif": 60125,
-     "avifKey": "0fe3ae9de08e",
-     "webp": 74018,
-     "webpKey": "07e760e0e56c"
+     "avif": 60255,
+     "avifKey": "3a177a579ad2",
+     "webp": 74188,
+     "webpKey": "e6da2172ef34"
     },
     "1280": {
      "h": 800,
-     "avif": 78253,
-     "avifKey": "2fe1b8691e8e",
-     "webp": 98918,
-     "webpKey": "edd465494315"
+     "avif": 78757,
+     "avifKey": "85216777b470",
+     "webp": 99102,
+     "webpKey": "dc7ea8a860db"
     },
     "1520": {
      "h": 950,
-     "avif": 95657,
-     "avifKey": "7aedbaed0ce4",
-     "webp": 123628,
-     "webpKey": "e6acb51f0b31"
+     "avif": 95872,
+     "avifKey": "b273fd7bd847",
+     "webp": 123786,
+     "webpKey": "3146383c5209"
     }
    }
   },
@@ -1020,17 +1020,17 @@
    "files": {
     "720": {
      "h": 450,
-     "avif": 33513,
-     "avifKey": "9c037f8f24f8",
-     "webp": 41556,
-     "webpKey": "f4b564d1ccb1"
+     "avif": 33492,
+     "avifKey": "eb4f893d5630",
+     "webp": 41568,
+     "webpKey": "ec79b4841723"
     },
     "1080": {
      "h": 675,
-     "avif": 50950,
-     "avifKey": "d43cdf4502b9",
-     "webp": 68318,
-     "webpKey": "2cb513e1a6f2"
+     "avif": 51113,
+     "avifKey": "424ee6da6e63",
+     "webp": 66814,
+     "webpKey": "256071b95179"
     }
    }
   },
@@ -1427,38 +1427,38 @@
    "files": {
     "640": {
      "h": 530,
-     "avif": 51944,
-     "avifKey": "0d33c6b810a5",
-     "webp": 66674,
-     "webpKey": "823c818896f3"
+     "avif": 52164,
+     "avifKey": "27654ec877d0",
+     "webp": 66762,
+     "webpKey": "14b98db98661"
     },
     "760": {
      "h": 629,
-     "avif": 71500,
-     "avifKey": "d1d132b533cb",
-     "webp": 90712,
-     "webpKey": "c2b04dc025ad"
+     "avif": 71774,
+     "avifKey": "3bfda06b4fa2",
+     "webp": 90810,
+     "webpKey": "effa96c7e8f4"
     },
     "1040": {
      "h": 861,
-     "avif": 124956,
-     "avifKey": "1ee0f3b740d4",
-     "webp": 160344,
-     "webpKey": "6154d90e29ec"
+     "avif": 125587,
+     "avifKey": "a17c0289600b",
+     "webp": 160468,
+     "webpKey": "0b3a6d01e97a"
     },
     "1280": {
      "h": 1060,
-     "avif": 174921,
-     "avifKey": "469f97dec2a9",
-     "webp": 226052,
-     "webpKey": "86c771032f4b"
+     "avif": 175092,
+     "avifKey": "58f8d1f4e56a",
+     "webp": 225580,
+     "webpKey": "aaf02889b0f9"
     },
     "1520": {
      "h": 1259,
-     "avif": 230017,
-     "avifKey": "6d2bb21e9530",
-     "webp": 292282,
-     "webpKey": "792373e625f2"
+     "avif": 230071,
+     "avifKey": "1a72c24223a4",
+     "webp": 300970,
+     "webpKey": "489af49a44c0"
     }
    }
   },
@@ -1480,38 +1480,38 @@
    "files": {
     "640": {
      "h": 400,
-     "avif": 53963,
-     "avifKey": "e4b6ef354b50",
-     "webp": 67420,
-     "webpKey": "89adbdd1da06"
+     "avif": 53959,
+     "avifKey": "861abf3b3a85",
+     "webp": 67446,
+     "webpKey": "cb154fdeb7dc"
     },
     "760": {
      "h": 475,
-     "avif": 69589,
-     "avifKey": "60887e4cfbdb",
-     "webp": 85060,
-     "webpKey": "6a6ee4a98780"
+     "avif": 69698,
+     "avifKey": "83f97d048364",
+     "webp": 85034,
+     "webpKey": "e844ebc50062"
     },
     "1040": {
      "h": 650,
-     "avif": 105755,
-     "avifKey": "b871e3254111",
-     "webp": 134340,
-     "webpKey": "83410bcba069"
+     "avif": 105727,
+     "avifKey": "7777430a2e6a",
+     "webp": 134604,
+     "webpKey": "507ccee25801"
     },
     "1280": {
      "h": 800,
-     "avif": 140357,
-     "avifKey": "7ac4925f221a",
-     "webp": 179420,
-     "webpKey": "c7e2a6e79139"
+     "avif": 140330,
+     "avifKey": "ff61f8793cc7",
+     "webp": 179550,
+     "webpKey": "5f91b2d41209"
     },
     "1520": {
      "h": 950,
-     "avif": 178587,
-     "avifKey": "ce92037f790b",
-     "webp": 237748,
-     "webpKey": "1d1481fa2f4f"
+     "avif": 179074,
+     "avifKey": "84357e40aac4",
+     "webp": 237760,
+     "webpKey": "03718491ca1c"
     }
    }
   },
@@ -1533,17 +1533,17 @@
    "files": {
     "720": {
      "h": 450,
-     "avif": 48749,
-     "avifKey": "a0fdd3fea02a",
-     "webp": 61230,
-     "webpKey": "2422f4f371ee"
+     "avif": 48966,
+     "avifKey": "89a8cf0285f4",
+     "webp": 61378,
+     "webpKey": "27c327d89950"
     },
     "1080": {
      "h": 675,
-     "avif": 86783,
-     "avifKey": "29a2a3435f39",
-     "webp": 111124,
-     "webpKey": "9e6ad94fddc5"
+     "avif": 86826,
+     "avifKey": "e61d2d6ee1a5",
+     "webp": 111082,
+     "webpKey": "8b2755523edb"
     }
    }
   },

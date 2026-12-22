@@ -89,7 +89,7 @@ function build(tour, capArg) {
 <meta property="og:site_name" content="OG OS">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="https://os.oggroupholdingsllc.com/tour_${esc(tour)}">
+<meta property="og:url" content="https://os.oggroupholdingsllc.com/os/tour_${esc(tour)}">
 <meta property="og:image" content="https://os.oggroupholdingsllc.com/os/assets/img/site/photos/share-1200.jpg?v=${hash(fs.readFileSync(sharePic))}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

@@ -2,9 +2,9 @@
  "investor": {
   "name": "Investor Portal tour",
   "href": "/os/tour_investor.html",
-  "screens": 13,
+  "screens": 12,
   "minutes": 5,
-  "line": "13 screens · about 5 minutes",
+  "line": "12 screens · about 5 minutes",
   "scenes": [
    {
     "id": "my-deals",
@@ -89,13 +89,6 @@
     "name": "Buyer portal",
     "chapter": "A business's buyers",
     "shot": "10-buyer-portal"
-   },
-   {
-    "id": "open-deal",
-    "href": "/os/tour_investor.html#open-deal",
-    "name": "Open deal page",
-    "chapter": "A business's buyers",
-    "shot": "10-open-deal-numbers"
    }
   ]
  },

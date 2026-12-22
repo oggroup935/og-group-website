@@ -58,7 +58,9 @@ if(e.viewTransition)e.viewTransition.finished.then(done,done);else done();});})(
 </script>`;
 
 /* The card a chat app or a social site shows for a pasted link. The picture's address must be a full one, on the live host.
-   The AI tag is drawn into the picture itself (place-photos gets it that way), because no page text travels with it. */
+   The AI tag is drawn into the picture itself (place-photos gets it that way), because no page text travels with it.
+   The page address in the card is the one the page is really served at (/os, /os/reps, /os/investors): the short forms
+   on the live host are redirects to these (vercel.json). */
 const LIVE = "https://os.oggroupholdingsllc.com";
 const SHARE = fs.existsSync(path.join(REPO, "os/assets/img/site/photos/share-1200.jpg")) ? `${LIVE}${P}share-1200.jpg?v=${hash("os/assets/img/site/photos/share-1200.jpg")}` : "";
 const shareTags = ({ title, desc, url }) => SHARE ? `
@@ -169,7 +171,7 @@ const index = `${head({
   title: "OG OS · One app to run your wholesale business",
   desc: "OG OS is one app for a wholesale real estate business: leads, calls, deals and buyers in one place. Take the three tours.",
   expect: "tours",
-  url: "/",
+  url: "/os",
   preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero", mainHeroW, "avif")}" imagesizes="max(108vw, 177.78vh)" media="(min-width:641px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "hero", mainHeroW, "avif")}" imagesizes="${PHONE_HERO_SIZES}" media="(max-width:640px)" fetchpriority="high">`,
 })}
@@ -402,7 +404,7 @@ const reps = `${head({
   title: "Become an OG sales rep · OG OS",
   desc: "Call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes. No income is promised.",
   expect: "work",
-  url: "/reps",
+  url: "/os/reps",
   preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "reps-hero", repsHeroW, "avif")}" imagesizes="max(112vw, 125vh)" fetchpriority="high">`,
 })}
 <body>
@@ -542,7 +544,7 @@ const investors = `${head({
   title: "For investors · OG OS",
   desc: "The OG investor network is for people and companies that buy houses with their own money. Say what you buy, see the deals that fit, check the numbers and decide. By invitation.",
   expect: "network",
-  url: "/investors",
+  url: "/os/investors",
   preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "investors-hero", invHeroW, "avif")}" imagesizes="${INV_HERO_SIZES}" fetchpriority="high">`,
 })}
 <body>
