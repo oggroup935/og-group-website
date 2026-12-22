@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /* The enlarge button of the tours: the small button in the frame's bar opens the whole screen of the step, large.
  *
- *   NODE_PATH=... node tools/check/tour-zoom.cjs [outdir] [--tours admin,sales,investor] [--sizes 430x719,1440x900] [--all]
+ *   NODE_PATH=... node tools/check/tour-zoom.cjs [outdir] [--tours admin,sales,investor] [--sizes 430x719,1440x900] [--dpr 2] [--all]
  *   needs the preview server: node tools/serve.mjs 4480
+ *   --dpr: device pixels per CSS pixel of the phone window (2 if not given). With 3, a desktop screen opens 1024 CSS px wide,
+ *   which is 3072 device px: more than the 2560 px file holds, so the 3840 px file (encode-shots SETTINGS.zoomPx) must follow.
  *
  * In a phone window and a laptop window, on a handful of steps of each tour (with --all: on every step):
  * 1. the button stands in the frame's bar (in the phone frame: under the screen), whole, beside the tag, and nothing in the bar is cut
@@ -23,6 +25,7 @@ const BASE = process.env.BASE || "http://localhost:4480";
 const TOURS = (opt("--tours") || "admin,sales,investor").split(",");
 const SIZES = (opt("--sizes") || "430x719,1440x900").split(",").map((s) => s.split("x").map(Number));
 const ALL = args.includes("--all");
+const DPR = Number(opt("--dpr")) || 2;
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 fs.mkdirSync(OUT, { recursive: true });
 let bad = 0, good = 0;
@@ -54,7 +57,8 @@ const viewer = (page) => page.evaluate(() => {
   const errs = [];
   for (const [vw, vh] of SIZES) {
     const phone = vw < 700;
-    const ctx = await browser.newContext(phone ? { viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: UA } : { viewport: { width: vw, height: vh } });
+    const dpr = phone ? DPR : 1;
+    const ctx = await browser.newContext(phone ? { viewport: { width: vw, height: vh }, deviceScaleFactor: DPR, isMobile: true, hasTouch: true, userAgent: UA } : { viewport: { width: vw, height: vh } });
     const press = async (page, sel) => { if (phone) await page.locator(sel).tap(); else await page.locator(sel).click(); };
     for (const tour of TOURS) {
       const page = await ctx.newPage();
@@ -89,7 +93,11 @@ const viewer = (page) => page.evaluate(() => {
         await press(page, "#t-zoom"); await page.waitForTimeout(1700);
         let v = await viewer(page);
         if (!ok(v.open, `${name}: the button opens the enlarged view`)) continue;
-        ok(v.file.startsWith(id + "-") && v.shown && v.px >= Math.min(2560, shot.widths[shot.widths.length - 1]) * 0.7, `${name}: it opens the picture the step shows, sharp (${v.file}, ${v.px} px; the step shows ${f.file})`);
+        /* the file holds the device pixels of the size shown, or it is the largest there is (the larger file follows the first one) */
+        const top = shot.widths[shot.widths.length - 1], enough = (q) => q.shown && q.px >= Math.min(q.w * dpr / 1.05, top) - 1;
+        for (let i = 0; i < 30 && !enough(v); i++) { await page.waitForTimeout(200); v = await viewer(page); }
+        ok(v.file.startsWith(id + "-") && v.shown && v.px >= Math.min(2560, top) * 0.7, `${name}: it opens the picture the step shows, sharp (${v.file}, ${v.px} px; the step shows ${f.file})`);
+        ok(enough(v), `${name}: the file holds the pixels of the size shown (${v.px} px for ${v.w.toFixed(0)} CSS px at ${dpr}x; the largest file is ${top} px)`);
         const whole = v.w <= f.vw - 19 && v.h <= v.bot - v.top - 19;
         ok(whole || v.w / shot.w >= Math.min(before, phone ? 0.6 : 0.9) - 0.01, `${name}: the screen is shown ${whole ? "whole" : "large"} (${(v.w / shot.w).toFixed(2)} of its size; the step showed ${before.toFixed(2)})`);
         ok(v.w >= Math.min(f.vw - 21, shot.w * 0.6) && v.x <= 10.5 + Math.max(0, (f.vw - v.w) / 2) && v.y >= v.top - 0.5 + (v.h > v.bot - v.top ? -1e4 : 0), `${name}: it uses the screen (${v.w.toFixed(0)} x ${v.h.toFixed(0)} px at ${v.x.toFixed(0)}, ${v.y.toFixed(0)})`);

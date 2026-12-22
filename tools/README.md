@@ -723,6 +723,14 @@ room in the bar shows its host alone (never cut with dots); the bars come when t
 before it goes; on a tablet (the whole screen fits at 0.6 of its real size or more) it opens whole; slim bars on a
 phone held the wide way; with a map credit the narrow lower bar shows the credit, not the hint.
 
+**One more width for tour screens: 3840 px, AVIF only** (`SETTINGS.zoomPx` in `encode-shots.mjs`). On a phone a desktop
+screen opens at 0.8 of its real size, 1024 CSS px. On a phone with 3 device px per CSS px that is 3072 px, more than
+the 2560 px file holds, so the picture would be stretched 1.2 times. The viewer asks for the 3840 px file only then
+(and when the visitor zooms in). The stage is at most 1280 CSS px wide, so it asks for this file only on a display
+with more than 2 device px per CSS px. No
+fallback is made at this width: a browser without AVIF stays on 2560. 78 files, 32.8 MB in the repo (431 KB a file on
+average, the largest 1.2 MB); the one small capture that is narrower than 3840 px has none.
+
 ### The film: `os/assets/film/`, `os/assets/js/film.js`
 
 The owner's decision (22.12): the narrated film (2:55) is the headline of the main page. The first screen keeps its
@@ -767,5 +775,6 @@ first view and the film button is one scroll down.
 
 ```sh
 node tools/check/phone-pages.cjs [outdir] [--sizes 430x719] [--pages index,reps,investors] [--no-desktop]   # the three pages at five phone windows + a laptop: whole screens, every frame's enlarged view (open, drag, pinch, buttons, X, Back)
-node tools/check/tour-zoom.cjs [outdir] [--tours admin] [--sizes 430x719,1440x900] [--all]                   # the tours' enlarge button: in the bar, opens the step's picture sharp, the tour stands still meanwhile, X / Back / Escape, a click on the picture is still "next"
+node tools/check/tour-zoom.cjs [outdir] [--tours admin] [--sizes 430x719,1440x900] [--dpr 2] [--all]         # the tours' enlarge button: in the bar, opens the step's picture sharp, the tour stands still meanwhile, X / Back / Escape, a click on the picture is still "next"
+node tools/check/tour-zoom.cjs [outdir] --sizes 430x719 --dpr 3                                              # the same on a 3x phone: the 3840 px file must follow the first one
 ```
