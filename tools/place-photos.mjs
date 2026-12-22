@@ -42,7 +42,7 @@ export const SLOTS = {
   "join-owner": { ratio: R.wide, widths: [420, 840, 1260] },
   "join-investor": { ratio: R.wide, widths: [420, 840, 1260] },
   "join-rep": { ratio: R.wide, widths: [420, 840, 1260] },
-  "reps-hero": { ratio: R.wide, widths: [1440, 1920, 2880] },
+  "reps-hero": { ratio: R.wide, widths: [1440, 1920, 2880], optional: [3840] },   // drawn 12% wider than the window: a sharp 1440 px laptop asks for 3226 px
   ...Object.fromEntries(["intro-admin", "intro-sales", "intro-investor", "ch-leads", "ch-calls", "ch-deals", "ch-research", "ch-walk", "ch-buyers", "end-card"]
     .map((s) => [s, { ratio: R.tall, widths: [640, 960, 1600] }])),
 };
@@ -120,10 +120,10 @@ fs.writeFileSync(INDEX, JSON.stringify(index, null, 1) + "\n");
 
 const stamp = sha(fs.readdirSync(OUT).filter((f) => /\.(avif|webp|jpg)$/.test(f)).sort().map((f) => f + ":" + fs.statSync(path.join(OUT, f)).size)).slice(0, 8);
 
-/* the hero's 3840 file is optional: the page names it exactly when both formats exist */
-const HERO_BIG = ["avif", "webp"].every((e) => fs.existsSync(path.join(OUT, `hero-3840.${e}`)));
-const heroSet = (html) => html.replace(/(\/os\/assets\/img\/site\/photos\/hero-)2880\.(avif|webp)(\?v=[a-z0-9]+) 2880w(?:, \/os\/assets\/img\/site\/photos\/hero-3840\.\2\?v=[a-z0-9]+ 3840w)?/g,
-  (_, p, e, v) => `${p}2880.${e}${v} 2880w` + (HERO_BIG ? `, ${p}3840.${e}${v} 3840w` : ""));
+/* a hero's 3840 file is optional: the page names it exactly when both formats exist */
+const HERO_BIG = Object.fromEntries(["hero", "reps-hero"].map((s) => [s, ["avif", "webp"].every((e) => fs.existsSync(path.join(OUT, `${s}-3840.${e}`)))]));
+const heroSet = (html) => html.replace(/(\/os\/assets\/img\/site\/photos\/(hero|reps-hero)-)2880\.(avif|webp)(\?v=[a-z0-9]+) 2880w(?:, \/os\/assets\/img\/site\/photos\/\2-3840\.\3\?v=[a-z0-9]+ 3840w)?/g,
+  (_, p, s, e, v) => `${p}2880.${e}${v} 2880w` + (HERO_BIG[s] ? `, ${p}3840.${e}${v} 3840w` : ""));
 
 /* tell the pages which series is in place */
 for (const page of ["os/index.html", "os/reps.html"]) {

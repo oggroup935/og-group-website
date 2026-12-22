@@ -155,9 +155,9 @@ const layer = (name, alt, on) => `<div class="layer${on ? " on" : ""}"${on ? "" 
 const heroW = [1440, 1920, 2880];
 // phones show the same 16:9 hero in a band that is 38% of the screen high (290px at least): the photo is 1.78 x that wide
 const PHONE_HERO_SIZES = "max(516px, 68vh)";
-/* hero-3840 is optional: named only when tools/place-photos.mjs has written it (it adds or drops the entry in the page by itself too) */
-const has3840 = ["avif", "webp"].every((f) => fs.existsSync(path.join(REPO, `os/assets/img/site/photos/hero-3840.${f}`)));
-const mainHeroW = has3840 ? [...heroW, 3840] : heroW;
+/* a hero's 3840 file is optional: named only when tools/place-photos.mjs has written it (it adds or drops the entry in the page by itself too) */
+const has3840 = (slot) => ["avif", "webp"].every((f) => fs.existsSync(path.join(REPO, `os/assets/img/site/photos/${slot}-3840.${f}`)));
+const mainHeroW = has3840("hero") ? [...heroW, 3840] : heroW, repsHeroW = has3840("reps-hero") ? [...heroW, 3840] : heroW;
 const index = `${head({
   title: "OG OS · One app to run your wholesale business",
   desc: "OG OS is one app for a wholesale real estate business: leads, calls, deals and buyers in one place. Take the three tours.",
@@ -395,7 +395,7 @@ const reps = `${head({
   desc: "Call property owners for OG Group as an independent contractor. Pay is commission only, paid when a deal closes. No income is promised.",
   expect: "work",
   url: "/reps",
-  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "reps-hero", heroW, "avif")}" imagesizes="max(112vw, 125vh)" fetchpriority="high">`,
+  preloads: `<link rel="preload" as="image" type="image/avif" imagesrcset="${set(P, "reps-hero", repsHeroW, "avif")}" imagesizes="max(112vw, 125vh)" fetchpriority="high">`,
 })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -405,7 +405,7 @@ ${nav(false).replace(/ e e-nav| class="e"/g, "").replace(/class="link"/g, 'class
 <main id="main">
   <!-- HERO. Photo slot reps-hero. The rep form mode is data-rep-form on this section's parent: see #apply. -->
   <section class="hero hero--reps rv" id="top">
-    <div class="hero-photo r-fade"><picture>${sources(P, "reps-hero", heroW, "max(112vw, 125vh)")}<img src="${P}reps-hero-1920.webp?v=${QV}" alt="AI-generated image: a small home office corner at dusk with a lamp on and a headset on a notepad" width="2880" height="1620" fetchpriority="high"></picture></div>
+    <div class="hero-photo r-fade"><picture>${sources(P, "reps-hero", repsHeroW, "max(112vw, 125vh)")}<img src="${P}reps-hero-1920.webp?v=${QV}" alt="AI-generated image: a small home office corner at dusk with a lamp on and a headset on a notepad" width="2880" height="1620" fetchpriority="high"></picture></div>
     <div class="hero-scrim"></div>
     <div class="wrap">
       <span class="rule r-draw"></span>
