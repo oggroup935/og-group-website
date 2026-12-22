@@ -112,6 +112,9 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
 | `box` | Push in on a named box (or `{ "x":..., "y":..., "w":..., "h":... }` written in place). |
 | `phoneBox` | A tighter box used on phones (screens narrower than 480 CSS px). See "Phones". |
 | `pad` / `phonePad` | Air around the box in layout px. Default 28 / 14. |
+| `phoneView` | The exact part of the picture a phone shows on this beat: `{ "x":..., "y":..., "w":... }` in layout px (the height is w / 1.6). The same content on every phone width. With it `phoneBox` only names the lit window (leave it out for none) and `phonePad` has no effect. |
+| `phoneShot` | Id of a picture of this screen captured in a narrow window (450 layout px). Phones show it on this beat instead of a close-up of the wide screen: its lines wrap, so none is cut. `phoneView` and `phoneBox` are then read on that picture. |
+| `phoneAir` | The light's margin around the lit window on phones, in screen px: one number or `[top, right, bottom, left]`, each 0 to 16. Default 6. For a box that stands close under another line. |
 | `highlight` | `false`: do not dim the surroundings after the camera lands. Default: on (skipped by itself when the box fills the screen). |
 | `glide` | Instead of `box`: keep the full width and scroll down like a page, to a named box or to a number (layout px from the top). |
 | `shot` | Switch to another picture of the same screen (same layout width). It cross-fades in place and stays for the following beats. Give the beat its own `alt`. |
@@ -236,6 +239,12 @@ the window (or its top edge 32 px under the window's top when it is taller than 
 orientation. A push-in ends at 0.9 of real size or more (and never above 1.33): the view is about 407 x 254 layout px. A box
 larger than that is shown **from its top-left corner**. Give `phoneBox` to choose the part that matters (the number, the
 headline, the first row). `--check` prints a note for every box that will be cut this way.
+
+Better than a tighter box: say exactly what the phone shows. `phoneView` fixes the part of the picture, chosen so that no
+word is cut at any edge. Where the wide screen's lines cannot fit a phone at all, `phoneShot` names a capture of the same
+screen in a 450 px window (ids ending in `-n` in the capture specs): the text wraps there as it does in the app on a phone.
+The player changes to that picture with a camera move when the view stays in place, and with a calm cross-fade otherwise.
+`node tools/check/tour-phone-edges.mjs --all` reads the masters and fails when a phone close-up cuts ink at an edge.
 
 **Phone frames.** A 390 px wide capture (viewport 390 x 844) gets `"frame": "phone"`. Do not put a phone picture in a browser
 frame (warning). `phoneBox` has no effect there. Pictures of one scene must share a layout width (error).
@@ -415,6 +424,7 @@ node tools/check/page-entry.cjs                                                 
 node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
 node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 26 window sizes: Next whole and reachable, words fit, card button in the first view
 node tools/check/tour-stall.cjs [--tours admin] [--back]                               # every step change with every frame 400 ms late: reports a step that never comes to rest (a frozen tour)
+node tools/check/tour-phone-edges.mjs --all                                              # every phone close-up, read on the masters: fails when a word is cut at an edge of the view (no browser)
 node tools/check/tour-notes.cjs investor [outdir]                                      # the "Sources and notes" window of a tour at six window sizes
 node tools/check/investor-page.cjs [outdir]                                            # investor page: cameras (laptop, phone), arrival at #invite, tour links and the way back, the form, reduced motion, no-JS, 7 sizes
 ```
@@ -639,7 +649,8 @@ beside it: take the pictures again if the setting changes.
 
 **Phones show a small part of a wide screen.** A close-up on a phone is about 407 x 254 picture px (see "Phones").
 For a wide panel, give a `phoneBox` (tours) or a `phone` slot and camera box (pages) that holds whole lines. Where a
-panel's lines are wider than that, they are cut at the right: the true fix is a phone-wide capture of that screen.
+panel's lines are wider than that, they are cut at the right: give the beat a `phoneShot`, a phone-wide capture of that
+screen (tours), or a `pbase` picture (pages).
 
 ## The investor page (22 Dec 2026): `os/investors.html`
 

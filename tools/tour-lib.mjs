@@ -221,6 +221,13 @@ export function resolveTour(m, load) {
             }
             if (b.phoneBox != null) { o.pbox = boxOf(ps, b.phoneBox, where, "phoneBox") || undefined; if (frame === "phone") warn(where, `"phoneBox" has no effect in a phone frame`); }
             if (b.phonePad != null) o.ppad = b.phonePad;
+            /* "phoneAir": the light's margin around the lit window on phones, in screen px: one number, or [top, right, bottom, left]
+               (6 without it). For a window that stands close under another line, where the usual margin would reach into that line. */
+            if (b.phoneAir != null) {
+              const a = typeof b.phoneAir === "number" ? [b.phoneAir, b.phoneAir, b.phoneAir, b.phoneAir] : b.phoneAir;
+              if (!Array.isArray(a) || a.length !== 4 || a.some((n) => typeof n !== "number" || n < 0 || n > 16)) err(where, `"phoneAir" is one number or [top, right, bottom, left], each from 0 to 16`);
+              else o.pair = a;
+            }
             /* "phoneView": the exact part of the picture a phone shows on this beat ({ x, y, w }: the height follows the stage, 1.6 to 1).
                With it "phoneBox" only names the lit window (leave it out for none) and "phonePad" has no effect. */
             const pvIn = b.phoneView != null ? b.phoneView : o.pshot ? { x: 0, y: 0, w: ps.w } : null;

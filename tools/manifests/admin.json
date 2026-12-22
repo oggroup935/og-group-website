@@ -619,23 +619,31 @@
               "shot": "02-import-check",
               "box": "counted",
               "pad": 30,
-              "phoneBox": "countedLeft",
-              "phonePad": 2,
               "title": "Sorted before it is saved",
               "alt": "The Check and import step: one uploaded file sorted into counted groups, before anything is saved.",
-              "text": "The app sorts every row into counted groups. Nothing is saved until you press Import."
+              "text": "The app sorts every row into counted groups. Nothing is saved until you press Import.",
+              "phoneShot": "02-import-check-n",
+              "phoneView": {
+                "x": 0,
+                "y": 440,
+                "w": 450
+              }
             },
             {
               "shot": "02-import-receipt",
               "box": "receiptView",
               "pad": 30,
               "highlight": false,
-              "phoneBox": "receiptLeft",
-              "phonePad": 14,
               "label": "After the import",
               "title": "A receipt for every import",
               "alt": "The Imported step: a receipt that says where the people of the file went.",
-              "text": "After the import, a receipt shows where everyone went. One Undo takes it all back."
+              "text": "After the import, a receipt shows where everyone went. One Undo takes it all back.",
+              "phoneShot": "02-import-receipt-n",
+              "phoneView": {
+                "x": 0,
+                "y": 333,
+                "w": 450
+              }
             }
           ]
         },
@@ -771,15 +779,16 @@
             },
             {
               "box": "verdict",
-              "phoneView": {
-                "x": 482,
-                "y": 230,
-                "w": 360
-              },
               "pad": 78,
-              "phoneBox": "maxoffer",
               "title": "The Deal Verdict",
-              "text": "The Deal Verdict gives one answer, your suggested top offer, and what to check before you sign."
+              "text": "The Deal Verdict gives one answer, your suggested top offer, and what to check before you sign.",
+              "phoneShot": "05-lead-verdict-n",
+              "phoneView": {
+                "x": 0,
+                "y": 116.75,
+                "w": 450
+              },
+              "phoneBox": "maxoffer"
             }
           ]
         },
@@ -796,15 +805,15 @@
             },
             {
               "box": "fiveTiles",
-              "phoneView": {
-                "x": 35,
-                "y": 91,
-                "w": 421
-              },
               "pad": 34,
-              "phoneBox": "threeTiles",
               "title": "Ready before you dial",
-              "text": "Before you dial, you see the owner's price, the estimated after-repair value (ARV) and your suggested offers."
+              "text": "Before you dial, you see the owner's price, the estimated after-repair value (ARV) and your suggested offers.",
+              "phoneShot": "06-call-screen-n",
+              "phoneView": {
+                "x": 0,
+                "y": 182,
+                "w": 450
+              }
             }
           ]
         },
@@ -822,10 +831,14 @@
             {
               "box": "hero",
               "pad": 10,
-              "phoneBox": "heroLeft",
-              "phonePad": 7,
               "title": "What happened last time",
-              "text": "Each card shows what happened on the last call, the next step and when it is due."
+              "text": "Each card shows what happened on the last call, the next step and when it is due.",
+              "phoneShot": "07-follow-ups-n",
+              "phoneView": {
+                "x": 0,
+                "y": 139.5,
+                "w": 450
+              }
             }
           ]
         },
@@ -1020,18 +1033,28 @@
               "shot": "11-deal-contract-room",
               "box": "step3",
               "pad": 34,
-              "phonePad": 19,
               "title": "The Contract room",
               "alt": "Lower on the same deal page, the Contract room: numbered steps, signed papers and the dates of the contract.",
-              "text": "The Contract room keeps the steps in order. A signed contract sets every date."
+              "text": "The Contract room keeps the steps in order. A signed contract sets every date.",
+              "phoneShot": "11-deal-contract-room-n",
+              "phoneView": {
+                "x": 5,
+                "y": 870,
+                "w": 440
+              }
             },
             {
               "box": "step4",
               "pad": 34,
-              "phonePad": 5,
               "label": "The next step",
               "title": "Find a buyer in time",
-              "text": "The next step carries its own deadline: find a buyer before the last day to cancel."
+              "text": "The next step carries its own deadline: find a buyer before the last day to cancel.",
+              "phoneShot": "11-deal-contract-room-n",
+              "phoneView": {
+                "x": 0,
+                "y": 1139.5,
+                "w": 450
+              }
             }
           ]
         },
@@ -1198,10 +1221,14 @@
             {
               "box": "invite",
               "pad": 22,
-              "phoneBox": "invitePhone",
-              "phonePad": 0,
               "title": "The message, written for you",
-              "text": "Create a link and the app writes the message for you, under your business name."
+              "text": "Create a link and the app writes the message for you, under your business name.",
+              "phoneShot": "03-invite-buyers-n",
+              "phoneView": {
+                "x": 0,
+                "y": 294,
+                "w": 450
+              }
             }
           ]
         },
@@ -1455,10 +1482,15 @@
             {
               "box": "connections",
               "pad": 22,
-              "phoneBox": "leftCardsPhone",
-              "phonePad": 0,
               "title": "See what is active",
-              "text": "A service OG opened for you is marked active. Connecting your own account is optional."
+              "text": "A service OG opened for you is marked active. Connecting your own account is optional.",
+              "phoneShot": "11-integrations-n",
+              "phoneView": {
+                "x": 17,
+                "y": 466.25,
+                "w": 416
+              },
+              "phoneBox": "fromOg"
             }
           ]
         },

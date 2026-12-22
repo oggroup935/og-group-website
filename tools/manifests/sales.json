@@ -70,11 +70,11 @@
           "beats": [
             { "name": "New people", "text": "The New people tab takes you through your list, one person at a time." },
             { "name": "New people", "box": { "x": 273, "y": 322, "w": 590, "h": 231.5 }, "pad": 38,
-              "phoneBox": { "x": 273, "y": 325, "w": 291, "h": 157 }, "phonePad": 6,
+              "phoneShot": "03-new-person-n", "phoneView": { "x": 0, "y": 272, "w": 450 },
               "title": "Know why before you dial",
               "text": "Each card shows why to call, a rough after-repair value (ARV) and a suggested top offer." },
             { "name": "New people", "shot": "03-new-person-result", "box": "what",
-              "phoneView": { "x": 255, "y": 393, "w": 614 }, "phoneBox": "what",
+              "phoneShot": "03-new-person-result-n", "phoneView": { "x": 0, "y": 542, "w": 450 }, "phoneBox": "answered", "phoneAir": [2, 6, 6, 6],
               "label": "After you dial", "title": "Then say what happened",
               "alt": "The same card after dialing: the question What happened, a large Answered button and four other results.",
               "text": "Your phone dials. Then tell the app what happened. Answered opens the full call screen." }
@@ -165,9 +165,10 @@
           "beats": [
             { "text": "Acquisition Mode is one desk for the owners you already spoke with." },
             { "shot": "08-acq-negotiation", "box": { "x": 277, "y": 193, "w": 656, "h": 77 }, "pad": 6,
+              "phoneShot": "08-acq-negotiation-n", "phoneView": { "x": 0, "y": 175, "w": 450 },
               "title": "Asking price and the gap",
-              "alt": "Acquisition Mode further down: one row of four figures with the owner's asking price, two offer figures and the gap between them.",
-              "text": "One row keeps the owner's asking price beside the suggested top offer, and the gap between them." }
+              "alt": "Acquisition Mode further down: four figures with the owner's asking price, two offer figures and the gap between them.",
+              "text": "The Negotiation card keeps the owner's asking price beside the suggested top offer, and the gap between them." }
           ]
         }
       ]
@@ -182,7 +183,7 @@
           "beats": [
             { "text": "Waiting for Photos lists the owners who promised photos and have not sent them yet." },
             { "box": { "x": 1001, "y": 192, "w": 75, "h": 434 }, "pad": 108.625,
-              "phoneView": { "x": 884, "y": 173, "w": 378 }, "phoneBox": { "x": 1001, "y": 192, "w": 75, "h": 213 },
+              "phoneShot": "09-photos-n", "phoneView": { "x": 0, "y": 219, "w": 450 }, "phoneBox": "oldest",
               "label": "The badge", "title": "The longest wait first",
               "text": "The badge shows how long you have waited for each owner's photos." }
           ]
@@ -206,7 +207,7 @@
           "beats": [
             { "text": "My Follow-Ups lists everyone you promised to call back, the most overdue first." },
             { "box": { "x": 249.5, "y": 641, "w": 1006, "h": 210.5 }, "pad": 17,
-              "phoneBox": { "x": 249.5, "y": 641, "w": 393, "h": 210.5 }, "phonePad": 14,
+              "phoneShot": "10-followups-n", "phoneView": { "x": 0, "y": 139.5, "w": 450 },
               "title": "What happened on the call",
               "text": "Each card shows what happened on the last call, so you pick up where you stopped." }
           ]

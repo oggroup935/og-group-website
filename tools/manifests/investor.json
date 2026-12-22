@@ -396,11 +396,22 @@
             },
             {
               "box": "header",
-              "phoneBox": "headerPhone",
               "pad": 78,
-              "phonePad": 14,
               "title": "Research first, address later",
-              "text": "The exact address stays locked until your reservation is confirmed."
+              "text": "The exact address stays locked until your reservation is confirmed.",
+              "phoneShot": "05-research-n",
+              "phoneView": {
+                "x": 0,
+                "y": 152,
+                "w": 450
+              },
+              "phoneBox": "locked",
+              "phoneAir": [
+                2,
+                6,
+                6,
+                6
+              ]
             },
             {
               "shot": "05-research-why",
@@ -458,10 +469,16 @@
             },
             {
               "box": "bannerTalk",
-              "phoneBox": "bannerLeft",
               "pad": 14,
               "title": "Private until confirmed",
-              "text": "Until a reservation is confirmed, phone numbers, emails and street addresses cannot be sent here."
+              "text": "Until a reservation is confirmed, phone numbers, emails and street addresses cannot be sent here.",
+              "phoneShot": "06-room-n",
+              "phoneView": {
+                "x": 0,
+                "y": 190.5,
+                "w": 450
+              },
+              "phoneBox": "banner"
             }
           ]
         }
@@ -487,33 +504,46 @@
             },
             {
               "box": "reserve",
-              "phoneBox": "panelPhone",
               "pad": 8,
-              "phonePad": 8,
               "title": "Held for you alone",
-              "text": "Reserve, and the deal is held for you alone while you send the $20 reservation fee."
+              "text": "Reserve, and the deal is held for you alone while you send the $20 reservation fee.",
+              "phoneShot": "07-reserve-open-n",
+              "phoneView": {
+                "x": 0,
+                "y": 1204.75,
+                "w": 450
+              },
+              "phoneBox": "button"
             },
             {
               "shot": "07-reserve-held",
               "box": "held",
-              "phoneBox": "panelPhone",
               "pad": 8,
-              "phonePad": 8,
               "label": "Next step",
               "title": "Reservation held",
               "alt": "The same page after reserving: the panel now reads Reservation held, complete the payment, with the time limit to pay and the 10 days to cancel.",
-              "text": "Pay before the deadline shown. Then you have 10 days to cancel and get the fee back."
+              "text": "Pay before the deadline shown. Then you have 10 days to cancel and get the fee back.",
+              "phoneShot": "07-reserve-held-n",
+              "phoneView": {
+                "x": 0,
+                "y": 1216,
+                "w": 450
+              }
             },
             {
               "shot": "07-reserve-won",
               "box": "opened",
-              "phoneBox": "openedPhone",
               "pad": 152,
-              "phonePad": 14,
               "label": "Payment confirmed",
               "title": "The address opens",
               "alt": "The top of the same deal page after OG confirmed the payment: the street address in the title, the wholesaler's name, phone and email, and under them the signed assignment and deal progress panels.",
-              "text": "After OG confirms your payment, the deal page shows the street address and the wholesaler's contact details."
+              "text": "After OG confirms your payment, the deal page shows the street address and the wholesaler's contact details.",
+              "phoneShot": "07-reserve-won-n",
+              "phoneView": {
+                "x": 7,
+                "y": 186,
+                "w": 436
+              }
             }
           ]
         }
@@ -560,11 +590,15 @@
             },
             {
               "box": "watched",
-              "phoneBox": "watchedPhone",
-              "phonePad": 10,
               "pad": 8,
               "title": "You choose the ZIPs",
-              "text": "You choose the ZIP codes to watch. The brief follows them."
+              "text": "You choose the ZIP codes to watch. The brief follows them.",
+              "phoneShot": "08-brief-n",
+              "phoneView": {
+                "x": 0,
+                "y": 690,
+                "w": 450
+              }
             }
           ]
         },

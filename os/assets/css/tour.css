@@ -320,7 +320,7 @@ html[data-layout="phone"] .t-beats { margin-top: var(--s-4); }
 html[data-layout="phone"] .t-ctl { padding-top: var(--s-4); }
 html[data-layout="phone"] .t-btn--next { flex: 1; justify-content: space-between; }
 html[data-layout="phone"] .t-under span:last-child:empty { display: none; }
-html[data-layout="phone"] .t-under[data-credit="1"] span:first-child { display: none; }
+html[data-layout="phone"] .t-under[data-credit="1"] span:first-child, .t-under[data-credit="2"] span:first-child { display: none; }
 html[data-layout="phone"] .t-cap { overflow-y: auto; padding-bottom: 0; scrollbar-width: none; }
 html[data-layout="phone"] .t-cap::-webkit-scrollbar { display: none; }
 html[data-layout="phone"] .t-count { flex: none; }

@@ -276,12 +276,18 @@
 
   /* ── camera for a step, snapped so the picture sits on whole device pixels ── */
   function beatOf(st) { return D.scenes[st.scene].beats[st.beat]; }
+  /* The picture a step shows. On a narrow stage a beat may have a picture of its own ("pshot"): the same screen of the app in a
+     narrow window, where long lines wrap instead of running out of the view. Its view and its lit box are read on that picture. */
+  function shotIdOf(sc, b) { return b.pshot && isNarrow(sc.frame) ? b.pshot : b.shot; }
   /* the box the light falls on. On a phone: the phone box; a beat that names its phone view and no phone box has no lit window there */
   function boxFor(sc, b) { return !isNarrow(sc.frame) ? b.box : b.pbox || (b.pview ? null : b.box); }
+  /* the light's margin around the lit window, in screen px: [top, right, bottom, left]. A phone beat can set its own ("phoneAir"). */
+  function airOf(sc, b) { var o = T.spotAir; return b.pair && isNarrow(sc.frame) ? b.pair : [o, o, o, o]; }
   function rectFor(st) {
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot], env = envOf(sc.frame), nar = isNarrow(sc.frame);
-    var info = { w: shot.w, h: shot.h, dpr: b.dpr || shot.dpr }, t;
-    if (nar && b.mode === 'box') t = { mode: 'view', box: phoneView(info, { view: b.pview, box: b.pbox || b.box, pad: b.ppad != null ? b.ppad : b.pad, keep: b.keep }) };
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), shot = D.shots[id], env = envOf(sc.frame), nar = isNarrow(sc.frame);
+    var info = { w: shot.w, h: shot.h, dpr: id !== b.shot ? shot.dpr : b.dpr || shot.dpr }, t;
+    if (id !== b.shot) t = { mode: 'view', box: b.pview };
+    else if (nar && b.mode === 'box') t = { mode: 'view', box: phoneView(info, { view: b.pview, box: b.pbox || b.box, pad: b.ppad != null ? b.ppad : b.pad, keep: b.keep }) };
     else t = { mode: b.mode, box: b.box, pad: b.pad, y: b.y, keep: b.keep };
     var r = camRect(info, t, env);
     var u = env.sw / r.w * L.dpr;
@@ -337,10 +343,11 @@
   function photoUrl(P) { return FI && P.fallback ? P.fallback : P.src; }
   function need(st) {
     if (!st || st.type !== 'beat') return null;
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot], f = L.frames[sc.frame], r = rectFor(st);
-    var det = b.det ? ((isNarrow(sc.frame) && b.det.p) || b.det.d || null) : null;
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), own = id !== b.shot, shot = D.shots[id], f = L.frames[sc.frame], r = rectFor(st);
+    var det = b.det && !own ? ((isNarrow(sc.frame) && b.det.p) || b.det.d || null) : null;
     if (det && !covers(det, r)) det = b.det.d && covers(b.det.d, r) ? b.det.d : null;      // a crop is used only when it fills the whole view
-    var out = { base: fileUrl(b.shot, shot, f.sw * L.dpr), det: null, detInfo: det, rect: r };
+    /* a phone's own picture has no sharp crop: its file is chosen for the part in view (the whole picture is small) */
+    var out = { base: fileUrl(id, shot, f.sw * L.dpr * (own ? shot.w / r.w : 1)), det: null, detInfo: det, rect: r };
     if (det) out.det = fileUrl(det.name, det, det.w * (f.sw / r.w) * L.dpr);
     return out;
   }
@@ -404,9 +411,9 @@
     this.fit.style.transform = 'scale(' + (f.sw / s.w) + ')';
   };
   Slot.prototype.build = function (st, A) {
-    var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot];
+    var sc = D.scenes[st.scene], b = sc.beats[st.beat], id = shotIdOf(sc, b), shot = D.shots[id];
     this.world.textContent = '';
-    this.shotId = b.shot; this.shot = shot; this.step = st;
+    this.shotId = id; this.shot = shot; this.step = st;
     this.fitTo(sc.frame);
     this.world.style.width = shot.w + 'px'; this.world.style.height = shot.h + 'px';
     place(A.base, 0, 0, shot.w, shot.h, 't-pic');
@@ -523,20 +530,32 @@
     nudge(el);
     return fin(tl.add(el, fadeFrames(1, 0), { duration: T.dur2 / 2 })).then(function () { el.textContent = txt; nudge(el); tl.add(el, fadeFrames(0, 1), { duration: T.dur2 / 2 }); });
   }
+  /* A narrow stage has room in its bar for the address and one short tag. So the note about AI pictures stands under the
+     frame there, and an address that would not fit whole shows the site's name alone: nothing in the bar is ever cut. */
+  function wordsOf(sc) {
+    var nar = isNarrow(sc.frame), ai = sc.ai ? 'AI images' : '';
+    return { nar: nar, tag: ai && !nar ? 'Sample data · ' + ai : 'Sample data', under: [sc.credit, ai && nar ? 'Photos are ' + ai : ''].filter(Boolean).join(' · ') };
+  }
+  function addrOf(sc) {
+    var a = sc.address || '', i = a.indexOf('/'), el = els.addr, was = el.textContent, fits;
+    if (i < 1) return a;
+    el.textContent = a; fits = el.scrollWidth <= el.clientWidth + 1; el.textContent = was;      // measured and put back before anything is painted
+    return fits ? a : a.slice(0, i);
+  }
   function setFrameWords(tl, sc) {
-    els.under.setAttribute('data-credit', sc.credit ? '1' : '0');
-    return Promise.all([
-      swapText(tl, els.addr, sc.address || ''), swapText(tl, els.tag, sc.ai ? 'Sample data · AI images' : 'Sample data'), swapText(tl, els.credit, sc.credit || '')
-    ]);
+    var w = wordsOf(sc);
+    els.under.setAttribute('data-credit', !w.under ? '0' : w.nar ? '2' : '1');
+    if (!tl) els.tag.textContent = w.tag;                  // the address is measured beside the tag it will stand next to
+    return Promise.all([swapText(tl, els.addr, addrOf(sc)), swapText(tl, els.tag, w.tag), swapText(tl, els.credit, w.under)]);
   }
 
   /* ── the lit window: when the camera has landed, everything outside the main feature dims one step ── */
   function placeSpot(st) {
     var b = st && st.type === 'beat' ? beatOf(st) : null;
     if (!b || !b.hl || b.mode !== 'box' || front.step !== st) return false;
-    var box = boxFor(D.scenes[st.scene], b), r = front.rect, s = L.frame.sw / r.w, o = T.spotAir, W = L.frame.sw, H = L.frame.sh;
+    var sc = D.scenes[st.scene], box = boxFor(sc, b), r = front.rect, s = L.frame.sw / r.w, a = airOf(sc, b), W = L.frame.sw, H = L.frame.sh;
     if (!box) return false;
-    var x = (box.x - r.x) * s - o, y = (box.y - r.y) * s - o, w = box.w * s + 2 * o, hh = box.h * s + 2 * o;
+    var x = (box.x - r.x) * s - a[3], y = (box.y - r.y) * s - a[0], w = box.w * s + a[1] + a[3], hh = box.h * s + a[0] + a[2];
     var vw = Math.min(W, x + w) - Math.max(0, x), vh = Math.min(H, y + hh) - Math.max(0, y);
     if (vw <= 0 || vh <= 0 || vw * vh > W * H * 0.86) return false;       // the feature fills the screen: nothing to dim
     els.hl.style.left = Math.round(x) + 'px'; els.hl.style.top = Math.round(y) + 'px';
@@ -561,13 +580,13 @@
   function spotRide(tl, from, ra, rb, fn, dur) {
     var b = from && from.type === 'beat' ? beatOf(from) : null;
     if (!spotLit || !b || !b.hl || b.mode !== 'box') return;
-    var box = boxFor(D.scenes[from.scene], b), sw = L.frame.sw, o = T.spotAir, n = 48, out = [], same = Math.abs(ra.w - rb.w) < 0.01;
+    var sc = D.scenes[from.scene], box = boxFor(sc, b), sw = L.frame.sw, a = airOf(sc, b), n = 48, out = [], same = Math.abs(ra.w - rb.w) < 0.01;
     if (!box) return;
-    var s0 = sw / ra.w, x0 = (box.x - ra.x) * s0 - o, y0 = (box.y - ra.y) * s0 - o, w0 = box.w * s0 + 2 * o, h0 = box.h * s0 + 2 * o;
+    var s0 = sw / ra.w, x0 = (box.x - ra.x) * s0 - a[3], y0 = (box.y - ra.y) * s0 - a[0], w0 = box.w * s0 + a[1] + a[3], h0 = box.h * s0 + a[0] + a[2];
     for (var i = 0; i <= n; i++) {
       var e = fn(i / n), w = same ? ra.w : ra.w * Math.pow(rb.w / ra.w, e), u = same ? e : (w - ra.w) / (rb.w - ra.w), s = sw / w;
-      var x = (box.x - (ra.x + (rb.x - ra.x) * u)) * s - o, y = (box.y - (ra.y + (rb.y - ra.y) * u)) * s - o;
-      out.push({ offset: i / n, easing: 'linear', transform: 'translate3d(' + (x - x0).toFixed(3) + 'px,' + (y - y0).toFixed(3) + 'px,0) scale(' + ((box.w * s + 2 * o) / w0).toFixed(5) + ',' + ((box.h * s + 2 * o) / h0).toFixed(5) + ')' });
+      var x = (box.x - (ra.x + (rb.x - ra.x) * u)) * s - a[3], y = (box.y - (ra.y + (rb.y - ra.y) * u)) * s - a[0];
+      out.push({ offset: i / n, easing: 'linear', transform: 'translate3d(' + (x - x0).toFixed(3) + 'px,' + (y - y0).toFixed(3) + 'px,0) scale(' + ((box.w * s + a[1] + a[3]) / w0).toFixed(5) + ',' + ((box.h * s + a[0] + a[2]) / h0).toFixed(5) + ')' });
     }
     spotRiding = tl.add(els.hl, out, { duration: dur });
   }
@@ -833,10 +852,10 @@
   }
   /* inside a scene: the camera travels; a second picture of the same screen cross-fades in place */
   function travel(from, to, A) {
-    var tl = tlNow = new Timeline(), s = front, b = beatOf(to), shot = D.shots[b.shot];
+    var tl = tlNow = new Timeline(), s = front, b = beatOf(to), id = shotIdOf(D.scenes[to.scene], b), shot = D.shots[id];
     var ra = s.rect, rb = A.rect, tok = camToken(ra, rb), dur = tok.d, moves = Math.abs(ra.x - rb.x) + Math.abs(ra.y - rb.y) + Math.abs(ra.w - rb.w) > 0.01;
     spotOut(tl);
-    var oldDet = s.det, oldBase = s.base, swap = b.shot !== s.shotId;
+    var oldDet = s.det, oldBase = s.base, swap = id !== s.shotId;
     if (!moves) dur = swap ? T.sceneIn.d : T.detail.d;
     if (swap) {
       place(A.base, 0, 0, shot.w, shot.h, 't-pic'); A.base.alt = b.alt || D.scenes[to.scene].alt || ''; A.base.dataset.u = A.baseUrl;
@@ -845,7 +864,7 @@
     }
     var keepDet = oldDet && A.det && oldDet.dataset.u === A.detUrl && !swap;
     if (A.det && !keepDet) { s.addDet(A, 0.001); } else if (keepDet) { A.det = null; s.det = oldDet; } else s.det = null;
-    s.step = to; s.shotId = b.shot; s.shot = shot; s.rect = rb;
+    s.step = to; s.shotId = id; s.shot = shot; s.rect = rb;
     var cap = captionTo(tl, capOf(to));
     return frames2().then(function () {
       if (moves) { s.world.style.transform = camCss(shot, rb); tl.add(s.world, camFrames(shot, ra, rb, tok.fn), { duration: dur }); spotRide(tl, from, ra, rb, tok.fn, dur); }
@@ -865,6 +884,18 @@
     });
   }
 
+  /* A camera move needs the old picture and the new one in one layout: the same picture, or another capture of the same width.
+     A step whose picture is laid out differently (a phone's own picture after the wide screen, or back) dissolves in instead.
+     On a phone's own tall page two more cases dissolve. A step far down the same page: a move of several screens in one second
+     would rush past everything in between (measured: 3.7 screens in 1.3 s); a move of about one screen stays a move, like a
+     finger's scroll. And another capture seen from another place: two different pages cross-fading while the camera moves is
+     a blur of two texts; only where the view stays put (the same card in its next state) does the picture change in place. */
+  function sameLayout(to, A) {
+    var b = beatOf(to), id = shotIdOf(D.scenes[to.scene], b), r = front.rect, q = A && A.rect, lim = id === front.shotId ? 1.3 : 0.15;
+    if (id !== front.shotId && !(front.shot && D.shots[id].w === front.shot.w)) return false;
+    return !(id !== b.shot && r && q && (Math.abs(q.y - r.y) > lim * r.h || Math.abs(q.x - r.x) > lim * r.w));
+  }
+
   var pushed = 0;
   function run(idx, o) {
     var from = cur >= 0 ? steps[cur] : null, to = steps[idx];
@@ -878,7 +909,7 @@
     prepare(to).then(function (A) {
       clearTimeout(slow); root.removeAttribute('data-loading');
       var sameFrame = from && from.type === 'beat' && to.type === 'beat' && D.scenes[from.scene].frame === D.scenes[to.scene].frame;
-      if (sameFrame && from.scene === to.scene && !reduced() && front.step === from) return travel(from, to, A);
+      if (sameFrame && from.scene === to.scene && !reduced() && front.step === from && sameLayout(to, A)) return travel(from, to, A);
       if (sameFrame) return dissolve(from, to, A);
       return through(from, to, A);
     }).catch(function (e) {
@@ -931,13 +962,26 @@
       applyFrame(sc.frame);
       [front, back].forEach(function (s) { if (s.shot) s.fitTo(sc.frame); });
       if (busy) { dirty = true; return; }
+      if (els.device.style.visibility === 'visible') setFrameWords(null, sc);     // the bar's room changed with the stage
       if (front.step === st) {
-        front.rect = rectFor(st);
-        front.world.style.transform = camCss(front.shot, front.rect);
-        if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+        if (front.shotId !== shotIdOf(sc, beatOf(st))) reshot(st);           // the stage crossed the phone limit: this step has another picture there
+        else {
+          front.rect = rectFor(st);
+          front.world.style.transform = camCss(front.shot, front.rect);
+          if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+        }
       }
       clearTimeout(upTimer); upTimer = setTimeout(upgrade, 260);
     } else { applyFrame(L.kind || 'browser'); fitCard(); }
+  }
+  /* after a resize the step on screen needs its other picture (the phone's own, or the wide one): put in place when it is decoded */
+  function reshot(st) {
+    var stamp = L.stamp;
+    prepare(st).then(function (A) {
+      if (!A || !A.base || busy || L.stamp !== stamp || front.step !== st) return;
+      front.build(st, A);
+      if (+getComputedStyle(els.hl).opacity > 0 && !placeSpot(st)) { if (els.hl._free) els.hl._free.cancel(); els.hl.style.opacity = '0'; }
+    }, noop);
   }
   /* the window changed size during a move: glide the short distance to the new layout's camera instead of snapping */
   function resettle() {
@@ -953,6 +997,7 @@
     if (busy) return;
     var st = steps[cur], n = need(st);
     if (!n || front.step !== st) return;
+    if (front.shotId !== shotIdOf(D.scenes[st.scene], beatOf(st))) return;      // its other picture is on the way (reshot)
     var stamp = L.stamp;
     if (front.base && front.base.dataset.u !== n.base) take(n.base).then(function (img) {
       if (busy || L.stamp !== stamp || front.step !== st) return;

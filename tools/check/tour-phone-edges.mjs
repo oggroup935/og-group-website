@@ -13,7 +13,8 @@
  * Needs the capture masters (the folder tools/encode-shots.mjs reads).
  *
  * How to fix a failure: give the beat a "phoneView" { x, y, w } in the manifest whose edges run through empty space
- * (keep "phoneBox" only when it names one thing inside that view), then run this again.
+ * (keep "phoneBox" only when it names one thing inside that view), then run this again. When the lines of the screen are
+ * wider than any phone view, capture the screen in a narrow window and name that picture in the beat's "phoneShot".
  */
 import { createRequire } from "node:module";
 import { Cam, readManifest, capturesDir, shotLoader, resolveTour } from "../tour-lib.mjs";
@@ -25,15 +26,15 @@ try { sharp = require("sharp"); } catch { sharp = require("/home/user/demo-env/n
 /* Close-ups whose lines are wider than any phone view of a desktop screen. Each waits for a capture of the app at phone width
    (there the lines wrap). The number is the ink it has today: the check fails if it grows. */
 const WAIT = {
-  admin: { "upload/2": 245, "upload/3": 16.5, "follow-ups/2": 86, "deal/2": 309, "deal/3": 100.5, "buyers-invite/2": 32.5, "integrations/2": 14 },
-  sales: { "new-people/2": 100, "follow-ups/2": 125.5, "acquisition/2": 15 },
-  investor: { "deal-research/2": 269, "deal-room/2": 407, "reserve/2": 27, "reserve/3": 16.5, "reserve/4": 30.5, "brief/2": 8.5 },
+  admin: {},
+  sales: {},
+  investor: {},
 };
-/* Close-ups that show a map: a map is a picture, and its own labels may end at the edge. */
+/* Close-ups whose edge runs through a picture: a map (its own labels may end at the edge) or a photo of a house. */
 const MAPS = {
   admin: ["market/2", "new-city-map/2"],
   sales: ["field-intel/3", "market/2"],
-  investor: [],
+  investor: ["deal-research/2"],
 };
 
 const args = process.argv.slice(2), flag = (n) => args.includes("--" + n), val = (n, d) => (args.includes("--" + n) ? args[args.indexOf("--" + n) + 1] : d);
@@ -91,11 +92,11 @@ for (const tour of tours) {
   const wait = WAIT[tour] || {}, maps = MAPS[tour] || [], gray = new Map(), used = new Set();
   for (const d of res.details) {
     if (d.frame === "phone") continue;                          // a phone frame shows its picture whole
-    const s = res.shots.get(d.shot), key = d.scene + "/" + d.beat;
-    if (!gray.has(d.shot)) gray.set(d.shot, await loadGray(s));
-    const v = d.ptarget.box, c = edges(gray.get(d.shot), v);
+    const sid = d.pshot || d.shot, s = res.shots.get(sid), key = d.scene + "/" + d.beat;      // a phone's own picture ("phoneShot") is measured on that picture
+    if (!gray.has(sid)) gray.set(sid, await loadGray(s));
+    const v = d.ptarget.box, c = edges(gray.get(sid), v);
     const where = Object.entries(c.sides).filter(([, x]) => x[0] > 0).map(([k, x]) => `${k} ${x[0]}`).join(", ");
-    const line = `${tour} ${key}  [${d.shot}]  view ${Math.round(v.x)},${Math.round(v.y)} ${Math.round(v.w)}x${Math.round(v.h)}  ink ${c.ink}${where ? " (" + where + ")" : ""}  along ${c.along}  crossings ${c.cross}`;
+    const line = `${tour} ${key}  [${sid}]  view ${Math.round(v.x)},${Math.round(v.y)} ${Math.round(v.w)}x${Math.round(v.h)}  ink ${c.ink}${where ? " (" + where + ")" : ""}  along ${c.along}  crossings ${c.cross}`;
     seen++;
     if (maps.includes(key)) { used.add(key); if (ALL) console.log("map   " + line); }
     else if (key in wait) {
