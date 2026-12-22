@@ -15,6 +15,9 @@
     phoneL:     { sw: 479, sh: 299.375, maxScale: MAX_PHONE, minScale: MIN_PHONE, pad: PAD_PHONE },
     phoneFrame: { sw: 390, sh: 844, maxScale: 99, pad: PAD_PHONE }
   };
+  /* The phone stage every narrow screen copies. A close-up is framed once, for this stage; a narrower or wider phone shows
+     that same part of the picture, smaller or larger, never less of it. So a framing that was checked holds on every phone. */
+  var REF_PHONE = { sw: 406, sh: 253.75, maxScale: MAX_PHONE, minScale: MIN_PHONE, pad: PAD_PHONE };
 
   /**
    * The camera rectangle (picture layout px) for one beat.
@@ -22,11 +25,15 @@
    * box: the box plus padding (and every "keep" box), grown to the screen's shape, never closer than the picture's real
    * pixels allow on a 2x display (scale <= dpr / 2), kept inside the picture. On a narrow screen (env.minScale) the view
    * is never wider than sw / minScale: a feature larger than that is shown from its top-left corner.
+   * view: exactly this part of the picture (its width; the height follows the screen's shape, about the box's middle).
    */
   function camRect(shot, t, env) {
     var A = env.sw / env.sh, fullW = shot.w, fullH = fullW / A, r, b = t && t.box;
     if (!t || !b || t.mode === 'full') {
       r = { x: 0, y: (t && t.y) || 0, w: fullW, h: fullH };
+    } else if (t.mode === 'view') {
+      var vw = Math.min(b.w, fullW), vh = vw / A;
+      r = { x: b.x + (b.w - vw) / 2, y: b.h == null ? b.y : b.y + (b.h - vh) / 2, w: vw, h: vh };
     } else if (t.mode === 'glide') {
       var m = t.pad == null ? 32 : t.pad;
       r = { x: 0, w: fullW, h: fullH, y: b.h + 2 * m <= fullH ? b.y + b.h / 2 - fullH / 2 : b.y - m };
@@ -52,7 +59,13 @@
     return r;
   }
 
-  var Cam = { rect: camRect, REF_ENVS: REF_ENVS, NARROW: NARROW, clamp: clamp };
+  /* The part of the picture a close-up shows on a phone: the view the beat names ("view"), else the phone box framed on the
+     reference phone stage. t {view, box, pad, keep}. */
+  function phoneView(shot, t) {
+    return t.view || camRect(shot, { mode: 'box', box: t.box, pad: t.pad, keep: t.keep }, REF_PHONE);
+  }
+
+  var Cam = { rect: camRect, phoneView: phoneView, REF_ENVS: REF_ENVS, REF_PHONE: REF_PHONE, NARROW: NARROW, clamp: clamp };
   if (typeof module === 'object' && module.exports) module.exports = Cam;
   if (typeof document === 'undefined') return;
 
@@ -263,10 +276,14 @@
 
   /* ── camera for a step, snapped so the picture sits on whole device pixels ── */
   function beatOf(st) { return D.scenes[st.scene].beats[st.beat]; }
-  function boxFor(sc, b) { return isNarrow(sc.frame) && b.pbox ? b.pbox : b.box; }
+  /* the box the light falls on. On a phone: the phone box; a beat that names its phone view and no phone box has no lit window there */
+  function boxFor(sc, b) { return !isNarrow(sc.frame) ? b.box : b.pbox || (b.pview ? null : b.box); }
   function rectFor(st) {
     var sc = D.scenes[st.scene], b = sc.beats[st.beat], shot = D.shots[b.shot], env = envOf(sc.frame), nar = isNarrow(sc.frame);
-    var r = camRect({ w: shot.w, h: shot.h, dpr: b.dpr || shot.dpr }, { mode: b.mode, box: boxFor(sc, b), pad: nar && b.ppad != null ? b.ppad : b.pad, y: b.y, keep: b.keep }, env);
+    var info = { w: shot.w, h: shot.h, dpr: b.dpr || shot.dpr }, t;
+    if (nar && b.mode === 'box') t = { mode: 'view', box: phoneView(info, { view: b.pview, box: b.pbox || b.box, pad: b.ppad != null ? b.ppad : b.pad, keep: b.keep }) };
+    else t = { mode: b.mode, box: b.box, pad: b.pad, y: b.y, keep: b.keep };
+    var r = camRect(info, t, env);
     var u = env.sw / r.w * L.dpr;
     r.x = Math.round(r.x * u) / u; r.y = Math.round(r.y * u) / u;
     if (shot.w >= r.w && r.x + r.w > shot.w) r.x = Math.floor((shot.w - r.w) * u) / u;
@@ -518,6 +535,7 @@
     var b = st && st.type === 'beat' ? beatOf(st) : null;
     if (!b || !b.hl || b.mode !== 'box' || front.step !== st) return false;
     var box = boxFor(D.scenes[st.scene], b), r = front.rect, s = L.frame.sw / r.w, o = T.spotAir, W = L.frame.sw, H = L.frame.sh;
+    if (!box) return false;
     var x = (box.x - r.x) * s - o, y = (box.y - r.y) * s - o, w = box.w * s + 2 * o, hh = box.h * s + 2 * o;
     var vw = Math.min(W, x + w) - Math.max(0, x), vh = Math.min(H, y + hh) - Math.max(0, y);
     if (vw <= 0 || vh <= 0 || vw * vh > W * H * 0.86) return false;       // the feature fills the screen: nothing to dim
@@ -544,6 +562,7 @@
     var b = from && from.type === 'beat' ? beatOf(from) : null;
     if (!spotLit || !b || !b.hl || b.mode !== 'box') return;
     var box = boxFor(D.scenes[from.scene], b), sw = L.frame.sw, o = T.spotAir, n = 48, out = [], same = Math.abs(ra.w - rb.w) < 0.01;
+    if (!box) return;
     var s0 = sw / ra.w, x0 = (box.x - ra.x) * s0 - o, y0 = (box.y - ra.y) * s0 - o, w0 = box.w * s0 + 2 * o, h0 = box.h * s0 + 2 * o;
     for (var i = 0; i <= n; i++) {
       var e = fn(i / n), w = same ? ra.w : ra.w * Math.pow(rb.w / ra.w, e), u = same ? e : (w - ra.w) / (rb.w - ra.w), s = sw / w;

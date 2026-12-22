@@ -60,8 +60,14 @@ function build(tour, capArg) {
     if (!s) throw new Error(`${sc.id} beat ${bi + 1}: shot "${b.shot}" is not encoded; run encode-shots again`);
     if (s.w !== R.shots.get(b.shot).w) throw new Error(`shot "${b.shot}" changed since it was encoded; run encode-shots again`);
     shots[b.shot] = { w: s.w, h: s.h, dpr: s.dpr, widths: [...s.widths].sort((a, b) => a - b), f: files(s) };
+    if (b.pshot) {                                               // the picture a phone shows on this beat
+      const ps = idx.shots[b.pshot];
+      if (!ps) throw new Error(`${sc.id} beat ${bi + 1}: phone shot "${b.pshot}" is not encoded; run encode-shots again`);
+      if (ps.w !== R.shots.get(b.pshot).w) throw new Error(`shot "${b.pshot}" changed since it was encoded; run encode-shots again`);
+      shots[b.pshot] = { w: ps.w, h: ps.h, dpr: ps.dpr, widths: [...ps.widths].sort((a, b) => a - b), f: files(ps) };
+    }
     if (b.mode === "box") {
-      const d = det(`${b.shot}--${sc.id}-${bi + 1}d`), p = det(`${b.shot}--${sc.id}-${bi + 1}p`);
+      const d = det(`${b.shot}--${sc.id}-${bi + 1}d`), p = b.pshot ? undefined : det(`${b.shot}--${sc.id}-${bi + 1}p`);
       if (d || p) b.det = { d, p };
       const dd = idx.details[`${b.shot}--${sc.id}-${bi + 1}d`];
       if (dd && dd.dpr && dd.dpr !== s.dpr) b.dpr = dd.dpr;      // a denser capture allows a deeper push-in

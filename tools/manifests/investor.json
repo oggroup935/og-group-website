@@ -318,9 +318,12 @@
             },
             {
               "box": "matchedList",
-              "phoneBox": "matchedTwo",
+              "phoneView": {
+                "x": 759,
+                "y": 213,
+                "w": 384
+              },
               "pad": 14,
-              "phonePad": 14,
               "text": "Only deals that fit your buy box arrive here, each with its match score."
             }
           ]
@@ -338,7 +341,11 @@
             },
             {
               "box": "buybox",
-              "phoneBox": "buyboxPhone",
+              "phoneView": {
+                "x": 145,
+                "y": 77,
+                "w": 392
+              },
               "pad": 14,
               "highlight": false,
               "text": "You say exactly what you buy. Only deals that fit it reach you."
@@ -398,8 +405,11 @@
             {
               "shot": "05-research-why",
               "box": "cards",
-              "phoneBox": "whyPhone",
-              "phonePad": 2,
+              "phoneView": {
+                "x": 145,
+                "y": 227,
+                "w": 412
+              },
               "label": "Further down",
               "title": "Why it reached you",
               "alt": "The same page further down: what the seller said, why this deal reached you and who is behind it.",
@@ -593,10 +603,13 @@
             {
               "shot": "09-sample-step5",
               "box": "whole",
+              "phoneView": {
+                "x": 121,
+                "y": 72,
+                "w": 440
+              },
               "pad": 0,
               "highlight": false,
-              "phoneBox": "stepHead",
-              "phonePad": 6,
               "label": "Step 5 of 6",
               "title": "See each step first",
               "alt": "The sample deal, step 5 of 6: where the address, the wholesaler's contact, the deal room and the signed assignment appear.",
@@ -624,9 +637,12 @@
             },
             {
               "box": "dealsBlock",
-              "phoneBox": "dealsPhone",
+              "phoneView": {
+                "x": 141,
+                "y": 140,
+                "w": 496
+              },
               "pad": 20,
-              "phonePad": 14,
               "text": "Buyers see only that business's open deals, each with price, ARV and estimated repairs."
             }
           ]

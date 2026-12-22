@@ -1394,7 +1394,7 @@
    }
   },
   "03-my-deals--my-deals-2p": {
-   "x": 756,
+   "x": 757,
    "y": 211,
    "w": 388,
    "h": 244,
@@ -1407,18 +1407,18 @@
    "f": {
     "726": {
      "avif": [
-      "bf6b6a2e",
-      21601
+      "7d7e449a",
+      21695
      ]
     },
     "1452": {
      "avif": [
-      "25a719ef",
-      46425
+      "5c80f8da",
+      46155
      ],
      "jpg": [
-      "13e9712d",
-      116549
+      "f284c116",
+      115966
      ]
     }
    }
@@ -1454,31 +1454,31 @@
    }
   },
   "02-buybox--buy-box-2p": {
-   "x": 136,
-   "y": 67,
-   "w": 411,
-   "h": 260,
+   "x": 143,
+   "y": 75,
+   "w": 396,
+   "h": 249,
    "dpr": 4,
-   "density": 3.5307,
+   "density": 3.6658,
    "widths": [
-    1451,
+    1452,
     726
    ],
    "f": {
     "726": {
      "avif": [
-      "c984ef73",
-      18518
+      "766ecce1",
+      18358
      ]
     },
-    "1451": {
+    "1452": {
      "avif": [
-      "192e049b",
-      39186
+      "ac10b391",
+      39725
      ],
      "jpg": [
-      "ee81d54b",
-      103307
+      "66d6fcb5",
+      100934
      ]
     }
    }
@@ -1514,31 +1514,31 @@
    }
   },
   "04-board--deal-board-2p": {
-   "x": 798,
-   "y": 319,
-   "w": 364,
-   "h": 229,
+   "x": 799,
+   "y": 320,
+   "w": 362,
+   "h": 227,
    "dpr": 4,
    "density": 4,
    "widths": [
-    1456,
-    728
+    1448,
+    724
    ],
    "f": {
-    "728": {
+    "724": {
      "avif": [
-      "d43e1998",
-      28704
+      "ea241ee3",
+      27950
      ]
     },
-    "1456": {
+    "1448": {
      "avif": [
-      "211d9415",
-      54322
+      "99dc2753",
+      51332
      ],
      "jpg": [
-      "4d0ac4b3",
-      134073
+      "7ae49670",
+      135011
      ]
     }
    }
@@ -1634,12 +1634,12 @@
    }
   },
   "05-research-why--deal-research-3p": {
-   "x": 148,
-   "y": 228,
-   "w": 407,
-   "h": 257,
+   "x": 143,
+   "y": 225,
+   "w": 416,
+   "h": 262,
    "dpr": 4,
-   "density": 3.5658,
+   "density": 3.4879,
    "widths": [
     1451,
     726
@@ -1647,18 +1647,18 @@
    "f": {
     "726": {
      "avif": [
-      "f734e7b0",
-      25235
+      "5963e228",
+      24763
      ]
     },
     "1451": {
      "avif": [
-      "e206999e",
-      53588
+      "d48069d3",
+      52665
      ],
      "jpg": [
-      "83da41ef",
-      131575
+      "1003d00f",
+      123393
      ]
     }
    }
@@ -2024,31 +2024,31 @@
    }
   },
   "08-brief--brief-2p": {
-   "x": 296,
-   "y": 639,
-   "w": 364,
-   "h": 227,
+   "x": 316,
+   "y": 663,
+   "w": 324,
+   "h": 203,
    "dpr": 4,
    "density": 4,
    "widths": [
-    1456,
-    728
+    1296,
+    648
    ],
    "f": {
-    "728": {
+    "648": {
      "avif": [
-      "04f18ba5",
-      18978
+      "a990823a",
+      16584
      ]
     },
-    "1456": {
+    "1296": {
      "avif": [
-      "22f7dffb",
-      32821
+      "ec980a33",
+      27301
      ],
      "jpg": [
-      "34ea1bbb",
-      105283
+      "d346a24b",
+      89435
      ]
     }
    }
@@ -2114,31 +2114,31 @@
    }
   },
   "09-sample-step5--sample-deal-2p": {
-   "x": 137,
-   "y": 91,
-   "w": 409,
-   "h": 257,
+   "x": 119,
+   "y": 70,
+   "w": 444,
+   "h": 279,
    "dpr": 4,
-   "density": 3.564,
+   "density": 3.2659,
    "widths": [
-    1458,
-    729
+    1450,
+    725
    ],
    "f": {
-    "729": {
+    "725": {
      "avif": [
-      "7a399215",
-      21078
+      "9a008269",
+      19440
      ]
     },
-    "1458": {
+    "1450": {
      "avif": [
-      "b031fb8a",
-      41511
+      "94fb92d2",
+      40965
      ],
      "jpg": [
-      "a3b3ef73",
-      123286
+      "6ef5a966",
+      118934
      ]
     }
    }
@@ -2174,31 +2174,31 @@
    }
   },
   "10-buyer-portal--buyer-portal-2p": {
-   "x": 136,
-   "y": 55,
-   "w": 411,
-   "h": 260,
+   "x": 139,
+   "y": 138,
+   "w": 500,
+   "h": 314,
    "dpr": 4,
-   "density": 3.5307,
+   "density": 2.8972,
    "widths": [
-    1451,
-    726
+    1449,
+    725
    ],
    "f": {
-    "726": {
+    "725": {
      "avif": [
-      "5a37ca0d",
-      31977
+      "ca32d0a7",
+      15785
      ]
     },
-    "1451": {
+    "1449": {
      "avif": [
-      "d09aa961",
-      70676
+      "2df3d8b3",
+      42839
      ],
      "jpg": [
-      "edc5b101",
-      151954
+      "f9034ea9",
+      94870
      ]
     }
    }
@@ -2276,25 +2276,25 @@
    "max": 21
   },
   "03-my-deals--my-deals-2p-1452.avif": {
-   "key": "00e8185147d49e36",
-   "file": "03-my-deals--my-deals-2p-1452.25a719ef.avif",
-   "bytes": 46425,
-   "psnr": 50.39,
-   "max": 16
+   "key": "0dc02a3479f83fdc",
+   "file": "03-my-deals--my-deals-2p-1452.5c80f8da.avif",
+   "bytes": 46155,
+   "psnr": 50.37,
+   "max": 20
   },
   "03-my-deals--my-deals-2p-1452.jpg": {
-   "key": "453624463c049fb5",
-   "file": "03-my-deals--my-deals-2p-1452.13e9712d.jpg",
-   "bytes": 116549,
-   "psnr": 47.49,
-   "max": 30
+   "key": "99c3eed4591930e7",
+   "file": "03-my-deals--my-deals-2p-1452.f284c116.jpg",
+   "bytes": 115966,
+   "psnr": 47.5,
+   "max": 31
   },
   "03-my-deals--my-deals-2p-726.avif": {
-   "key": "b3b242eec4785414",
-   "file": "03-my-deals--my-deals-2p-726.bf6b6a2e.avif",
-   "bytes": 21601,
-   "psnr": 48.8,
-   "max": 18
+   "key": "03d59a00c2f39dea",
+   "file": "03-my-deals--my-deals-2p-726.7d7e449a.avif",
+   "bytes": 21695,
+   "psnr": 48.89,
+   "max": 19
   },
   "02-buybox-1280.avif": {
    "key": "54c3bb6d125058df",
@@ -2366,26 +2366,26 @@
    "psnr": 50.43,
    "max": 18
   },
-  "02-buybox--buy-box-2p-1451.avif": {
-   "key": "52e40a05203bfba3",
-   "file": "02-buybox--buy-box-2p-1451.192e049b.avif",
-   "bytes": 39186,
-   "psnr": 50.95,
+  "02-buybox--buy-box-2p-1452.avif": {
+   "key": "bb2c5a16b241f66a",
+   "file": "02-buybox--buy-box-2p-1452.ac10b391.avif",
+   "bytes": 39725,
+   "psnr": 51.28,
    "max": 15
   },
-  "02-buybox--buy-box-2p-1451.jpg": {
-   "key": "2578b8aeba067bc5",
-   "file": "02-buybox--buy-box-2p-1451.ee81d54b.jpg",
-   "bytes": 103307,
-   "psnr": 48.36,
-   "max": 19
+  "02-buybox--buy-box-2p-1452.jpg": {
+   "key": "945ca154b1ed5184",
+   "file": "02-buybox--buy-box-2p-1452.66d6fcb5.jpg",
+   "bytes": 100934,
+   "psnr": 48.42,
+   "max": 18
   },
   "02-buybox--buy-box-2p-726.avif": {
-   "key": "bab2bb24df34d528",
-   "file": "02-buybox--buy-box-2p-726.c984ef73.avif",
-   "bytes": 18518,
-   "psnr": 50,
-   "max": 16
+   "key": "886bba8e5ef41893",
+   "file": "02-buybox--buy-box-2p-726.766ecce1.avif",
+   "bytes": 18358,
+   "psnr": 49.87,
+   "max": 15
   },
   "04-board-1280.avif": {
    "key": "9533fbdf18c3725e",
@@ -2457,25 +2457,25 @@
    "psnr": 45.12,
    "max": 20
   },
-  "04-board--deal-board-2p-1456.avif": {
-   "key": "09c6dbba97c497ad",
-   "file": "04-board--deal-board-2p-1456.211d9415.avif",
-   "bytes": 54322,
-   "psnr": 50.11,
+  "04-board--deal-board-2p-1448.avif": {
+   "key": "fc39c8d43fbd2b5a",
+   "file": "04-board--deal-board-2p-1448.99dc2753.avif",
+   "bytes": 51332,
+   "psnr": 50.2,
    "max": 20
   },
-  "04-board--deal-board-2p-1456.jpg": {
-   "key": "6187c89e1993a687",
-   "file": "04-board--deal-board-2p-1456.4d0ac4b3.jpg",
-   "bytes": 134073,
-   "psnr": 46.39,
-   "max": 31
+  "04-board--deal-board-2p-1448.jpg": {
+   "key": "0efdda18f9888d9a",
+   "file": "04-board--deal-board-2p-1448.7ae49670.jpg",
+   "bytes": 135011,
+   "psnr": 46.31,
+   "max": 29
   },
-  "04-board--deal-board-2p-728.avif": {
-   "key": "902f5f82375d4ba1",
-   "file": "04-board--deal-board-2p-728.d43e1998.avif",
-   "bytes": 28704,
-   "psnr": 48.2,
+  "04-board--deal-board-2p-724.avif": {
+   "key": "a68dfbb5aac65e34",
+   "file": "04-board--deal-board-2p-724.ea241ee3.avif",
+   "bytes": 27950,
+   "psnr": 48.27,
    "max": 15
   },
   "05-research-top-1280.avif": {
@@ -2640,25 +2640,25 @@
    "max": 21
   },
   "05-research-why--deal-research-3p-1451.avif": {
-   "key": "fe4efeb8a1e3b1fc",
-   "file": "05-research-why--deal-research-3p-1451.e206999e.avif",
-   "bytes": 53588,
-   "psnr": 49.78,
-   "max": 15
+   "key": "d4b80533d84420c1",
+   "file": "05-research-why--deal-research-3p-1451.d48069d3.avif",
+   "bytes": 52665,
+   "psnr": 49.85,
+   "max": 16
   },
   "05-research-why--deal-research-3p-1451.jpg": {
-   "key": "e0bf1df0abd60ab0",
-   "file": "05-research-why--deal-research-3p-1451.83da41ef.jpg",
-   "bytes": 131575,
-   "psnr": 46.8,
-   "max": 27
+   "key": "8b7353f59125d2e4",
+   "file": "05-research-why--deal-research-3p-1451.1003d00f.jpg",
+   "bytes": 123393,
+   "psnr": 47.08,
+   "max": 30
   },
   "05-research-why--deal-research-3p-726.avif": {
-   "key": "1e2bcf4f79f429a8",
-   "file": "05-research-why--deal-research-3p-726.f734e7b0.avif",
-   "bytes": 25235,
-   "psnr": 48.68,
-   "max": 16
+   "key": "408f6d7c7317f14b",
+   "file": "05-research-why--deal-research-3p-726.5963e228.avif",
+   "bytes": 24763,
+   "psnr": 48.74,
+   "max": 15
   },
   "05-research-comps-1280.avif": {
    "key": "b46904336b1e778b",
@@ -3304,26 +3304,26 @@
    "psnr": 49.99,
    "max": 17
   },
-  "08-brief--brief-2p-1456.avif": {
-   "key": "5803e2d24a627a38",
-   "file": "08-brief--brief-2p-1456.22f7dffb.avif",
-   "bytes": 32821,
-   "psnr": 51.42,
-   "max": 20
+  "08-brief--brief-2p-1296.avif": {
+   "key": "3f5d31846195499a",
+   "file": "08-brief--brief-2p-1296.ec980a33.avif",
+   "bytes": 27301,
+   "psnr": 51.1,
+   "max": 19
   },
-  "08-brief--brief-2p-1456.jpg": {
-   "key": "37137c8074b5dfd1",
-   "file": "08-brief--brief-2p-1456.34ea1bbb.jpg",
-   "bytes": 105283,
-   "psnr": 47.47,
-   "max": 29
+  "08-brief--brief-2p-1296.jpg": {
+   "key": "3269d635e4702f4a",
+   "file": "08-brief--brief-2p-1296.d346a24b.jpg",
+   "bytes": 89435,
+   "psnr": 47.38,
+   "max": 27
   },
-  "08-brief--brief-2p-728.avif": {
-   "key": "edcf322fe90d26e4",
-   "file": "08-brief--brief-2p-728.04f18ba5.avif",
-   "bytes": 18978,
-   "psnr": 49.77,
-   "max": 14
+  "08-brief--brief-2p-648.avif": {
+   "key": "5b2eb550665631e0",
+   "file": "08-brief--brief-2p-648.a990823a.avif",
+   "bytes": 16584,
+   "psnr": 49.54,
+   "max": 15
   },
   "09-how-it-works-1280.avif": {
    "key": "a4a438dd1261aab7",
@@ -3514,26 +3514,26 @@
    "psnr": 47.28,
    "max": 31
   },
-  "09-sample-step5--sample-deal-2p-1458.avif": {
-   "key": "e70c49c0367cb8ef",
-   "file": "09-sample-step5--sample-deal-2p-1458.b031fb8a.avif",
-   "bytes": 41511,
-   "psnr": 50.12,
-   "max": 17
-  },
-  "09-sample-step5--sample-deal-2p-1458.jpg": {
-   "key": "b70c104e58ab2388",
-   "file": "09-sample-step5--sample-deal-2p-1458.a3b3ef73.jpg",
-   "bytes": 123286,
-   "psnr": 46.91,
-   "max": 30
-  },
-  "09-sample-step5--sample-deal-2p-729.avif": {
-   "key": "8481830f415274a0",
-   "file": "09-sample-step5--sample-deal-2p-729.7a399215.avif",
-   "bytes": 21078,
-   "psnr": 47.26,
+  "09-sample-step5--sample-deal-2p-1450.avif": {
+   "key": "fc69e454de8628ad",
+   "file": "09-sample-step5--sample-deal-2p-1450.94fb92d2.avif",
+   "bytes": 40965,
+   "psnr": 50.07,
    "max": 20
+  },
+  "09-sample-step5--sample-deal-2p-1450.jpg": {
+   "key": "b2fbe55396d80299",
+   "file": "09-sample-step5--sample-deal-2p-1450.6ef5a966.jpg",
+   "bytes": 118934,
+   "psnr": 46.97,
+   "max": 31
+  },
+  "09-sample-step5--sample-deal-2p-725.avif": {
+   "key": "5633dec68c765d45",
+   "file": "09-sample-step5--sample-deal-2p-725.9a008269.avif",
+   "bytes": 19440,
+   "psnr": 48.64,
+   "max": 18
   },
   "10-buyer-portal-1280.avif": {
    "key": "1c060e4a9aa56d8a",
@@ -3605,27 +3605,27 @@
    "psnr": 48.94,
    "max": 19
   },
-  "10-buyer-portal--buyer-portal-2p-1451.avif": {
-   "key": "dfdf98b8bfe862f4",
-   "file": "10-buyer-portal--buyer-portal-2p-1451.d09aa961.avif",
-   "bytes": 70676,
-   "psnr": 48.93,
-   "max": 19
+  "10-buyer-portal--buyer-portal-2p-1449.avif": {
+   "key": "8292752d200c3675",
+   "file": "10-buyer-portal--buyer-portal-2p-1449.2df3d8b3.avif",
+   "bytes": 42839,
+   "psnr": 49.69,
+   "max": 15
   },
-  "10-buyer-portal--buyer-portal-2p-1451.jpg": {
-   "key": "3433627d452bd951",
-   "file": "10-buyer-portal--buyer-portal-2p-1451.edc5b101.jpg",
-   "bytes": 151954,
-   "psnr": 46.27,
-   "max": 26
+  "10-buyer-portal--buyer-portal-2p-1449.jpg": {
+   "key": "06185bd77a68512f",
+   "file": "10-buyer-portal--buyer-portal-2p-1449.f9034ea9.jpg",
+   "bytes": 94870,
+   "psnr": 48.45,
+   "max": 28
   },
-  "10-buyer-portal--buyer-portal-2p-726.avif": {
-   "key": "8b30b3ba470fef49",
-   "file": "10-buyer-portal--buyer-portal-2p-726.5a37ca0d.avif",
-   "bytes": 31977,
-   "psnr": 47.6,
-   "max": 20
+  "10-buyer-portal--buyer-portal-2p-725.avif": {
+   "key": "018871b54c2b269e",
+   "file": "10-buyer-portal--buyer-portal-2p-725.ca32d0a7.avif",
+   "bytes": 15785,
+   "psnr": 49.35,
+   "max": 15
   }
  },
- "encodedAt": "2026-12-22T11:27:23.603Z"
+ "encodedAt": "2026-12-22T15:20:03.958Z"
 }

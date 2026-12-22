@@ -57,7 +57,7 @@
               "label": "Pick for me", "title": "One press fills your list",
               "text": "Type how many people you want and press Pick for me." },
             { "shot": "02-pool-after", "box": { "x": 263, "y": 452, "w": 978, "h": 51 }, "pad": 16.6,
-              "phoneBox": { "x": 253, "y": 416, "w": 344, "h": 212 }, "phonePad": 4,
+              "phoneView": { "x": 244, "y": 415, "w": 486 },
               "label": "After the press", "title": "One press fills your list",
               "alt": "The Pool tab after the press: a green line says 50 people were added to the list.",
               "text": "The app adds the highest-scoring people nobody has picked yet to your list for today." }
@@ -73,7 +73,8 @@
               "phoneBox": { "x": 273, "y": 325, "w": 291, "h": 157 }, "phonePad": 6,
               "title": "Know why before you dial",
               "text": "Each card shows why to call, a rough after-repair value (ARV) and a suggested top offer." },
-            { "name": "New people", "shot": "03-new-person-result", "box": "what", "phonePad": 14,
+            { "name": "New people", "shot": "03-new-person-result", "box": "what",
+              "phoneView": { "x": 255, "y": 393, "w": 614 }, "phoneBox": "what",
               "label": "After you dial", "title": "Then say what happened",
               "alt": "The same card after dialing: the question What happened, a large Answered button and four other results.",
               "text": "Your phone dials. Then tell the app what happened. Answered opens the full call screen." }
@@ -181,7 +182,7 @@
           "beats": [
             { "text": "Waiting for Photos lists the owners who promised photos and have not sent them yet." },
             { "box": { "x": 1001, "y": 192, "w": 75, "h": 434 }, "pad": 108.625,
-              "phoneBox": { "x": 1001, "y": 192, "w": 75, "h": 213 }, "phonePad": 14,
+              "phoneView": { "x": 884, "y": 173, "w": 378 }, "phoneBox": { "x": 1001, "y": 192, "w": 75, "h": 213 },
               "label": "The badge", "title": "The longest wait first",
               "text": "The badge shows how long you have waited for each owner's photos." }
           ]
@@ -193,7 +194,7 @@
           "beats": [
             { "text": "My Tasks is your to-do list, with a due date on every job." },
             { "box": { "x": 240, "y": 98, "w": 1040, "h": 650 }, "pad": 0, "highlight": false,
-              "phoneBox": { "x": 249, "y": 246, "w": 342, "h": 209 }, "phonePad": 4,
+              "phoneView": { "x": 229, "y": 240, "w": 382 },
               "title": "Late jobs come first",
               "text": "Jobs are grouped by when they are due, with the overdue ones at the top." }
           ]
