@@ -1,0 +1,495 @@
+{
+  "about": [
+    "Screen pictures of the main page (os/index.html) and the sales rep page (os/reps.html).",
+    "One entry per slot. Run: node tools/encode-site.mjs   (add --force to re-encode everything, --only slot,slot for a few).",
+    "shot = <tour>/<id> under capturesDir. The tool takes <id>.png (the 4x master) when it exists, else preview/<id>.jpg (1x, boxes drawn: a stand-in, reported as 'waiting for master').",
+    "fallback = another shot used until the wanted shot exists at all (reported as 'waiting for shot').",
+    "crop = [x, y, w, h] in CSS px of the picture (the same units as the boxes in the capture .json). No crop = the whole picture.",
+    "box = the name of a box in the capture .json, used as the crop (pad = px of air around it).",
+    "ratio = the shape the page expects (w:h). The tool stops with a clear message when the crop has another shape.",
+    "widths = output widths in real pixels. File names: <slot>-<width>.avif and .webp in outDir. The pages name these files, so a new master needs no page edit.",
+    "Camera boxes of the feature chapters live in the pages as data-cam attributes, in the same CSS px. If a box here changes, change the matching data-cam (os/index.html says which)."
+  ],
+  "capturesDir": "/home/user/demo-env/capture/out",
+  "outDir": "os/assets/img/site/screens",
+  "settings": {
+    "avif": {
+      "quality": 84,
+      "effort": 5,
+      "chromaSubsampling": "4:4:4"
+    },
+    "webp": {
+      "quality": 92,
+      "smartSubsample": true,
+      "effort": 5
+    },
+    "kernel": "lanczos3",
+    "v": 1
+  },
+  "slots": {
+    "window": {
+      "use": "main page, the lit window (the Lobby), desktop. Frame widths are stepped in CSS (1180, 1120, 960, 800, 640) and each has an exact 1x and 2x file.",
+      "shot": "admin-a/01-lobby-goals",
+      "crop": [
+        0,
+        0,
+        1280,
+        808
+      ],
+      "ratio": "1280:808",
+      "widths": [
+        640,
+        800,
+        960,
+        1120,
+        1180,
+        1280,
+        1600,
+        1920,
+        2240,
+        2360
+      ]
+    },
+    "window-phone": {
+      "use": "the lit window on phones: top left of the Lobby, shown at 0.6 scale (456 CSS px wide)",
+      "shot": "admin-a/01-lobby-goals",
+      "crop": [
+        0,
+        0,
+        760,
+        800
+      ],
+      "ratio": "760:800",
+      "widths": [
+        456,
+        912,
+        1368
+      ]
+    },
+    "card-admin": {
+      "use": "tour card A: top left of the Leads Center at half scale (400 CSS px), 0.6 scale on phones",
+      "shot": "admin-a/03-leads-center",
+      "crop": [
+        0,
+        0,
+        800,
+        500
+      ],
+      "ratio": "16:10",
+      "widths": [
+        400,
+        800,
+        960,
+        1440
+      ]
+    },
+    "card-sales": {
+      "use": "tour card B: top left of My Workspace",
+      "shot": "sales/01-workspace",
+      "crop": [
+        0,
+        0,
+        800,
+        500
+      ],
+      "ratio": "16:10",
+      "widths": [
+        400,
+        800,
+        960,
+        1440
+      ]
+    },
+    "card-investor": {
+      "use": "tour card C: top left of the buy box screen (no map in this crop on purpose: a map crop would lose its credit line)",
+      "shot": "investors/02-buybox",
+      "crop": [
+        0,
+        0,
+        800,
+        500
+      ],
+      "ratio": "16:10",
+      "widths": [
+        400,
+        800,
+        960,
+        1440
+      ]
+    },
+    "lobby": {
+      "use": "chapter 4a base picture: the whole Lobby band. The camera starts on its top 1280 x 800.",
+      "shot": "admin-a/01-lobby-goals",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "lobby-goal": {
+      "use": "chapter 4a sharp crop where the camera lands (desktop): two goal cards. Same numbers as data-cam 'to' of the Lobby chapter.",
+      "shot": "admin-a/01-lobby-goals",
+      "crop": [
+        268,
+        398,
+        656,
+        410
+      ],
+      "ratio": "16:10",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "lobby-goal-phone": {
+      "use": "chapter 4a sharp crop on phones: one goal card. Same numbers as data-cam 'phone' of the Lobby chapter.",
+      "shot": "admin-a/01-lobby-goals",
+      "crop": [
+        596,
+        465,
+        328,
+        205
+      ],
+      "ratio": "16:10",
+      "widths": [
+        720,
+        1080
+      ]
+    },
+    "newcity": {
+      "use": "chapter 4b base picture: the whole Open a new city screen during a real run (steps 1 to 3 done with their counts, step 4 working). Since the app's wording change of 22.12 (step 4 and panel 3) nothing on this screen is kept off the site. The camera starts on its top 1280 x 800.",
+      "shot": "admin-b/07-newcity-midrun",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "newcity-steps": {
+      "use": "chapter 4b sharp crop where the camera lands (desktop): the seven steps of the run, each with its source. The same box as 'run' of the Admin tour's new-city scene. Same numbers as data-cam 'to' of the Market Map chapter.",
+      "shot": "admin-b/07-newcity-midrun",
+      "crop": [
+        250,
+        443,
+        640,
+        400
+      ],
+      "ratio": "16:10",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "newcity-steps-phone": {
+      "use": "chapter 4b sharp crop on phones: steps 1 to 6 with their sources (inside the card, ends in the gap before step 7). Same numbers as data-cam 'phone'.",
+      "shot": "admin-b/07-newcity-midrun",
+      "crop": [
+        267,
+        483.5,
+        474,
+        296.25
+      ],
+      "ratio": "16:10",
+      "widths": [
+        720,
+        1080
+      ]
+    },
+    "field-comps": {
+      "use": "chapter 4c, layer 1 of 4 ('comps'). The four layers are the Field Map's own full-screen view, all with the same boxes (map 13, 104.5, 818 x 648), so one crop serves all: 1280 x 736 (40:23, whole pixels at every width) from y 17, which keeps the filter chips at the top and Google's credit line at the bottom inside.",
+      "shot": "admin-a/04-field-full-comps",
+      "ratio": "40:23",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ],
+      "crop": [
+        0,
+        17,
+        1280,
+        736
+      ]
+    },
+    "field-comps-phone": {
+      "use": "chapter 4c on phones, layer 'comps': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "shot": "admin-a/04-field-full-comps",
+      "ratio": "554:590",
+      "widths": [
+        700,
+        1050
+      ],
+      "crop": [
+        222.6,
+        104.5,
+        608.4,
+        648
+      ]
+    },
+    "field-leads": {
+      "use": "chapter 4c, layer 2 of 4 ('leads').",
+      "shot": "admin-a/04-field-full-leads",
+      "ratio": "40:23",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ],
+      "crop": [
+        0,
+        17,
+        1280,
+        736
+      ]
+    },
+    "field-leads-phone": {
+      "use": "chapter 4c on phones, layer 'leads': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "shot": "admin-a/04-field-full-leads",
+      "ratio": "554:590",
+      "widths": [
+        700,
+        1050
+      ],
+      "crop": [
+        222.6,
+        104.5,
+        608.4,
+        648
+      ]
+    },
+    "field-investors": {
+      "use": "chapter 4c, layer 3 of 4 ('investors'). There is no shot with buyer demand alone: this is the view with everything on, buyer demand included.",
+      "shot": "admin-a/04-field-full-all",
+      "ratio": "40:23",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ],
+      "crop": [
+        0,
+        17,
+        1280,
+        736
+      ]
+    },
+    "field-investors-phone": {
+      "use": "chapter 4c on phones, layer 'investors': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "shot": "admin-a/04-field-full-all",
+      "ratio": "554:590",
+      "widths": [
+        700,
+        1050
+      ],
+      "crop": [
+        222.6,
+        104.5,
+        608.4,
+        648
+      ]
+    },
+    "field-research": {
+      "use": "chapter 4c, layer 4 of 4 ('research').",
+      "shot": "admin-a/04-field-full-research",
+      "ratio": "40:23",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ],
+      "crop": [
+        0,
+        17,
+        1280,
+        736
+      ]
+    },
+    "field-research-phone": {
+      "use": "chapter 4c on phones, layer 'research': the right part of the map only (map box 13, 104.5, 818 x 648), at about 0.58 scale, with the line 'Map data ©2026 Google' inside. CSS expects 554:590 (.layers on phones).",
+      "shot": "admin-a/04-field-full-research",
+      "ratio": "554:590",
+      "widths": [
+        700,
+        1050
+      ],
+      "crop": [
+        222.6,
+        104.5,
+        608.4,
+        648
+      ]
+    },
+    "followups": {
+      "use": "chapter 4d base picture: the whole Follow-Ups band. The camera starts on its top 1280 x 800.",
+      "shot": "admin-a/07-follow-ups",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "followups-call": {
+      "use": "chapter 4d sharp crop where the camera lands (desktop): two callbacks with their call notes whole (the note is 685 px wide: a narrower crop cuts its sentences). Same numbers as data-cam 'to' of the Follow-Ups chapter.",
+      "shot": "admin-a/07-follow-ups",
+      "crop": [
+        242,
+        623,
+        704,
+        440
+      ],
+      "ratio": "16:10",
+      "widths": [
+        640,
+        760,
+        1040,
+        1280,
+        1520
+      ]
+    },
+    "followups-call-phone": {
+      "use": "chapter 4d sharp crop on phones: one callback card, whole in height (the note's lines still run past the right edge: a phone-wide capture of this screen would be the full answer). Same numbers as data-cam 'phone'.",
+      "shot": "admin-a/07-follow-ups",
+      "crop": [
+        244,
+        630,
+        400,
+        250
+      ],
+      "ratio": "16:10",
+      "widths": [
+        720,
+        1080
+      ]
+    },
+    "reps-workspace": {
+      "use": "sales rep page, 'Where you work': the Sales Workspace home screen. Frame widths stepped in CSS (960, 800, 640).",
+      "shot": "sales/01-workspace",
+      "crop": [
+        0,
+        0,
+        1280,
+        800
+      ],
+      "ratio": "16:10",
+      "widths": [
+        640,
+        800,
+        960,
+        1280,
+        1600,
+        1920
+      ]
+    },
+    "reps-workspace-phone": {
+      "use": "the same on phones: top left at 0.6 scale (456 CSS px wide)",
+      "shot": "sales/01-workspace",
+      "crop": [
+        0,
+        0,
+        760,
+        800
+      ],
+      "ratio": "760:800",
+      "widths": [
+        456,
+        912,
+        1368
+      ]
+    },
+    "inv-buybox": {
+      "use": "investor page, step 1 base picture: the My Buy Box screen of the portal (1280 x 800).",
+      "shot": "investors/02-buybox",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-buybox-form": {
+      "use": "investor page, step 1 sharp crop where the camera lands (desktop): the whole buy box form. Same numbers as data-cam 'to'.",
+      "shot": "investors/02-buybox",
+      "crop": [140, 78, 1000, 625],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-buybox-form-phone": {
+      "use": "investor page, step 1 sharp crop on phones: the first rows of the left column (fields run past the right edge). Same numbers as data-cam 'phone'.",
+      "shot": "investors/02-buybox",
+      "crop": [150, 140, 400, 250],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-deals": {
+      "use": "investor page, step 2 base picture: the My Deals screen (1280 x 800). The map runs past the bottom of the window, so its credit is printed under the frame.",
+      "shot": "investors/03-my-deals",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-deals-list": {
+      "use": "investor page, step 2 sharp crop where the camera lands (desktop): the three matched deals whole, a strip of the market map on the left. Same numbers as data-cam 'to'.",
+      "shot": "investors/03-my-deals",
+      "crop": [526, 216, 614, 383.75],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-deals-list-phone": {
+      "use": "investor page, step 2 sharp crop on phones: two matched deals, whole. Same numbers as data-cam 'phone'.",
+      "shot": "investors/03-my-deals",
+      "crop": [766, 217, 368, 230],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-research": {
+      "use": "investor page, step 3 base picture: the deal research page (1280 x 1060). The camera starts on its top 1280 x 800.",
+      "shot": "investors/05-research-top",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-research-numbers": {
+      "use": "investor page, step 3 sharp crop where the camera lands (desktop): the photo's lower part, the photo strip, and price, ARV and repair estimate. Same numbers as data-cam 'to'.",
+      "shot": "investors/05-research-top",
+      "crop": [142, 440, 600, 375],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-research-numbers-phone": {
+      "use": "investor page, step 3 sharp crop on phones: the photo strip, price and ARV. Same numbers as data-cam 'phone'.",
+      "shot": "investors/05-research-top",
+      "crop": [146, 566, 400, 250],
+      "ratio": "16:10",
+      "widths": [720, 1080]
+    },
+    "inv-reserve": {
+      "use": "investor page, step 4 base picture: the deal page in a 900 px window, taken tall (900 x 1000): the sold comps on the map above, the reserve panel below. In this narrower window the panel's long lines wrap, so the close-up holds them whole. The map's own credit line is in the picture.",
+      "shot": "investors/07-reserve-open-n900t",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-reserve-panel": {
+      "use": "investor page, step 4 sharp crop where the camera lands (desktop): the last sold comps, the reserve panel whole and the two buttons. Same numbers as data-cam 'to'.",
+      "shot": "investors/07-reserve-open-n900t",
+      "crop": [18, 459, 864, 540],
+      "ratio": "16:10",
+      "widths": [640, 760, 1040, 1280, 1520]
+    },
+    "inv-reserve-pbase": {
+      "use": "investor page, step 4 on PHONES: a base picture of its own, from the phone capture of the same screen (390 px wide), so every line of the panel wraps and reads whole. The camera travels down from the sold comps to the panel (data-cam 'p'). No separate close-up: this picture is already the size of the frame.",
+      "shot": "investors/07-reserve-open-phone",
+      "crop": [0, 256, 390, 523],
+      "widths": [720, 1080]
+    }
+  }
+}

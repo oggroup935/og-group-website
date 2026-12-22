@@ -1,0 +1,216 @@
+{
+  "tour": "sales",
+  "name": "Sales Workspace tour",
+  "world": "sales",
+  "captures": "sales",
+  "description": "For sales reps. The app lines up who to call, shows the numbers for each call and keeps every callback.",
+  "intro": {
+    "title": "A sales rep's day, call by call.",
+    "text": "For sales reps. The app lines up who to call, shows the numbers for each call and keeps every callback.",
+    "photo": { "src": "/os/assets/img/site/photos/intro-sales-1600.avif", "fallback": "/os/assets/img/site/photos/intro-sales-1600.webp", "alt": "AI-generated image: a small desk at dusk with a lamp on, a notebook and a headset.", "position": "50% 60%" }
+  },
+  "end": {
+    "photo": { "src": "/os/assets/img/site/photos/end-card-1600.avif", "fallback": "/os/assets/img/site/photos/end-card-1600.webp", "alt": "AI-generated image: an open front door at dusk with the porch light on.", "position": "50% 45%" }
+  },
+  "others": [
+    { "name": "Admin", "href": "/os/tour_admin.html" },
+    { "name": "Investor Portal", "href": "/os/tour_investor.html" }
+  ],
+  "shots": {
+    "01-workspace": { "crop": { "x": 0, "y": 0, "w": 1280, "h": 818 } },
+    "04-call-top": { "crop": { "x": 0, "y": 0, "w": 1280, "h": 800 }, "boxes": { "frame": { "x": 10, "y": 109, "w": 728, "h": 452 } } },
+    "05-dialer": { "boxes": { "say": { "x": 360, "y": 400, "w": 444, "h": 86 } } },
+    "06-sidekick": { "boxes": { "frame": { "x": 436, "y": 95.5, "w": 632, "h": 392 } } },
+    "07-field-intel": { "boxes": { "credit": { "x": 249, "y": 776, "w": 570, "h": 24 } } },
+    "08-acq-desk": { "boxes": { "frame": { "x": 598, "y": 686, "w": 348, "h": 18 } } },
+    "08-acq-negotiation": { "boxes": { "frame": { "x": 262, "y": 134, "w": 686, "h": 425.75 } } }
+  },
+  "chapters": [
+    {
+      "id": "day", "title": "Start the day", "text": "The first screen a sales rep opens.", "card": false,
+      "scenes": [
+        {
+          "id": "workspace", "shot": "01-workspace", "address": "ogdeals.company/rep", "mapCredit": false,
+          "name": "My Workspace", "title": "Your day in one look",
+          "alt": "My Workspace: a greeting, five counts for today, the next best lead, hot leads and follow-ups due.",
+          "beats": [
+            { "text": "My Workspace opens your day: your leads, your calls and the follow-ups that are due." },
+            { "box": { "x": 249, "y": 341, "w": 321, "h": 453 }, "pad": 24.5,
+              "phoneBox": { "x": 249, "y": 351, "w": 321, "h": 217 }, "phonePad": 4,
+              "title": "The lead to call first",
+              "text": "The app picks your next best lead and tells you why." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose", "title": "Fill today's list", "text": "Fill today's calling list, then go through it one person at a time.",
+      "scenes": [
+        {
+          "id": "pool", "shot": "02-pool-before", "address": "ogdeals.company/rep/queue",
+          "name": "My Calls: Pool", "title": "Choose who you call today",
+          "alt": "My Calls, the Pool tab: filters, the Pick 50 for me button and a list of people free to pick, best first.",
+          "beats": [
+            { "text": "My Calls is your calling list for today. In the Pool you choose who goes on it." },
+            { "box": { "x": 240, "y": 98, "w": 1024, "h": 640 }, "pad": 0, "highlight": false,
+              "phoneBox": { "x": 1016, "y": 190, "w": 229, "h": 84 }, "phonePad": 45.5,
+              "label": "Pick for me", "title": "One press fills your list",
+              "text": "Type how many people you want and press Pick for me." },
+            { "shot": "02-pool-after", "box": { "x": 263, "y": 452, "w": 978, "h": 51 }, "pad": 16.6,
+              "phoneBox": { "x": 253, "y": 416, "w": 344, "h": 212 }, "phonePad": 4,
+              "label": "After the press", "title": "One press fills your list",
+              "alt": "The Pool tab after the press: a green line says 50 people were added to the list.",
+              "text": "The app adds the highest-scoring people nobody has picked yet to your list for today." }
+          ]
+        },
+        {
+          "id": "new-people", "shot": "03-new-person", "address": "ogdeals.company/rep/queue",
+          "name": "My Calls: New people", "title": "One person at a time",
+          "alt": "My Calls, the New people tab: one person's card with the reason to call, two figures and a Call button, and the list of who is next.",
+          "beats": [
+            { "name": "New people", "text": "The New people tab takes you through your list, one person at a time." },
+            { "name": "New people", "box": { "x": 273, "y": 322, "w": 590, "h": 231.5 }, "pad": 38,
+              "phoneBox": { "x": 273, "y": 325, "w": 291, "h": 157 }, "phonePad": 6,
+              "title": "Know why before you dial",
+              "text": "Each card shows why to call, a rough after-repair value (ARV) and a suggested top offer." },
+            { "name": "New people", "shot": "03-new-person-result", "box": "what", "phonePad": 14,
+              "label": "After you dial", "title": "Then say what happened",
+              "alt": "The same card after dialing: the question What happened, a large Answered button and four other results.",
+              "text": "Your phone dials. Then tell the app what happened. Answered opens the full call screen." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call", "title": "On the call", "text": "The page you work from during a call, and two ways to dial.",
+      "photo": { "src": "/os/assets/img/site/photos/ch-calls-1600.avif", "fallback": "/os/assets/img/site/photos/ch-calls-1600.webp", "alt": "AI-generated image: a desk by a window at night with a lamp on, a phone and a notepad.", "position": "50% 60%" },
+      "scenes": [
+        {
+          "id": "call-screen", "shot": "04-call-top", "address": "ogdeals.company/leads/call", "keep": "frame", "mapCredit": false,
+          "name": "Call screen", "title": "One page for one call",
+          "alt": "The call screen for one owner: the card Why this call matters with five figures, the house and the owner, and an offer calculator.",
+          "beats": [
+            { "text": "One page holds everything for one call: the owner, the house and the numbers." },
+            { "box": "mao", "title": "The numbers before you dial",
+              "text": "Five figures sit at the top, from the owner's price to the suggested top offer." }
+          ]
+        },
+        {
+          "id": "dialer", "shot": "05-dialer", "address": "ogdeals.company/rep/dialer", "keep": "say",
+          "name": "Power Dialer", "title": "Call from the app",
+          "alt": "The Power Dialer before a session: today's counts, the line The system dials. You talk to humans. and a Start session button.",
+          "beats": [
+            { "text": "The Power Dialer dials the people in your pool, so you do not dial by hand." },
+            { "box": { "x": 228, "y": 327, "w": 704, "h": 440 }, "pad": 0, "highlight": false,
+              "phoneBox": { "x": 362, "y": 404, "w": 440, "h": 77 }, "phonePad": 0,
+              "title": "You talk, it dials",
+              "text": "It tries each person's best numbers and brings you in only when a person answers." }
+          ]
+        },
+        {
+          "id": "sidekick", "shot": "06-sidekick", "address": "ogdeals.company/rep/companion", "keep": "frame",
+          "name": "Sidekick", "title": "Beside the dialer you use",
+          "alt": "Sidekick: a narrow card for one owner with the address, the phone number, two figures and buttons for the result of the call.",
+          "beats": [
+            { "text": "Sidekick is a small companion for calls you make with another dialer." },
+            { "box": { "x": 538, "y": 142, "w": 428, "h": 166 }, "title": "Who you are calling",
+              "text": "The card shows who you are calling, the ARV and a suggested top offer." }
+          ]
+        },
+        {
+          "id": "sidekick-phone", "shot": "06-sidekick-phone", "frame": "phone", "address": "ogdeals.company/rep/companion",
+          "name": "Sidekick on a phone", "title": "Also on your phone",
+          "alt": "Sidekick on a phone: the same owner card with two figures and the result buttons.",
+          "beats": [
+            { "name": "Sidekick", "label": "On a phone", "text": "The same card fills the screen, with the result buttons below." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leads", "title": "Work your leads", "text": "Your leads on the map, the area research around them, and one desk for the owners you already spoke with.",
+      "scenes": [
+        {
+          "id": "field-intel", "shot": "07-field-intel", "address": "ogdeals.company/rep/map",
+          "mapCredit": "Map data ©2026 Google", "keep": "credit",
+          "name": "Field Intel", "title": "Your leads on the map",
+          "alt": "Field Intel as it opens: six counts, the layer buttons and the top of a map of the Cleveland area with a list of areas beside it.",
+          "beats": [
+            { "text": "Field Intel puts your own leads on one map, with sold homes and area research around them." },
+            { "shot": "07-field-intel-map", "label": "Full screen", "title": "The whole map",
+              "alt": "Field Intel in its full-screen view: a map with lead dots, outlined work areas, sold price tags and a list of areas.",
+              "text": "The map takes the whole window. The list beside it shows the best areas and your work areas." },
+            { "box": { "x": 13, "y": 229, "w": 818, "h": 491 }, "pad": 0, "highlight": false,
+              "title": "Leads and sold homes",
+              "text": "Each dot is one of your leads. The price tags are homes sold near them." }
+          ]
+        },
+        {
+          "id": "market", "shot": "07-market", "address": "ogdeals.company/rep/market",
+          "mapCredit": "Map data ©2026 Google", "keep": "credit",
+          "name": "Market Map", "title": "Check the area first",
+          "alt": "The Market Map: ZIP areas around Cleveland colored by the rent-first grade, with the color buttons and the legend.",
+          "beats": [
+            { "text": "The Market Map is your business's area research, open for you to read." },
+            { "box": { "x": 248, "y": 82, "w": 1008, "h": 718 }, "pad": 0, "title": "One color for each ZIP",
+              "text": "Before a call, find the ZIP. Its color shows how rent there compares with home prices." }
+          ]
+        },
+        {
+          "id": "acquisition", "shot": "08-acq-desk", "address": "ogdeals.company/rep/acquisition",
+          "mapCredit": "Map data ©2026 Google", "keep": "frame",
+          "name": "Acquisition Mode", "title": "One owner at a time",
+          "alt": "Acquisition Mode: a queue of seven owners on the left, one owner's house on a map in the middle, and the next step and the valuation on the right.",
+          "beats": [
+            { "text": "Acquisition Mode is one desk for the owners you already spoke with." },
+            { "shot": "08-acq-negotiation", "box": { "x": 277, "y": 193, "w": 656, "h": 77 }, "pad": 6,
+              "title": "Asking price and the gap",
+              "alt": "Acquisition Mode further down: one row of four figures with the owner's asking price, two offer figures and the gap between them.",
+              "text": "One row keeps the owner's asking price beside the suggested top offer, and the gap between them." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "promises", "title": "Keep every promise", "text": "Photos an owner promised, small jobs with a due date, and every callback you owe.",
+      "scenes": [
+        {
+          "id": "photos", "shot": "09-photos", "address": "ogdeals.company/rep/photos",
+          "name": "Waiting for Photos", "title": "Photos you are waiting for",
+          "alt": "Waiting for Photos: six owners, each with a badge that says how long the photos have been awaited.",
+          "beats": [
+            { "text": "Waiting for Photos lists the owners who promised photos and have not sent them yet." },
+            { "box": { "x": 1001, "y": 192, "w": 75, "h": 434 }, "pad": 108.625,
+              "phoneBox": { "x": 1001, "y": 192, "w": 75, "h": 213 }, "phonePad": 14,
+              "label": "The badge", "title": "The longest wait first",
+              "text": "The badge shows how long you have waited for each owner's photos." }
+          ]
+        },
+        {
+          "id": "tasks", "shot": "09-tasks", "address": "ogdeals.company/rep/tasks",
+          "name": "My Tasks", "title": "Small jobs, one list",
+          "alt": "My Tasks: three counters, a line to add a task, and the tasks grouped as overdue, due today and upcoming.",
+          "beats": [
+            { "text": "My Tasks is your to-do list, with a due date on every job." },
+            { "box": { "x": 240, "y": 98, "w": 1040, "h": 650 }, "pad": 0, "highlight": false,
+              "phoneBox": { "x": 249, "y": 246, "w": 342, "h": 209 }, "phonePad": 4,
+              "title": "Late jobs come first",
+              "text": "Jobs are grouped by when they are due, with the overdue ones at the top." }
+          ]
+        },
+        {
+          "id": "follow-ups", "shot": "10-followups", "address": "ogdeals.company/rep/follow-ups",
+          "name": "My Follow-Ups", "title": "Pick up where you stopped",
+          "alt": "My Follow-Ups: three counters and a list of callbacks, each card with a note of what happened on the last call.",
+          "beats": [
+            { "text": "My Follow-Ups lists everyone you promised to call back, the most overdue first." },
+            { "box": { "x": 249.5, "y": 641, "w": 1006, "h": 210.5 }, "pad": 17,
+              "phoneBox": { "x": 249.5, "y": 641, "w": 393, "h": 210.5 }, "phonePad": 14,
+              "title": "What happened on the call",
+              "text": "Each card shows what happened on the last call, so you pick up where you stopped." }
+          ]
+        }
+      ]
+    }
+  ]
+}

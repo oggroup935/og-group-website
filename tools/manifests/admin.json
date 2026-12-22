@@ -1,0 +1,1443 @@
+{
+  "tour": "admin",
+  "name": "Admin tour",
+  "world": "admin",
+  "captures": "admin",
+  "description": "The Admin tour of OG OS: every screen a business owner uses, from the first uploaded list to closing, shown with sample data.",
+  "intro": {
+    "title": "Your whole business, one screen at a time.",
+    "text": "For the business owner. Every screen of the Admin side: what it is for and its one main feature.",
+    "photo": {
+      "src": "/os/assets/img/site/photos/intro-admin-1600.avif",
+      "fallback": "/os/assets/img/site/photos/intro-admin-1600.webp",
+      "alt": "AI-generated image: a desk by a window at dusk, with a lamp on, a stack of paper, a set of keys and two mugs.",
+      "position": "50% 50%"
+    }
+  },
+  "end": {
+    "photo": {
+      "src": "/os/assets/img/site/photos/end-card-1600.avif",
+      "fallback": "/os/assets/img/site/photos/end-card-1600.webp",
+      "alt": "AI-generated image: an open front door at dusk, the porch light on and warm light inside."
+    }
+  },
+  "others": [
+    {
+      "name": "Sales Workspace",
+      "href": "/os/tour_sales.html"
+    },
+    {
+      "name": "Investor Portal",
+      "href": "/os/tour_investor.html"
+    }
+  ],
+  "shots": {
+    "01-lobby-goals": {
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 898
+      },
+      "boxes": {
+        "goalcard": {
+          "x": 286,
+          "y": 469,
+          "w": 307,
+          "h": 198
+        }
+      }
+    },
+    "02-import-check": {
+      "boxes": {
+        "counted": {
+          "x": 283,
+          "y": 399,
+          "w": 954,
+          "h": 81
+        },
+        "countedLeft": {
+          "x": 277,
+          "y": 399,
+          "w": 355,
+          "h": 81
+        }
+      }
+    },
+    "02-import-receipt": {
+      "boxes": {
+        "receiptView": {
+          "x": 283,
+          "y": 153,
+          "w": 954,
+          "h": 573
+        },
+        "receiptLeft": {
+          "x": 273,
+          "y": 203,
+          "w": 380,
+          "h": 240
+        }
+      }
+    },
+    "03-leads-center": {
+      "boxes": {
+        "cardsRow": {
+          "x": 262,
+          "y": 1119,
+          "w": 996,
+          "h": 274
+        },
+        "firstCardTop": {
+          "x": 265,
+          "y": 1122,
+          "w": 237,
+          "h": 186
+        }
+      }
+    },
+    "03-lead-archive": {
+      "boxes": {
+        "list": {
+          "x": 265,
+          "y": 512,
+          "w": 990,
+          "h": 288
+        },
+        "reasons2": {
+          "x": 659,
+          "y": 512,
+          "w": 379,
+          "h": 288
+        }
+      }
+    },
+    "04-field-intel": {
+      "boxes": {
+        "credit": {
+          "x": 265,
+          "y": 770,
+          "w": 553,
+          "h": 30
+        }
+      }
+    },
+    "04-field-full-area": {
+      "boxes": {
+        "areaPanel": {
+          "x": 848,
+          "y": 104,
+          "w": 420,
+          "h": 629
+        }
+      }
+    },
+    "06-call-screen": {
+      "boxes": {
+        "fiveTiles": {
+          "x": 49,
+          "y": 198.3,
+          "w": 659,
+          "h": 113
+        },
+        "threeTiles": {
+          "x": 49,
+          "y": 201,
+          "w": 392,
+          "h": 112
+        }
+      }
+    },
+    "07-follow-ups": {
+      "boxes": {
+        "heroLeft": {
+          "x": 248,
+          "y": 640,
+          "w": 393,
+          "h": 212
+        }
+      }
+    },
+    "08-power-dialer-pool": {
+      "boxes": {
+        "ranked": {
+          "x": 279,
+          "y": 440,
+          "w": 962,
+          "h": 312
+        },
+        "rankedLeft": {
+          "x": 314,
+          "y": 440,
+          "w": 379,
+          "h": 312
+        }
+      }
+    },
+    "09-call-log": {
+      "boxes": {
+        "rows": {
+          "x": 265,
+          "y": 434,
+          "w": 990,
+          "h": 322
+        },
+        "rowsLeft": {
+          "x": 265,
+          "y": 403,
+          "w": 379,
+          "h": 239.4
+        }
+      }
+    },
+    "09-sales-center": {
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 1238
+      },
+      "boxes": {
+        "reps": {
+          "x": 265,
+          "y": 700,
+          "w": 990,
+          "h": 532
+        },
+        "repLeft": {
+          "x": 255,
+          "y": 667.6,
+          "w": 366,
+          "h": 225.75
+        }
+      }
+    },
+    "09-rep-maya": {
+      "boxes": {
+        "callTiles": {
+          "x": 264,
+          "y": 277,
+          "w": 740,
+          "h": 73
+        },
+        "callsTile": {
+          "x": 264,
+          "y": 277,
+          "w": 238,
+          "h": 73
+        }
+      }
+    },
+    "09b-acquisition": {
+      "boxes": {
+        "credit": {
+          "x": 598,
+          "y": 785,
+          "w": 352,
+          "h": 15
+        },
+        "ownerCard": {
+          "x": 260,
+          "y": 262,
+          "w": 690,
+          "h": 146
+        }
+      }
+    },
+    "10-pipeline": {
+      "boxes": {
+        "twoDeals": {
+          "x": 264,
+          "y": 808,
+          "w": 992,
+          "h": 197
+        },
+        "twoStages": {
+          "x": 900,
+          "y": 808,
+          "w": 356,
+          "h": 197
+        }
+      }
+    },
+    "11-deal-contract-room": {
+      "crop": {
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 792
+      },
+      "boxes": {
+        "step3": {
+          "x": 45,
+          "y": 479,
+          "w": 773,
+          "h": 199
+        },
+        "step4": {
+          "x": 45,
+          "y": 696,
+          "w": 773,
+          "h": 96
+        }
+      }
+    },
+    "12-contracts": {
+      "boxes": {
+        "flagRow": {
+          "x": 265,
+          "y": 518,
+          "w": 990,
+          "h": 61
+        },
+        "flagRight": {
+          "x": 1010,
+          "y": 518,
+          "w": 245,
+          "h": 61
+        }
+      }
+    },
+    "12-my-contracts": {
+      "boxes": {
+        "papers": {
+          "x": 264,
+          "y": 230,
+          "w": 992,
+          "h": 362
+        }
+      }
+    },
+    "13-title": {
+      "boxes": {
+        "files": {
+          "x": 265,
+          "y": 364,
+          "w": 990,
+          "h": 276
+        },
+        "filesLeft": {
+          "x": 265,
+          "y": 364,
+          "w": 346,
+          "h": 206
+        }
+      }
+    },
+    "14-find-buyers": {
+      "boxes": {
+        "rankedList": {
+          "x": 25,
+          "y": 349,
+          "w": 1230,
+          "h": 425
+        },
+        "rankedLeft": {
+          "x": 21,
+          "y": 327,
+          "w": 299,
+          "h": 179.4
+        }
+      }
+    },
+    "01-investors-list": {
+      "boxes": {
+        "cards": {
+          "x": 264,
+          "y": 716.5,
+          "w": 992,
+          "h": 481
+        },
+        "card1top": {
+          "x": 255.5,
+          "y": 714.5,
+          "w": 329,
+          "h": 180
+        }
+      }
+    },
+    "02-import-file": {
+      "boxes": {
+        "importPhone": {
+          "x": 264,
+          "y": 213.3,
+          "w": 389.6,
+          "h": 206
+        }
+      }
+    },
+    "03-invite-buyers": {
+      "boxes": {
+        "invite": {
+          "x": 264,
+          "y": 228,
+          "w": 992,
+          "h": 396
+        },
+        "invitePhone": {
+          "x": 258,
+          "y": 384,
+          "w": 406,
+          "h": 240
+        }
+      }
+    },
+    "04-deal-board": {
+      "boxes": {
+        "boardPhone": {
+          "x": 264,
+          "y": 296.5,
+          "w": 378,
+          "h": 226
+        }
+      }
+    },
+    "05-comps-44125": {
+      "boxes": {
+        "zip": {
+          "x": 264,
+          "y": 104,
+          "w": 992,
+          "h": 596
+        },
+        "zipPhone": {
+          "x": 264,
+          "y": 204,
+          "w": 389,
+          "h": 237
+        }
+      }
+    },
+    "06-market-cleveland": {
+      "boxes": {
+        "credit": {
+          "x": 264,
+          "y": 723.5,
+          "w": 992,
+          "h": 30
+        }
+      }
+    },
+    "07-newcity-midrun": {
+      "boxes": {
+        "run": {
+          "x": 250,
+          "y": 443,
+          "w": 640,
+          "h": 400
+        },
+        "runPhone": {
+          "x": 276,
+          "y": 586,
+          "w": 392,
+          "h": 245
+        }
+      }
+    },
+    "08-newcity-map": {
+      "boxes": {
+        "credit": {
+          "x": 264,
+          "y": 723.5,
+          "w": 992,
+          "h": 30
+        }
+      }
+    },
+    "08-newcity-zip-32208": {
+      "boxes": {
+        "credit": {
+          "x": 264,
+          "y": 723.5,
+          "w": 608,
+          "h": 30
+        },
+        "panel": {
+          "x": 888,
+          "y": 257,
+          "w": 352,
+          "h": 497
+        }
+      }
+    },
+    "09-team": {
+      "boxes": {
+        "teamView": {
+          "x": 256,
+          "y": 88,
+          "w": 1008,
+          "h": 630
+        },
+        "teamPhone": {
+          "x": 258,
+          "y": 328,
+          "w": 354,
+          "h": 221
+        }
+      }
+    },
+    "09-tasks": {
+      "boxes": {
+        "overdueTasks": {
+          "x": 264,
+          "y": 284,
+          "w": 992,
+          "h": 229
+        },
+        "tasksPhone": {
+          "x": 258,
+          "y": 258,
+          "w": 400,
+          "h": 255
+        }
+      }
+    },
+    "10-finance": {
+      "boxes": {
+        "runwayPhone": {
+          "x": 534,
+          "y": 226,
+          "w": 324,
+          "h": 114
+        }
+      }
+    },
+    "11-integrations": {
+      "boxes": {
+        "connections": {
+          "x": 265,
+          "y": 322,
+          "w": 990,
+          "h": 171
+        },
+        "mapsCard": {
+          "x": 265,
+          "y": 322.75,
+          "w": 486.5,
+          "h": 68.25
+        },
+        "leftCardsPhone": {
+          "x": 244,
+          "y": 186.5,
+          "w": 520,
+          "h": 325
+        }
+      }
+    },
+    "12-business": {
+      "boxes": {
+        "detailsView": {
+          "x": 242,
+          "y": 192,
+          "w": 800,
+          "h": 500
+        },
+        "detailsPhone": {
+          "x": 258,
+          "y": 312,
+          "w": 342,
+          "h": 214
+        }
+      }
+    },
+    "08-newcity-zip-sources": {
+      "boxes": {
+        "salesLit": {
+          "x": 8,
+          "y": 242.6,
+          "w": 368,
+          "h": 138
+        }
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "start",
+      "title": "Start the day",
+      "card": false,
+      "text": "The first screen a business owner opens each day.",
+      "scenes": [
+        {
+          "id": "lobby",
+          "shot": "01-lobby-welcome",
+          "address": "ogdeals.company/admin",
+          "name": "Lobby",
+          "title": "Your day against your goals",
+          "alt": "The welcome card of OG OS, shown once over the Lobby screen.",
+          "beats": [
+            {
+              "label": "The first visit",
+              "title": "A welcome on day one",
+              "text": "The first time you open your workspace, the Lobby welcomes you."
+            },
+            {
+              "shot": "01-lobby-goals",
+              "label": "What it is for",
+              "alt": "The Lobby screen: a greeting, five counts for today and the goals panel.",
+              "text": "Every day after that, it greets you and shows where your business stands today."
+            },
+            {
+              "box": "goals",
+              "pad": 54,
+              "phoneBox": "goalcard",
+              "phonePad": 14,
+              "title": "Your goals, counted for you",
+              "text": "Set goals for the day, the week or the month. Each goal shows where you stand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "leads",
+      "title": "Bring in your leads",
+      "text": "Upload your lists and see every lead with its score. Leads you stop working stay on record.",
+      "photo": {
+        "src": "/os/assets/img/site/photos/ch-leads-1600.avif",
+        "fallback": "/os/assets/img/site/photos/ch-leads-1600.webp",
+        "alt": "AI-generated image: a white garden gate in front of a house with its lights on at dusk.",
+        "position": "50% 50%"
+      },
+      "scenes": [
+        {
+          "id": "upload",
+          "shot": "02-upload-center",
+          "address": "ogdeals.company/admin/import",
+          "name": "Upload",
+          "title": "One door for every list",
+          "alt": "The Upload Center: one box for your files and the list of your earlier uploads.",
+          "beats": [
+            {
+              "text": "Everything you bring into the app starts here: sellers, buyers and sold houses."
+            },
+            {
+              "shot": "02-import-check",
+              "box": "counted",
+              "pad": 30,
+              "phoneBox": "countedLeft",
+              "phonePad": 2,
+              "title": "Sorted before it is saved",
+              "alt": "The Check and import step: one uploaded file sorted into counted groups, before anything is saved.",
+              "text": "The app sorts every row into counted groups. Nothing is saved until you press Import."
+            },
+            {
+              "shot": "02-import-receipt",
+              "box": "receiptView",
+              "pad": 30,
+              "highlight": false,
+              "phoneBox": "receiptLeft",
+              "phonePad": 14,
+              "label": "After the import",
+              "title": "A receipt for every import",
+              "alt": "The Imported step: a receipt that says where the people of the file went.",
+              "text": "After the import, a receipt shows where everyone went. One Undo takes it all back."
+            }
+          ]
+        },
+        {
+          "id": "leads",
+          "shot": "03-leads-center",
+          "address": "ogdeals.company/admin/leads",
+          "name": "Leads Center",
+          "title": "Every lead, scored",
+          "alt": "The Leads Center: tabs, an overview of the whole list and, lower down, one card for each lead.",
+          "beats": [
+            {
+              "text": "The Leads Center holds every lead your business is working, with a score for each."
+            },
+            {
+              "box": "cardsRow",
+              "pad": 49,
+              "phoneBox": "firstCardTop",
+              "phonePad": 14,
+              "title": "One card per lead",
+              "text": "Each card shows the score, the next step and an estimated value."
+            }
+          ]
+        },
+        {
+          "id": "lead-archive",
+          "shot": "03-lead-archive",
+          "address": "ogdeals.company/admin/disqualified",
+          "name": "Lead Archive",
+          "title": "Stopped leads stay on record",
+          "alt": "The Lead Archive: counts by reason and the list of leads that are no longer worked.",
+          "beats": [
+            {
+              "text": "The Lead Archive keeps every lead you stopped working, off the call lists but on record."
+            },
+            {
+              "box": "list",
+              "pad": 12,
+              "phoneBox": "reasons2",
+              "phonePad": 14,
+              "title": "Kept with the reason",
+              "text": "Each lead keeps the reason it left. One press on Revive brings it back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "field",
+      "title": "See it on the map",
+      "text": "One map of the areas you work. Its layers arrive one at a time: area research, your leads, sold houses and buyer demand.",
+      "scenes": [
+        {
+          "id": "field-map",
+          "shot": "04-field-intel",
+          "address": "ogdeals.company/admin/map",
+          "mapCredit": "Map data ©2026 Google",
+          "keep": "credit",
+          "name": "Field Intel",
+          "title": "Everything on one map",
+          "alt": "Field Intel as it opens: counts of leads and sold comps, the layer buttons, the map and the list of graded areas.",
+          "beats": [
+            {
+              "text": "Field Intel puts your leads and the areas you work on one map."
+            },
+            {
+              "shot": "04-field-full-research",
+              "label": "Research",
+              "title": "First, the research",
+              "alt": "The map in full screen with the research layer: three graded ZIP areas, and their numbers in the panel.",
+              "text": "The Best and Good ZIPs, graded by rent against price."
+            },
+            {
+              "shot": "04-field-full-leads",
+              "label": "Your leads",
+              "title": "Then your leads",
+              "alt": "The same map with the leads as dots and the work areas outlined, each with its count of leads.",
+              "text": "Each dot is a lead, colored by its stage. The outlines are the areas you work."
+            },
+            {
+              "shot": "04-field-full-comps",
+              "label": "Sold comps",
+              "title": "Then the sold comps",
+              "alt": "The same map with sold price tags added inside one work area.",
+              "text": "Houses sold in one work area, each with its sold price."
+            },
+            {
+              "shot": "04-field-full-all",
+              "label": "Buyer demand",
+              "title": "Then buyer demand",
+              "alt": "The same map with every layer on: research, leads, work areas, sold comps and the tint of buyer demand.",
+              "text": "The tinted ZIPs are where your buyers want to buy."
+            },
+            {
+              "shot": "04-field-full-area",
+              "box": "areaPanel",
+              "label": "One work area",
+              "title": "Open one work area",
+              "alt": "The same map with one work area opened: its leads, sold comps and buyer demand in the panel.",
+              "text": "Open a work area and the panel shows its leads, its sold comps and its buyers."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calls",
+      "title": "Make the calls",
+      "text": "From one lead's page to the call, the follow-up and your team's numbers.",
+      "photo": {
+        "src": "/os/assets/img/site/photos/ch-calls-1600.avif",
+        "fallback": "/os/assets/img/site/photos/ch-calls-1600.webp",
+        "alt": "AI-generated image: a desk lamp lighting a phone and a sheet of paper by a window at dusk.",
+        "position": "50% 50%"
+      },
+      "scenes": [
+        {
+          "id": "lead",
+          "shot": "05-lead-verdict",
+          "address": "ogdeals.company/leads",
+          "name": "Lead page",
+          "title": "One clear answer per house",
+          "alt": "A lead page: the owner and the house at the top, then the Deal Verdict card and the open follow-up.",
+          "beats": [
+            {
+              "text": "A lead page holds everything about one house and its owner, from the score to the next follow-up."
+            },
+            {
+              "box": "verdict",
+              "pad": 78,
+              "phoneBox": "maxoffer",
+              "phonePad": 14,
+              "title": "The Deal Verdict",
+              "text": "The Deal Verdict gives one answer, your suggested top offer, and what to check before you sign."
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "shot": "06-call-screen",
+          "address": "ogdeals.company/leads/call",
+          "name": "Call screen",
+          "title": "Your numbers before you dial",
+          "alt": "The call screen of one lead: the numbers for the call, facts about the house and the owner, and an offer calculator.",
+          "beats": [
+            {
+              "text": "The call screen stays open while you talk: the house, the owner and the numbers on one page."
+            },
+            {
+              "box": "fiveTiles",
+              "pad": 34,
+              "phoneBox": "threeTiles",
+              "phonePad": 6,
+              "title": "Ready before you dial",
+              "text": "Before you dial, you see the owner's price, the estimated after-repair value (ARV) and your suggested offers."
+            }
+          ]
+        },
+        {
+          "id": "follow-ups",
+          "shot": "07-follow-ups",
+          "address": "ogdeals.company/rep/follow-ups",
+          "name": "Team Follow-Ups",
+          "title": "Every callback remembers the call",
+          "alt": "Team Follow-Ups: counts of overdue, due today and upcoming callbacks, then one card for each callback.",
+          "beats": [
+            {
+              "text": "Team Follow-Ups lists every promised callback for the whole team, by when it is due."
+            },
+            {
+              "box": "hero",
+              "pad": 10,
+              "phoneBox": "heroLeft",
+              "phonePad": 7,
+              "title": "What happened last time",
+              "text": "Each card shows what happened on the last call, the next step and when it is due."
+            }
+          ]
+        },
+        {
+          "id": "power-dialer",
+          "shot": "08-power-dialer-pool",
+          "address": "ogdeals.company/admin/dialer",
+          "name": "Power Dialer",
+          "title": "Your cold list, best first",
+          "alt": "The Power Dialer page on its Pool tab: the people in the pool, each with a score and a reason to call.",
+          "beats": [
+            {
+              "text": "Power Dialer holds your pool: the people from your lists that nobody has talked to yet."
+            },
+            {
+              "box": "ranked",
+              "pad": 23,
+              "phoneBox": "rankedLeft",
+              "phonePad": 14,
+              "title": "Ranked, with a reason",
+              "text": "The best ones are at the top, each with a score and the main reason to call."
+            }
+          ]
+        },
+        {
+          "id": "call-log",
+          "shot": "09-call-log",
+          "address": "ogdeals.company/admin/calls",
+          "name": "Call Log",
+          "title": "Every call, day by day",
+          "alt": "The Call Log for seven days: a bar for each day and the list of calls.",
+          "beats": [
+            {
+              "text": "The Call Log counts every call your team made, with one bar for each day."
+            },
+            {
+              "box": "rows",
+              "pad": 65,
+              "phoneBox": "rowsLeft",
+              "phonePad": 14,
+              "title": "One row per call",
+              "text": "Each row is one call: the lead, who called, when, how long and the result."
+            }
+          ]
+        },
+        {
+          "id": "sales-center",
+          "shot": "09-sales-center",
+          "address": "ogdeals.company/admin/sales",
+          "name": "Sales Center",
+          "title": "See how your team calls",
+          "alt": "The Sales Center for seven days: team totals, call results, and one card for each sales rep.",
+          "beats": [
+            {
+              "text": "The Sales Center adds up your team's week: calls, answers, follow-ups and offers."
+            },
+            {
+              "box": "reps",
+              "pad": 17,
+              "phoneBox": "repLeft",
+              "phonePad": 4,
+              "title": "One card per sales rep",
+              "text": "Each sales rep has a card with the same counts: calls, answer rate, follow-ups and offers."
+            }
+          ]
+        },
+        {
+          "id": "sales-rep",
+          "shot": "09-rep-maya",
+          "address": "ogdeals.company/admin/sales",
+          "name": "One sales rep",
+          "title": "One rep, one page",
+          "alt": "The page of one sales rep: counts of calls, leads and deals, a pay record and the rep's deals.",
+          "beats": [
+            {
+              "text": "Open one sales rep to see that person's work on one page: calls, leads and deals."
+            },
+            {
+              "box": "callTiles",
+              "pad": 400,
+              "phoneBox": "callsTile",
+              "phonePad": 14,
+              "title": "The rep's own counts",
+              "text": "The counts are this rep's own: calls logged, calls answered and the average length of a call."
+            }
+          ]
+        },
+        {
+          "id": "acquisition",
+          "shot": "09b-acquisition",
+          "address": "ogdeals.company/admin/acquisition",
+          "mapCredit": "Map data ©2026 Google",
+          "keep": "credit",
+          "name": "Acquisition Mode",
+          "title": "One owner at a time",
+          "alt": "Acquisition Mode: a queue of owners on the left, one owner's card and a map of sold comps in the middle, the next step on the right.",
+          "beats": [
+            {
+              "text": "Acquisition Mode is a full-screen desk for price talks with owners you already spoke with."
+            },
+            {
+              "box": "ownerCard",
+              "pad": 400,
+              "phonePad": 400,
+              "title": "One owner is open",
+              "text": "One owner is open at a time: score and asking price, above a map of sold comps."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deals",
+      "title": "From yes to closing",
+      "text": "Every deal in progress: its stage, its papers, its title work and the buyers that fit it.",
+      "photo": {
+        "src": "/os/assets/img/site/photos/ch-deals-1600.avif",
+        "fallback": "/os/assets/img/site/photos/ch-deals-1600.webp",
+        "alt": "AI-generated image: a set of keys and a pen on a sheet of paper, under a lamp at dusk.",
+        "position": "50% 50%"
+      },
+      "scenes": [
+        {
+          "id": "pipeline",
+          "shot": "10-pipeline",
+          "address": "ogdeals.company/admin/deals",
+          "name": "Pipeline",
+          "title": "Every deal in progress",
+          "alt": "The Deal Pipeline: counts at the top, one deal waiting for review, then the list of all deals.",
+          "beats": [
+            {
+              "text": "Every deal in progress is here, from the verbal agreement to closing."
+            },
+            {
+              "box": "twoDeals",
+              "pad": 30,
+              "phoneBox": "twoStages",
+              "phonePad": 22,
+              "title": "Where each deal stands",
+              "text": "Each deal shows its stage, its next step and how many days it has waited there."
+            }
+          ]
+        },
+        {
+          "id": "deal-archive",
+          "shot": "10-deal-archive",
+          "address": "ogdeals.company/admin/deals/archive",
+          "name": "Deal Archive",
+          "title": "Learn why deals stop",
+          "alt": "The Deal Archive: counts, the reasons deals stopped, and the stopped deals with a note on each.",
+          "beats": [
+            {
+              "text": "The Deal Archive keeps every deal that stopped, with the reason."
+            },
+            {
+              "box": "kills",
+              "pad": 3,
+              "phonePad": 14,
+              "title": "The reasons, counted",
+              "text": "The reasons are counted, and a tag marks the ones that are yours to fix."
+            }
+          ]
+        },
+        {
+          "id": "deal",
+          "shot": "11-deal-top",
+          "address": "ogdeals.company/deals",
+          "name": "Deal page",
+          "title": "One deal, start to closing",
+          "alt": "A deal page: the deal's stage along a row of steps, the next step, and a summary of its numbers.",
+          "beats": [
+            {
+              "text": "A deal page holds one deal: its stage, its next step and its numbers."
+            },
+            {
+              "shot": "11-deal-contract-room",
+              "box": "step3",
+              "pad": 34,
+              "phonePad": 19,
+              "title": "The Contract room",
+              "alt": "Lower on the same deal page, the Contract room: numbered steps, signed papers and the dates of the contract.",
+              "text": "The Contract room keeps the steps in order. A signed contract sets every date."
+            },
+            {
+              "box": "step4",
+              "pad": 34,
+              "phonePad": 5,
+              "label": "The next step",
+              "title": "Find a buyer in time",
+              "text": "The next step carries its own deadline: find a buyer before the last day to cancel."
+            }
+          ]
+        },
+        {
+          "id": "contracts",
+          "shot": "12-contracts",
+          "address": "ogdeals.company/admin/contracts",
+          "name": "Contracts",
+          "title": "Every contract, every signature",
+          "alt": "The Contract Center: counts by status and the list of contracts of all deals.",
+          "beats": [
+            {
+              "text": "The Contract Center lists every contract of every deal, with its status."
+            },
+            {
+              "box": "flagRow",
+              "pad": 8,
+              "phoneBox": "flagRight",
+              "phonePad": 15,
+              "title": "Flagged while it waits",
+              "text": "A flag marks the contract that still waits for a signature."
+            }
+          ]
+        },
+        {
+          "id": "my-contracts",
+          "shot": "12-my-contracts",
+          "address": "ogdeals.company/admin/contracts/templates",
+          "name": "My Contracts",
+          "title": "Your own contract wording",
+          "alt": "My Contracts: a note on pasting your own contract and four boxes, one for each kind of paper, not set up yet.",
+          "beats": [
+            {
+              "text": "My Contracts is where you keep your own contract wording, one box for each kind of paper."
+            },
+            {
+              "box": "papers",
+              "pad": 16,
+              "highlight": false,
+              "phonePad": 14,
+              "title": "Filled in for each deal",
+              "text": "Paste the contract your lawyer checked. Each deal then fills in the address, price, seller and dates."
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "shot": "13-title",
+          "address": "ogdeals.company/admin/title",
+          "name": "Title",
+          "title": "Title work, file by file",
+          "alt": "The Title Center: counts by stage, a notice about one file at risk, the list of title files and the title companies.",
+          "beats": [
+            {
+              "text": "The Title Center follows every title file from the signed contract to closing."
+            },
+            {
+              "box": "files",
+              "pad": 8,
+              "phoneBox": "filesLeft",
+              "phonePad": 14,
+              "title": "Late files are flagged",
+              "text": "Each file shows its stage and its closing date, with a flag when something is late."
+            }
+          ]
+        },
+        {
+          "id": "find-buyers",
+          "shot": "14-find-buyers",
+          "address": "ogdeals.company/deals/buyers",
+          "name": "Find buyers",
+          "title": "Match the deal to buyers",
+          "alt": "Find buyers for one signed deal: counts of buyers, a score threshold and the ranked list of buyers with reasons.",
+          "beats": [
+            {
+              "text": "Find buyers checks a signed deal against your own buyer list."
+            },
+            {
+              "box": "rankedList",
+              "pad": 100,
+              "phonePad": 10,
+              "phoneBox": "rankedLeft",
+              "title": "Ranked, with the reason",
+              "text": "Your buyers are ranked by match score, and each row says why that buyer fits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buyers",
+      "title": "Your buyers",
+      "text": "Keep your own buyer list, invite each buyer by link, and send deals to the OG investor network.",
+      "photo": {
+        "src": "/os/assets/img/site/photos/ch-buyers-1600.avif",
+        "fallback": "/os/assets/img/site/photos/ch-buyers-1600.webp",
+        "alt": "AI-generated image: a front door seen from inside at dusk, a wall lamp on and keys on a hook."
+      },
+      "scenes": [
+        {
+          "id": "buyers-investors",
+          "shot": "01-investors-list",
+          "name": "Investors",
+          "title": "Know what each buyer wants",
+          "address": "ogdeals.company/admin/investors",
+          "alt": "The Investors screen: tabs for the list and the pool, counts by status, and a card for each buyer.",
+          "beats": [
+            {
+              "text": "Investors is your own buyer list: every investor, what they buy and where."
+            },
+            {
+              "box": "cards",
+              "pad": 12,
+              "highlight": false,
+              "phoneBox": "card1top",
+              "phonePad": 0,
+              "title": "Each buyer's buy box",
+              "text": "Each card shows the buyer's buy box: where they buy, their top price and the repairs they accept."
+            }
+          ]
+        },
+        {
+          "id": "buyers-import",
+          "shot": "02-import-file",
+          "name": "Import Investors",
+          "title": "Bring your buyer list",
+          "address": "ogdeals.company/admin/investors/import",
+          "alt": "The Import Investors screen for one file: counts of rows, new investors and known ones, and a list of possible duplicates.",
+          "beats": [
+            {
+              "text": "Import Investors brings in the buyer list you already have, as a file."
+            },
+            {
+              "box": "stats",
+              "pad": 400,
+              "phoneBox": "importPhone",
+              "phonePad": 6,
+              "title": "Checked before it is saved",
+              "text": "Every row is checked against the buyers you already have before anything is saved."
+            }
+          ]
+        },
+        {
+          "id": "buyers-invite",
+          "shot": "03-invite-buyers",
+          "name": "Invite Buyers",
+          "title": "One link for each buyer",
+          "address": "ogdeals.company/admin/investors/invite",
+          "alt": "The Invite Buyers screen: a form for one buyer, the ready message with a personal link, and the list of invited buyers.",
+          "beats": [
+            {
+              "text": "Invite Buyers gives each buyer a personal link to your deals. Your buyers stay yours."
+            },
+            {
+              "box": "invite",
+              "pad": 22,
+              "phoneBox": "invitePhone",
+              "phonePad": 0,
+              "title": "The message, written for you",
+              "text": "Create a link and the app writes the message for you, under your business name."
+            }
+          ]
+        },
+        {
+          "id": "buyers-board",
+          "shot": "04-deal-board",
+          "name": "Deal Board",
+          "title": "Reach the OG investor network",
+          "address": "ogdeals.company/admin/network-hub",
+          "aiPhotos": true,
+          "alt": "The Deal Board screen: counts of deals in review, approved and on the board, the deals this business sent, and the shared board below.",
+          "beats": [
+            {
+              "text": "The Deal Board is where your deals meet the OG investor network."
+            },
+            {
+              "box": "submissions",
+              "pad": 22,
+              "phoneBox": "boardPhone",
+              "phonePad": 14,
+              "title": "Reviewed before investors see it",
+              "text": "Send a deal and follow its status. OG reviews each deal before investors see it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "Know your market",
+      "text": "Sold homes, rent against price for every ZIP, and research on a new city from one button.",
+      "photo": {
+        "src": "/os/assets/img/site/photos/ch-research-1600.avif",
+        "fallback": "/os/assets/img/site/photos/ch-research-1600.webp",
+        "alt": "AI-generated image: a neighborhood of small houses at night, seen from above, with lit windows and street lights."
+      },
+      "scenes": [
+        {
+          "id": "comps",
+          "shot": "05-comps-overview",
+          "name": "Comps",
+          "title": "Sold homes behind every value",
+          "address": "ogdeals.company/admin/comps",
+          "alt": "The Comps screen: counts of sold homes, a chart of sales by month and a table with one row for each ZIP.",
+          "beats": [
+            {
+              "text": "Comps are sold homes. You upload them, and they stand behind every estimated value, ZIP by ZIP."
+            },
+            {
+              "shot": "05-comps-44125",
+              "box": "zip",
+              "pad": 8,
+              "highlight": false,
+              "phoneBox": "zipPhone",
+              "phonePad": 8,
+              "title": "One ZIP, its sales",
+              "alt": "The Comps page of one ZIP: the median price of renovated homes, the newest sale and a chart of sales by month.",
+              "text": "Open a ZIP to see its sales by month and what renovated homes sold for."
+            }
+          ]
+        },
+        {
+          "id": "market",
+          "shot": "06-market-cleveland",
+          "name": "Market Map",
+          "title": "Rent against price, by ZIP",
+          "address": "ogdeals.company/admin/market",
+          "mapCredit": "Map data ©2026 Google",
+          "keep": "credit",
+          "alt": "The Market Map of the Cleveland area: every ZIP colored by its rent-first grade, with the legend under the map.",
+          "beats": [
+            {
+              "text": "The Market Map answers one question: in which ZIP should you look for deals?"
+            },
+            {
+              "box": {
+                "x": 264,
+                "y": 82,
+                "w": 992,
+                "h": 718
+              },
+              "pad": 0,
+              "title": "A grade for every ZIP",
+              "text": "Each color is OG's rent-first grade for the ZIP: how the rent compares with the price."
+            }
+          ]
+        },
+        {
+          "id": "new-city",
+          "shot": "07-newcity-picked",
+          "name": "Open a new city",
+          "title": "One button, one new city",
+          "address": "ogdeals.company/admin/market/new-city",
+          "alt": "The Open a new city screen: a box with the city typed in, the button Open this city, seven steps with their sources, and a card for the result.",
+          "beats": [
+            {
+              "text": "Pick a U.S. metro area from HUD's list and press one button. The app does the rest."
+            },
+            {
+              "shot": "07-newcity-midrun",
+              "box": "run",
+              "pad": 0,
+              "highlight": false,
+              "phoneBox": "runPhone",
+              "phonePad": 0,
+              "label": "The sources",
+              "title": "Each step names its source",
+              "alt": "The same screen during a real run: three steps done, the fourth working, three waiting, each with its source beside it.",
+              "text": "Rent limits come from HUD, area figures from the U.S. Census Bureau, home values from Zillow Research."
+            }
+          ]
+        },
+        {
+          "id": "new-city-map",
+          "shot": "08-newcity-map",
+          "name": "New city on the map",
+          "title": "The new city, graded",
+          "address": "ogdeals.company/admin/market",
+          "mapCredit": "Map data ©2026 Google, INEGI",
+          "keep": "credit",
+          "alt": "The Market Map over the Jacksonville, Florida area: every ZIP of the new city colored by its rent-first grade.",
+          "beats": [
+            {
+              "name": "Market Map",
+              "label": "The result",
+              "text": "When the steps finish, the new city is on your Market Map, every ZIP with its grade."
+            },
+            {
+              "shot": "08-newcity-zip-32208",
+              "box": "panel",
+              "pad": 28,
+              "name": "Market Map",
+              "label": "One ZIP",
+              "title": "The numbers behind a grade",
+              "alt": "The same map with the panel of one ZIP open: an automatic grade from public data, rent against price and Section 8 rent by bedrooms.",
+              "text": "Click a ZIP for the numbers behind its grade. It is a first look, not a street check."
+            }
+          ]
+        },
+        {
+          "id": "new-city-sources",
+          "shot": "08-newcity-zip-sources",
+          "name": "Data sources",
+          "title": "Every number names its source",
+          "address": "ogdeals.company/admin/market",
+          "mapCredit": false,
+          "alt": "A close view of the ZIP panel: twelve rent numbers and six home value numbers, each with its source (U.S. Census Bureau, HUD or Zillow Research) and the month of its data.",
+          "beats": [
+            {
+              "name": "Market Map",
+              "label": "A close-up",
+              "text": "Each number shows its source and the month of its data."
+            },
+            {
+              "box": "salesLit",
+              "pad": 8,
+              "name": "Market Map",
+              "label": "How it updates",
+              "title": "Checked again every 30 days",
+              "text": "The app checks each source about every 30 days. HUD and the Census Bureau publish yearly, Zillow monthly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": "Run the business",
+      "text": "Your team and their tasks, the money, the services you connect and your business details.",
+      "scenes": [
+        {
+          "id": "team",
+          "shot": "09-team",
+          "name": "Team",
+          "title": "Add your people",
+          "address": "ogdeals.company/admin/team",
+          "alt": "The Team screen: a form to add a user, and a table of four users with role, status, leads and calls today.",
+          "beats": [
+            {
+              "text": "Team lists everyone who can sign in to your workspace."
+            },
+            {
+              "box": "teamView",
+              "pad": 0,
+              "highlight": false,
+              "phoneBox": "teamPhone",
+              "phonePad": 0,
+              "title": "A role for each person",
+              "text": "Each person gets a role, Admin or Sales Rep. You see their leads and today's calls."
+            }
+          ]
+        },
+        {
+          "id": "tasks",
+          "shot": "09-tasks",
+          "name": "Tasks",
+          "title": "Who does what, by when",
+          "address": "ogdeals.company/admin/tasks",
+          "alt": "The Tasks screen: counts of open, overdue and unassigned tasks, then the tasks grouped by due date.",
+          "beats": [
+            {
+              "text": "Tasks is the to-do list of your whole team."
+            },
+            {
+              "box": "overdueTasks",
+              "pad": 6,
+              "highlight": false,
+              "phoneBox": "tasksPhone",
+              "phonePad": 0,
+              "title": "Overdue tasks come first",
+              "text": "Each task has one person in charge and a due date."
+            }
+          ]
+        },
+        {
+          "id": "finance",
+          "shot": "10-finance",
+          "name": "Finance",
+          "title": "Cash, monthly cost, runway",
+          "address": "ogdeals.company/admin/finance",
+          "alt": "The Finance screen: cash left today, money spent so far, monthly cost and runway, a chart of the last 12 months and the next payments.",
+          "beats": [
+            {
+              "text": "Finance shows where the money stands and what each month costs."
+            },
+            {
+              "box": "cashLeft",
+              "pad": 400,
+              "phoneBox": "runwayPhone",
+              "phonePad": 14,
+              "title": "How long the cash lasts",
+              "text": "Runway estimates how many months your cash lasts at today's monthly cost."
+            }
+          ]
+        },
+        {
+          "id": "integrations",
+          "shot": "11-integrations",
+          "name": "Integrations",
+          "title": "Connect your services",
+          "address": "ogdeals.company/admin/integrations",
+          "keep": "mapsCard",
+          "alt": "The Integrations screen: cards for Google Maps, Claude API, sold homes data and email, each with its status.",
+          "beats": [
+            {
+              "text": "Integrations is where outside services connect to your workspace: maps, AI, sold-home data and email."
+            },
+            {
+              "box": "connections",
+              "pad": 22,
+              "phoneBox": "leftCardsPhone",
+              "phonePad": 0,
+              "title": "See what is active",
+              "text": "A service OG opened for you is marked active. Connecting your own account is optional."
+            }
+          ]
+        },
+        {
+          "id": "business",
+          "shot": "12-business",
+          "name": "Business details",
+          "title": "Your name on your contracts",
+          "address": "ogdeals.company/admin/business",
+          "alt": "The Business details screen: a note that the details came from the sign-up request, and a form with legal name, phone and email.",
+          "beats": [
+            {
+              "text": "Your contracts and your messages to investors use the details on this screen."
+            },
+            {
+              "box": "detailsView",
+              "pad": 0,
+              "highlight": false,
+              "phoneBox": "detailsPhone",
+              "phonePad": 0,
+              "title": "Filled in from your request",
+              "text": "The app fills them in from your sign-up request. You check them and save."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

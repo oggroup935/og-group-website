@@ -1,0 +1,449 @@
+{
+ "investor": {
+  "name": "Investor Portal tour",
+  "href": "/os/tour_investor.html",
+  "screens": 13,
+  "minutes": 5,
+  "line": "13 screens · about 5 minutes",
+  "scenes": [
+   {
+    "id": "my-deals",
+    "href": "/os/tour_investor.html#my-deals",
+    "name": "My Deals",
+    "chapter": "Your deals, your buy box",
+    "shot": "03-my-deals"
+   },
+   {
+    "id": "buy-box",
+    "href": "/os/tour_investor.html#buy-box",
+    "name": "My Buy Box",
+    "chapter": "Your deals, your buy box",
+    "shot": "02-buybox"
+   },
+   {
+    "id": "deal-board",
+    "href": "/os/tour_investor.html#deal-board",
+    "name": "Deal Board",
+    "chapter": "Look before you pay",
+    "shot": "04-board"
+   },
+   {
+    "id": "deal-research",
+    "href": "/os/tour_investor.html#deal-research",
+    "name": "Deal research",
+    "chapter": "Look before you pay",
+    "shot": "05-research-top"
+   },
+   {
+    "id": "inbox",
+    "href": "/os/tour_investor.html#inbox",
+    "name": "Inbox",
+    "chapter": "Look before you pay",
+    "shot": "06-inbox"
+   },
+   {
+    "id": "deal-room",
+    "href": "/os/tour_investor.html#deal-room",
+    "name": "Deal room",
+    "chapter": "Look before you pay",
+    "shot": "06-room"
+   },
+   {
+    "id": "reserve",
+    "href": "/os/tour_investor.html#reserve",
+    "name": "Reserve this deal",
+    "chapter": "Reserve the deal",
+    "shot": "07-reserve-open"
+   },
+   {
+    "id": "market",
+    "href": "/os/tour_investor.html#market",
+    "name": "Market",
+    "chapter": "Between deals",
+    "shot": "08-market"
+   },
+   {
+    "id": "brief",
+    "href": "/os/tour_investor.html#brief",
+    "name": "My Brief",
+    "chapter": "Between deals",
+    "shot": "08-brief"
+   },
+   {
+    "id": "how-it-works",
+    "href": "/os/tour_investor.html#how-it-works",
+    "name": "How it works",
+    "chapter": "Between deals",
+    "shot": "09-how-it-works"
+   },
+   {
+    "id": "sample-deal",
+    "href": "/os/tour_investor.html#sample-deal",
+    "name": "Sample deal",
+    "chapter": "Between deals",
+    "shot": "09-sample-step1"
+   },
+   {
+    "id": "buyer-portal",
+    "href": "/os/tour_investor.html#buyer-portal",
+    "name": "Buyer portal",
+    "chapter": "A business's buyers",
+    "shot": "10-buyer-portal"
+   },
+   {
+    "id": "open-deal",
+    "href": "/os/tour_investor.html#open-deal",
+    "name": "Open deal page",
+    "chapter": "A business's buyers",
+    "shot": "10-open-deal-numbers"
+   }
+  ]
+ },
+ "sales": {
+  "name": "Sales Workspace tour",
+  "href": "/os/tour_sales.html",
+  "screens": 13,
+  "minutes": 5,
+  "line": "13 screens · about 5 minutes",
+  "scenes": [
+   {
+    "id": "workspace",
+    "href": "/os/tour_sales.html#workspace",
+    "name": "My Workspace",
+    "chapter": "Start the day",
+    "shot": "01-workspace"
+   },
+   {
+    "id": "pool",
+    "href": "/os/tour_sales.html#pool",
+    "name": "My Calls: Pool",
+    "chapter": "Fill today's list",
+    "shot": "02-pool-before"
+   },
+   {
+    "id": "new-people",
+    "href": "/os/tour_sales.html#new-people",
+    "name": "My Calls: New people",
+    "chapter": "Fill today's list",
+    "shot": "03-new-person"
+   },
+   {
+    "id": "call-screen",
+    "href": "/os/tour_sales.html#call-screen",
+    "name": "Call screen",
+    "chapter": "On the call",
+    "shot": "04-call-top"
+   },
+   {
+    "id": "dialer",
+    "href": "/os/tour_sales.html#dialer",
+    "name": "Power Dialer",
+    "chapter": "On the call",
+    "shot": "05-dialer"
+   },
+   {
+    "id": "sidekick",
+    "href": "/os/tour_sales.html#sidekick",
+    "name": "Sidekick",
+    "chapter": "On the call",
+    "shot": "06-sidekick"
+   },
+   {
+    "id": "sidekick-phone",
+    "href": "/os/tour_sales.html#sidekick-phone",
+    "name": "Sidekick on a phone",
+    "chapter": "On the call",
+    "shot": "06-sidekick-phone"
+   },
+   {
+    "id": "field-intel",
+    "href": "/os/tour_sales.html#field-intel",
+    "name": "Field Intel",
+    "chapter": "Work your leads",
+    "shot": "07-field-intel"
+   },
+   {
+    "id": "market",
+    "href": "/os/tour_sales.html#market",
+    "name": "Market Map",
+    "chapter": "Work your leads",
+    "shot": "07-market"
+   },
+   {
+    "id": "acquisition",
+    "href": "/os/tour_sales.html#acquisition",
+    "name": "Acquisition Mode",
+    "chapter": "Work your leads",
+    "shot": "08-acq-desk"
+   },
+   {
+    "id": "photos",
+    "href": "/os/tour_sales.html#photos",
+    "name": "Waiting for Photos",
+    "chapter": "Keep every promise",
+    "shot": "09-photos"
+   },
+   {
+    "id": "tasks",
+    "href": "/os/tour_sales.html#tasks",
+    "name": "My Tasks",
+    "chapter": "Keep every promise",
+    "shot": "09-tasks"
+   },
+   {
+    "id": "follow-ups",
+    "href": "/os/tour_sales.html#follow-ups",
+    "name": "My Follow-Ups",
+    "chapter": "Keep every promise",
+    "shot": "10-followups"
+   }
+  ]
+ },
+ "admin": {
+  "name": "Admin tour",
+  "href": "/os/tour_admin.html",
+  "screens": 34,
+  "minutes": 12,
+  "line": "34 screens · about 12 minutes",
+  "scenes": [
+   {
+    "id": "lobby",
+    "href": "/os/tour_admin.html#lobby",
+    "name": "Lobby",
+    "chapter": "Start the day",
+    "shot": "01-lobby-welcome"
+   },
+   {
+    "id": "upload",
+    "href": "/os/tour_admin.html#upload",
+    "name": "Upload",
+    "chapter": "Bring in your leads",
+    "shot": "02-upload-center"
+   },
+   {
+    "id": "leads",
+    "href": "/os/tour_admin.html#leads",
+    "name": "Leads Center",
+    "chapter": "Bring in your leads",
+    "shot": "03-leads-center"
+   },
+   {
+    "id": "lead-archive",
+    "href": "/os/tour_admin.html#lead-archive",
+    "name": "Lead Archive",
+    "chapter": "Bring in your leads",
+    "shot": "03-lead-archive"
+   },
+   {
+    "id": "field-map",
+    "href": "/os/tour_admin.html#field-map",
+    "name": "Field Intel",
+    "chapter": "See it on the map",
+    "shot": "04-field-intel"
+   },
+   {
+    "id": "lead",
+    "href": "/os/tour_admin.html#lead",
+    "name": "Lead page",
+    "chapter": "Make the calls",
+    "shot": "05-lead-verdict"
+   },
+   {
+    "id": "call",
+    "href": "/os/tour_admin.html#call",
+    "name": "Call screen",
+    "chapter": "Make the calls",
+    "shot": "06-call-screen"
+   },
+   {
+    "id": "follow-ups",
+    "href": "/os/tour_admin.html#follow-ups",
+    "name": "Team Follow-Ups",
+    "chapter": "Make the calls",
+    "shot": "07-follow-ups"
+   },
+   {
+    "id": "power-dialer",
+    "href": "/os/tour_admin.html#power-dialer",
+    "name": "Power Dialer",
+    "chapter": "Make the calls",
+    "shot": "08-power-dialer-pool"
+   },
+   {
+    "id": "call-log",
+    "href": "/os/tour_admin.html#call-log",
+    "name": "Call Log",
+    "chapter": "Make the calls",
+    "shot": "09-call-log"
+   },
+   {
+    "id": "sales-center",
+    "href": "/os/tour_admin.html#sales-center",
+    "name": "Sales Center",
+    "chapter": "Make the calls",
+    "shot": "09-sales-center"
+   },
+   {
+    "id": "sales-rep",
+    "href": "/os/tour_admin.html#sales-rep",
+    "name": "One sales rep",
+    "chapter": "Make the calls",
+    "shot": "09-rep-maya"
+   },
+   {
+    "id": "acquisition",
+    "href": "/os/tour_admin.html#acquisition",
+    "name": "Acquisition Mode",
+    "chapter": "Make the calls",
+    "shot": "09b-acquisition"
+   },
+   {
+    "id": "pipeline",
+    "href": "/os/tour_admin.html#pipeline",
+    "name": "Pipeline",
+    "chapter": "From yes to closing",
+    "shot": "10-pipeline"
+   },
+   {
+    "id": "deal-archive",
+    "href": "/os/tour_admin.html#deal-archive",
+    "name": "Deal Archive",
+    "chapter": "From yes to closing",
+    "shot": "10-deal-archive"
+   },
+   {
+    "id": "deal",
+    "href": "/os/tour_admin.html#deal",
+    "name": "Deal page",
+    "chapter": "From yes to closing",
+    "shot": "11-deal-top"
+   },
+   {
+    "id": "contracts",
+    "href": "/os/tour_admin.html#contracts",
+    "name": "Contracts",
+    "chapter": "From yes to closing",
+    "shot": "12-contracts"
+   },
+   {
+    "id": "my-contracts",
+    "href": "/os/tour_admin.html#my-contracts",
+    "name": "My Contracts",
+    "chapter": "From yes to closing",
+    "shot": "12-my-contracts"
+   },
+   {
+    "id": "title",
+    "href": "/os/tour_admin.html#title",
+    "name": "Title",
+    "chapter": "From yes to closing",
+    "shot": "13-title"
+   },
+   {
+    "id": "find-buyers",
+    "href": "/os/tour_admin.html#find-buyers",
+    "name": "Find buyers",
+    "chapter": "From yes to closing",
+    "shot": "14-find-buyers"
+   },
+   {
+    "id": "buyers-investors",
+    "href": "/os/tour_admin.html#buyers-investors",
+    "name": "Investors",
+    "chapter": "Your buyers",
+    "shot": "01-investors-list"
+   },
+   {
+    "id": "buyers-import",
+    "href": "/os/tour_admin.html#buyers-import",
+    "name": "Import Investors",
+    "chapter": "Your buyers",
+    "shot": "02-import-file"
+   },
+   {
+    "id": "buyers-invite",
+    "href": "/os/tour_admin.html#buyers-invite",
+    "name": "Invite Buyers",
+    "chapter": "Your buyers",
+    "shot": "03-invite-buyers"
+   },
+   {
+    "id": "buyers-board",
+    "href": "/os/tour_admin.html#buyers-board",
+    "name": "Deal Board",
+    "chapter": "Your buyers",
+    "shot": "04-deal-board"
+   },
+   {
+    "id": "comps",
+    "href": "/os/tour_admin.html#comps",
+    "name": "Comps",
+    "chapter": "Know your market",
+    "shot": "05-comps-overview"
+   },
+   {
+    "id": "market",
+    "href": "/os/tour_admin.html#market",
+    "name": "Market Map",
+    "chapter": "Know your market",
+    "shot": "06-market-cleveland"
+   },
+   {
+    "id": "new-city",
+    "href": "/os/tour_admin.html#new-city",
+    "name": "Open a new city",
+    "chapter": "Know your market",
+    "shot": "07-newcity-picked"
+   },
+   {
+    "id": "new-city-map",
+    "href": "/os/tour_admin.html#new-city-map",
+    "name": "New city on the map",
+    "chapter": "Know your market",
+    "shot": "08-newcity-map"
+   },
+   {
+    "id": "new-city-sources",
+    "href": "/os/tour_admin.html#new-city-sources",
+    "name": "Data sources",
+    "chapter": "Know your market",
+    "shot": "08-newcity-zip-sources"
+   },
+   {
+    "id": "team",
+    "href": "/os/tour_admin.html#team",
+    "name": "Team",
+    "chapter": "Run the business",
+    "shot": "09-team"
+   },
+   {
+    "id": "tasks",
+    "href": "/os/tour_admin.html#tasks",
+    "name": "Tasks",
+    "chapter": "Run the business",
+    "shot": "09-tasks"
+   },
+   {
+    "id": "finance",
+    "href": "/os/tour_admin.html#finance",
+    "name": "Finance",
+    "chapter": "Run the business",
+    "shot": "10-finance"
+   },
+   {
+    "id": "integrations",
+    "href": "/os/tour_admin.html#integrations",
+    "name": "Integrations",
+    "chapter": "Run the business",
+    "shot": "11-integrations"
+   },
+   {
+    "id": "business",
+    "href": "/os/tour_admin.html#business",
+    "name": "Business details",
+    "chapter": "Run the business",
+    "shot": "12-business"
+   }
+  ]
+ }
+}
