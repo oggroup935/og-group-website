@@ -408,6 +408,7 @@ node tools/check/tour-smooth.cjs --url http://localhost:4480/os/tour_admin.html 
 node tools/check/page-checks.cjs                                                       # main page and rep page: layout, focus, no-JS, reduced motion, sharpness, form
 node tools/check/page-entry.cjs                                                        # the entry of the main page, frame by frame, three sizes
 node tools/check/hero-fit.cjs [--out dir] [--sizes 1280x720,820x1180]                  # first screen of the main page at 65 window sizes: is the house clear of the words?
+node tools/check/tour-fit.cjs [--tours admin] [--sizes 390x664,844x390] [--shots]      # every step of a tour at 25 window sizes: Next whole and reachable, words fit, card button in the first view
 ```
 
 ## What was measured in round 2
@@ -553,3 +554,37 @@ per size. The sizes it still lists are known and accepted: on a tablet on its si
 the window by 8 to 12%, and in small square windows, small phones and a phone on its side the buttons are below the
 first screen. **A new hero photo needs a new outline**: the constant `HOUSE` at the top of the tool (shares of the
 photo's width and height, traced by eye on a brightened copy).
+
+## Tours in every window (22 Dec 2026): the picture takes the room the words leave
+
+Found by testing with real phone windows. A phone's browser shows its bars, so a 390x844 screen is a 390x664 window, and
+a small iPhone is 375x548. At those sizes the old layout cut the Next button on every phone-shaped screen, and on a
+small iPhone it cut the text on 35 of 41 steps. A phone held sideways showed only the picture.
+
+What the player does now (`measure()` in `tour.js`, sizes in `tour.css` under `[data-tight]`):
+
+- **One column or two.** One column (picture above the words) below 820 px and on an upright tablet (narrower than
+  1100 px and clearly taller than wide). Two columns otherwise, also for a window shorter than 500 px that is wider than
+  tall (a phone on its side).
+- **The words are measured first.** `capNeed()` fills a hidden copy of the caption with every step of the tour and takes
+  the tallest. In one column the picture gets what is left: it may give up 6% of its width, then the tighter set of sizes
+  is tried (`data-tight="1"`), then it may give up 22%, and only then do the words scroll. In two columns a short window
+  gets `data-tight="1"` (no hint line, smaller gaps) and a very short one `data-tight="2"` (small type, one line for the
+  count and the chapter).
+- **Next never leaves the window.** In one column and in `data-tight="2"` the buttons are held at the bottom of the words
+  (`position: sticky`); words taller than their place scroll under them.
+- **A phone-shaped frame in one column** is at most half the window high, never so high that the words lose their place,
+  never lower than the wide frame. It then shows only the top of the phone's screen at a readable width, and the picture
+  fades into the frame at its lower edge (`data-crop`) instead of being cut through a line of text.
+- **Between a wide frame and a phone-shaped one** the words have to move. They glide (`stageShift`, 700 ms) while the
+  shorter of the two frames is the one on screen: nothing is covered and nothing hops. With reduced motion they leave
+  with the old frame and come back with the new one.
+- **Cards.** In one column the card's photo takes the room that is left over, so the card's main button is in the first
+  view (`fitCardPhoto`). In `data-tight="2"` the photo stands beside the words at the window's height.
+- **The rail** closes its gaps when the window is too short (or too narrow) for all the ticks of a long tour.
+
+`node tools/check/tour-fit.cjs` walks every step at 25 window sizes (phones with and without the browser's bars, phones on
+their side, tablets, laptops down to a 600 px high window) and fails when Next is cut or covered, the frame leaves the
+window or touches the words, a line runs out of its column, or a card's main button is below the first view. It also
+lists where words scroll. Run one browser check at a time: two at once made one hang.
+

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Smoothness scan: every step change of a tour, sampled every <dt> ms of animation time; prints the change curve and flags jumps.
-//   node tools/check/tour-smooth.cjs --url U --out dir [--rate 0.25] [--dt 100] [--vw 1440 --vh 900] [--mobile] [--from 0 --to 999] [--keep 12]
+//   node tools/check/tour-smooth.cjs --url U --out dir [--rate 0.25] [--dt 100] [--vw 1440 --vh 900] [--mobile] [--from 0 --to 999] [--keep 12] [--back]
+//   --back walks the same steps the other way (from step to+1 down to step from): a move can be smooth forward and hop backward.
 const fs = require("fs"), path = require("path");
 const { chromium } = require("playwright");
 let sharp; try { sharp = require("sharp"); } catch { sharp = require("/home/user/demo-env/node_modules/sharp"); }
@@ -20,17 +21,19 @@ for (let i = 0; i < a.length; i++) if (a[i].startsWith("--")) { const k = a[i].s
   await idle();
   await cdp.send("Animation.enable");
   const n = await page.evaluate(() => OGTour.steps.length), from = +(o.from || 0), to = Math.min(n - 2, +(o.to || 9999));
-  if (from > 0) { await page.evaluate((i) => OGTour.go(i), from); await idle(); await page.waitForTimeout(1500); }
+  const back = !!o.back, dir = back ? -1 : 1;
+  if (back || from > 0) { await page.evaluate((i) => OGTour.go(i), back ? to + 1 : from); await idle(); await page.waitForTimeout(1500); }
   else await page.waitForTimeout(3500);     // let the entry settle
   const grab = async () => { const r = await cdp.send("Page.captureScreenshot", { format: "jpeg", quality: 80 }); return Buffer.from(r.data, "base64"); };
   const gray = (buf) => sharp(buf).resize({ width: 360 }).greyscale().raw().toBuffer();
   const rows = [];
-  for (let i = from; i <= to; i++) {
-    const names = await page.evaluate((i) => [OGTour.steps[i].hash || "intro", OGTour.steps[i + 1].hash || "intro"], i);
+  for (let n0 = 0; n0 <= to - from; n0++) {
+    const i = back ? to + 1 - n0 : from + n0;
+    const names = await page.evaluate(([i, d]) => [OGTour.steps[i].hash || "intro", OGTour.steps[i + d].hash || "intro"], [i, dir]);
     await cdp.send("Animation.setPlaybackRate", { playbackRate: rate });
     const t0 = await page.evaluate(() => document.timeline.currentTime);
     const first = await grab();
-    await page.evaluate(() => OGTour.step(1));
+    await page.evaluate((d) => OGTour.step(d), dir);
     const frames = [{ t: 0, buf: first }];
     let idleAt = null, k = 1;
     for (;;) {

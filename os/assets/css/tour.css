@@ -281,10 +281,10 @@ html[data-layout="phone"] .t-count { flex: none; }
 html[data-layout="phone"] .t-chapter { flex: 0 1 auto; min-width: 0; }
 /* the buttons never leave the window: when the words are taller than their place (a very small phone), they scroll under the buttons */
 html[data-layout="phone"] .t-ctl { position: sticky; bottom: 0; z-index: 1; padding-bottom: var(--s-3); background: linear-gradient(to bottom, transparent, var(--tour-bg) 14px); }
-html[data-layout="phone"] .t-rail { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 34px; flex-direction: row; align-items: center; justify-content: center; gap: 8px; padding: 0 var(--page-pad); }
+html[data-layout="phone"] .t-rail { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 34px; flex-direction: row; align-items: center; justify-content: center; gap: var(--rail-row-gap, 8px); padding: 0 var(--page-pad); }
 html[data-layout="phone"] .t-rail__ch, html[data-layout="phone"] .t-rail__list { flex-direction: row; align-items: center; }
-html[data-layout="phone"] .t-rail__dot { width: 16px; height: 34px; margin: 0; }
-html[data-layout="phone"] .t-rail__dot::before { right: auto; left: 3px; width: 10px; transform-origin: 50% 50%; }
+html[data-layout="phone"] .t-rail__dot { width: var(--rail-dot-w, 16px); height: 34px; margin: 0; }
+html[data-layout="phone"] .t-rail__dot::before { right: auto; left: var(--rail-dot-in, 3px); width: var(--rail-dot-tick, 10px); transform-origin: 50% 50%; }
 html[data-layout="phone"] .t-rail__dot[aria-current="step"]::before { transform: scaleX(1.6); }
 html[data-layout="phone"] .t-rail__tip { display: none; }
 html[data-layout="phone"] .t-card { inset: 0 0 34px 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--s-5); padding: var(--s-5) var(--page-pad) var(--s-6); }
@@ -296,6 +296,7 @@ html[data-layout="phone"] .t-tagbox { flex: none; }
 html[data-layout="phone"] .t-phtag { left: 12px; bottom: 12px; max-width: calc(100% - 24px); font-size: 10px; }
 html[data-layout="phone"] .t-card__title { font-size: clamp(30px, 8.6vw, 40px); }
 html[data-layout="phone"] .t-card__row { margin-top: var(--s-6); }
+html[data-layout="phone"] .t-card__meta { margin-top: var(--s-5); }
 html[data-layout="phone"] .t-card__row .t-btn { flex: 1 1 100%; justify-content: space-between; }
 html[data-layout="phone"] .t-others { margin-top: var(--s-6); }
 
@@ -319,7 +320,8 @@ html[data-layout="phone"][data-tight="1"] .t-card { gap: var(--s-4); padding-top
 html[data-layout="phone"][data-tight="1"] .t-card .t-label { margin-top: var(--s-4); }
 html[data-layout="phone"][data-tight="1"] .t-card__title { margin-top: var(--s-2); font-size: 28px; }
 html[data-layout="phone"][data-tight="1"] .t-card__lead { margin-top: var(--s-3); font-size: 15.5px; line-height: 1.45; }
-html[data-layout="phone"][data-tight="1"] .t-card__row { margin-top: var(--s-5); }
+html[data-layout="phone"][data-tight="1"] .t-card__meta { margin-top: var(--s-4); }
+html[data-layout="phone"][data-tight="1"] .t-card__row { margin-top: 20px; }
 html[data-layout="phone"][data-tight="1"] .t-card__row .t-btn { height: 46px; }
 /* two columns, a short laptop window: the hint goes and the gaps close a little */
 html[data-layout="desktop"][data-tight] .t-hint { display: none; }
@@ -343,3 +345,26 @@ html[data-layout="desktop"][data-tight="2"] .t-beats { margin-top: 10px; }
 html[data-layout="desktop"][data-tight="2"] .t-ctl { position: sticky; bottom: 0; z-index: 1; padding-top: 10px; padding-bottom: var(--s-3); background: linear-gradient(to bottom, transparent, var(--tour-bg) 14px); }
 html[data-layout="desktop"][data-tight="2"] .t-btn { height: 40px; padding: 0 18px; }
 html[data-layout="desktop"][data-tight="2"] .t-btn--prev { width: 40px; padding: 0; }
+html[data-layout="desktop"][data-tight="2"] .t-card { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5); align-items: start; padding: var(--s-4) 20px var(--s-4) var(--s-5); }
+html[data-layout="desktop"][data-tight="2"] .t-card[data-photo="0"] { grid-template-columns: minmax(0, 560px); }
+html[data-layout="desktop"][data-tight="2"] .t-card .t-label { margin-top: var(--s-3); }
+html[data-layout="desktop"][data-tight="2"] .t-card__title { margin-top: var(--s-2); font-size: clamp(24px, 3.6vw, 32px); }
+html[data-layout="desktop"][data-tight="2"] .t-card__lead { margin-top: var(--s-3); font-size: 15px; line-height: 1.45; }
+html[data-layout="desktop"][data-tight="2"] .t-card__meta { margin-top: var(--s-3); }
+html[data-layout="desktop"][data-tight="2"] .t-card__row { margin-top: var(--s-4); }
+html[data-layout="desktop"][data-tight="2"] .t-card__row .t-btn { height: 42px; }
+html[data-layout="desktop"][data-tight="2"] .t-ph { position: sticky; top: 0; align-self: start; justify-self: stretch; width: 100%; height: calc(100svh - var(--tour-top) - 2 * var(--s-4)); max-height: none; aspect-ratio: auto; }
+
+/* ── one column on a wide window (an upright tablet): larger words, the buttons keep a hand's width ── */
+@media (min-width: 600px) {
+  html[data-layout="phone"] { --tour-pad: 20px; }
+  html[data-layout="phone"] .t-top { padding: 0 var(--s-4) 0 20px; }
+  html[data-layout="phone"] .t-cap { padding: var(--s-5) 20px 0; }
+  html[data-layout="phone"] .t-title { font-size: 30px; }
+  html[data-layout="phone"] .t-text { font-size: 18px; line-height: 1.55; max-width: 34em; }
+  html[data-layout="phone"] .t-beats { margin-top: var(--s-5); }
+  html[data-layout="phone"] .t-ctl { max-width: 440px; }
+  html[data-layout="phone"] .t-card { padding: var(--s-5) 20px var(--s-6); }
+  html[data-layout="phone"] .t-card__row .t-btn { flex: 0 1 300px; }
+  html[data-layout="phone"] .t-ph { aspect-ratio: 16 / 10; }
+}

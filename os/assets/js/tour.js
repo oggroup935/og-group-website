@@ -113,6 +113,7 @@
     T.stagger = ms('--stagger', 90); T.lock = ms('--tour-lock', 1200); T.hurry = num('--tour-hurry', 1.9); T.dwell = ms('--tour-dwell', 4200);
     T.dur2 = ms('--dur-2', 320); T.dur4 = ms('--dur-4', 900); T.easeOut = raw('--ease-out') || 'cubic-bezier(.16,1,.3,1)';
     T.bp = num('--tour-bp', 820); T.spotAir = num('--spot-air', 6);
+    T.rail = { gap: num('--rail-gap', 11), group: num('--rail-group-gap', 22), tick: num('--rail-tick-h', 2) };
     T.px = { bT: num('--frame-bar-h', 36), pT: num('--phone-top', 30), pB: num('--phone-bottom', 30), pE: num('--phone-edge', 9) };
   }
   function opt(p, delay) { return { duration: p.d, easing: p.e, delay: delay || 0 }; }
@@ -135,7 +136,7 @@
 
   /* ── layout: the screen size is chosen here so pictures land on whole device pixels ── */
   var L = { mode: 'desktop', dpr: 1, frames: {}, stamp: 0, tight: 0 };
-  var SHRINK = 0.78;                   // one column, short window: the picture gives up at most this much width before the words scroll
+  var EASE = 0.94, SHRINK = 0.78;      // one column: the picture gives up this much width before the tighter sizes are tried, and this much before the words scroll
   var QUANT = [1280, 1120, 960, 800, 640, 480];
   function quant(aw, ah) {
     for (var i = 0; i < QUANT.length; i++) if (QUANT[i] <= aw && QUANT[i] / 1.6 <= ah) return QUANT[i];
@@ -187,10 +188,11 @@
     } else {
       /* what is left for the picture once the tallest words of this tour have their place */
       room = els.main.clientHeight - parseFloat(getComputedStyle(els.main).paddingBottom) - need - pt - pb;
-      sw = Math.max(200, Math.floor(W)); sh = Math.round(sw / 1.6);
-      fits = sh + p.bT <= room + 1;
-      if (!fits && last) { sw = Math.max(Math.ceil(sw * SHRINK), Math.min(sw, Math.floor((room - p.bT) * 1.6))); sh = Math.round(sw / 1.6); }
-      H = sh + p.bT;
+      var full = Math.max(200, Math.floor(W)), least = Math.ceil(full * (last ? SHRINK : EASE));
+      sw = Math.min(full, Math.floor((room + 1 - p.bT) * 1.6));            // the widest picture that leaves the words their place
+      fits = sw >= least;
+      if (!fits) sw = last ? least : full;
+      sh = Math.round(sw / 1.6); H = sh + p.bT;
     }
     return { fits: fits, W: W, H: H, sw: sw, sh: sh, room: room, pad: { l: pl, t: pt, r: pr, b: pb } };
   }
@@ -214,6 +216,25 @@
     else ph = pw * 844 / 390;
     L.frames.phone = { sw: pw, sh: ph, dw: pw + 2 * p.pE, dh: ph + p.pT + p.pB, ox: p.pE, oy: p.pT };
     L.W = W; L.H = H; L.pad = g.pad; L.stamp++;
+    fitRail();
+  }
+  /* the rail of ticks closes its gaps when a long tour would not fit: a short window (the ticks stand in a column) or a
+     narrow one (they lie in a row under the words) */
+  function fitRail() {
+    var r = els.rail, st = r.style, n = D.scenes.length, g = Math.max(0, r.children.length - 1);
+    ['--rail-gap', '--rail-group-gap', '--rail-row-gap', '--rail-dot-w', '--rail-dot-tick', '--rail-dot-in'].forEach(function (k) { st.removeProperty(k); });
+    if (!n) return;
+    if (L.mode === 'desktop') {
+      var k = (r.clientHeight - 24 - n * T.rail.tick) / (n * T.rail.gap + g * T.rail.group);
+      if (k < 1) { st.setProperty('--rail-gap', Math.max(2, Math.floor(T.rail.gap * k)) + 'px'); st.setProperty('--rail-group-gap', Math.max(4, Math.floor(T.rail.group * k)) + 'px'); }
+      return;
+    }
+    var cs = getComputedStyle(r), room = r.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), gg = 8, w = Math.floor((room - g * gg) / n);
+    if (w >= 16) return;
+    if (w < 8) { gg = 5; w = Math.floor((room - g * gg) / n); st.setProperty('--rail-row-gap', gg + 'px'); }
+    w = Math.max(5, w);
+    var tick = Math.max(3, w - 4);
+    st.setProperty('--rail-dot-w', w + 'px'); st.setProperty('--rail-dot-tick', tick + 'px'); st.setProperty('--rail-dot-in', ((w - tick) / 2) + 'px');
   }
   function applyFrame(kind) {
     var f = L.frames[kind], d = els.device, H = L.mode === 'desktop' ? L.H : f.dh;
@@ -333,13 +354,16 @@
   Timeline.prototype.add = function (el, frames, o) {
     var an = el.animate(frames, { duration: Math.max(1, o.duration), delay: o.delay || 0, easing: o.easing || 'linear', fill: 'both' });
     an.playbackRate = this.rate;
+    /* its end is taken now. Asked for later, a member that was cancelled in between (the spot's ride, when a slow frame lets
+       the spot's fade end first) hands out a fresh promise that never settles, and the step would wait on it for ever. */
+    an._fin = fin(an);
     this.a.push(an);
     return an;
   };
   Timeline.prototype.speed = function (r) { this.rate = r; this.a.forEach(function (an) { if (an.playState === 'running' || an.playState === 'pending') an.updatePlaybackRate(r); }); };
   Timeline.prototype.end = function () {
     var a = this.a;
-    return Promise.all(a.map(fin)).then(function () { a.forEach(function (an) { an.cancel(); }); });
+    return Promise.all(a.map(function (an) { return an._fin; })).then(function () { a.forEach(function (an) { an.cancel(); }); });
   };
   function fadeFrames(a, b) { return [{ opacity: a }, { opacity: b }]; }
   /* with reduced motion nothing travels or scales: these return the resting value */
@@ -555,7 +579,7 @@
   }
   function link(cls, text, href) { var a = h('a', cls, text); a.href = href; return a; }
   /* one column: the card's photo takes the room that is left over, so the card's main button is in the first view */
-  var PHOTO_MIN = 150;
+  var PHOTO_MIN = 124, PHOTO_MIN_TIGHT = 112;
   function fitCardPhoto() {
     var fig = els.card.querySelector('.t-ph'), cta = els.card.querySelector('.t-cta');
     if (!fig) return;
@@ -563,7 +587,7 @@
     if (L.mode !== 'phone' || !cta) return;
     els.card.scrollTop = 0;
     var over = cta.getBoundingClientRect().bottom + 14 - els.card.getBoundingClientRect().bottom;
-    if (over > 0) fig.style.height = Math.max(PHOTO_MIN, Math.round(fig.getBoundingClientRect().height - over)) + 'px';
+    if (over > 0) fig.style.height = Math.max(L.tight ? PHOTO_MIN_TIGHT : PHOTO_MIN, Math.round(fig.getBoundingClientRect().height - over)) + 'px';
   }
   function fillCard(st, A) {
     var c = els.card, inner = h('div', 't-card__in'), P = photoOf(st), row, n = D.scenes.length;

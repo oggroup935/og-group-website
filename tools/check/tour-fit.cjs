@@ -29,13 +29,20 @@ const SIZES = [
     const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errs = [];
     page.on("pageerror", (e) => errs.push(e.message));
     await page.goto(`${base}tour_${tour}.html`);
-    const idle = async () => { await page.waitForFunction(() => window.OGTour && OGTour.state().cur >= 0 && !OGTour.state().busy, null, { timeout: 60000 }); };
+    const idle = async () => { await page.waitForFunction(() => window.OGTour && OGTour.state().cur >= 0 && !OGTour.state().busy, null, { timeout: 20000 }); };
     await idle();
     await cdp.send("Animation.enable"); await cdp.send("Animation.setPlaybackRate", { playbackRate: 12 });
     const n = await page.evaluate(() => OGTour.steps.length);
     const row = { tour, size, layout: "", tight: "", steps: 0, scroll: 0, scrollMax: 0, fails: [], frames: {} };
     for (let i = 0; i < n; i++) {
-      await page.evaluate((i) => OGTour.go(i), i); await idle();
+      await page.evaluate((i) => OGTour.go(i), i);
+      try { await idle(); } catch (e) {
+        // a step that never comes to rest is a fault of its own: say which one, load the page again and go on
+        const st = await page.evaluate(() => JSON.stringify(OGTour.state())).catch(() => "?");
+        row.fails.push(`step ${i} never came to rest (${st})`);
+        await page.goto(`${base}tour_${tour}.html`); await idle(); await cdp.send("Animation.setPlaybackRate", { playbackRate: 12 });
+        continue;
+      }
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
       const r = await page.evaluate(() => {
         const st = OGTour.steps[OGTour.state().cur], root = document.documentElement, W = innerWidth, H = innerHeight;
@@ -69,6 +76,13 @@ const SIZES = [
           if (d.l < c.r - 0.5) res.fails.push(`frame on the words column (frame left ${Math.round(d.l)}, column right ${Math.round(c.r)})`);
         }
         if (document.documentElement.scrollWidth > W + 1) res.fails.push("page scrolls sideways");
+        // the rail of ticks: all of it inside the window and clear of the top bar
+        const dots = document.querySelectorAll(".t-rail__dot");
+        if (dots.length) {
+          const f = box(dots[0]), l = box(dots[dots.length - 1]);
+          if (res.layout === "phone") { if (f.l < -0.5 || l.r > W + 0.5) res.fails.push(`ticks run out of the window (${Math.round(f.l)} to ${Math.round(l.r)} of ${W})`); }
+          else if (f.t < tp.b - 0.5 || l.b > H + 0.5) res.fails.push(`ticks run out of their column (${Math.round(f.t)} to ${Math.round(l.b)}, room ${Math.round(tp.b)} to ${H})`);
+        }
         // the words: every line inside the column, none under the buttons when nothing scrolls
         const ctl = box(document.getElementById("t-ctl"));
         for (const id of ["t-count", "t-chapter", "t-kicker", "t-title", "t-body"]) {
