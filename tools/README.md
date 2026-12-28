@@ -779,8 +779,8 @@ tours", then the plain link "How to join". The lede lost its second sentence.
 - **Files.** `og-os-film-1080p60.mp4` (computers and tablets, about 47 MB), `og-os-film-1080p30.mp4` (phones and small
   windows, about 32 MB), `og-os-film.en.vtt` (the narration as captions, cut at sentence ends). Each mp4 stays under
   50 MB (GitHub warns above that). The master (9 Mbit/s) is not in the repo: `/mnt/project-files/lior-video/
-  OG_OS_Film_v2_new-map_master_1080p60.mp4` (28 Dec 2026; the first master is `OG_OS_Film_v2_master_1080p60.mp4`), its
-  sources in `lior-video/src/` (the caption times come from `timeline.json`).
+  OG_OS_Film_v2_new-map-2_master_1080p60.mp4` (28 Dec 2026, the second take of that day; the first master is
+  `OG_OS_Film_v2_master_1080p60.mp4`), its sources in `lior-video/src/` (the caption times come from `timeline.json`).
 - **A new app picture in the film** (28 Dec 2026: the two Market Map shots). The film's app pictures are this site's own
   2560 px fallback JPEGs (`os/shots/<tour>/<shot>-2560.<hash>.jpg`), copied into the source's `shots/` as
   `<tour>__<shot>.jpg`; each shot's camera is a rectangle in that picture's pixels in `render.py` (`SHOTS`). Swap the
@@ -789,9 +789,11 @@ tours", then the plain link "How to join". The lede lost its second sentence.
   files above. The colours must stay those of the approved film: pipe the frames as the first render did (rgb24, no
   explicit matrix). Check: compare every frame with the previous master (ffmpeg's `psnr` filter); outside the changed
   shots every frame must stay the same picture (two encodes of one frame differ by rounding only: 40 dB or more). On
-  28 Dec the changed frames were 81.4 to 88.0 s and 157.8 to 166.2 s, and the audio was identical. What the picture
-  render needs is packed in `lior-video/src/video-v2-new-map-render-kit.tgz` (the audio sources stay in
-  `video-v2-src.tgz`).
+  28 Dec the changed frames were 81.4 to 88.0 s and 157.8 to 166.2 s, and the audio was identical. A second take the
+  same day (the app had graded three more counties) replaced the Cleveland picture alone: 157.8 to 166.2 s changed,
+  the next three seconds differ by the encoder's rounding only (46 dB or more, up to the key frame at 169.3 s), and
+  the other 9,793 frames decode to exactly the same picture. What the picture render needs is packed in
+  `lior-video/src/video-v2-new-map-2-render-kit.tgz` (the audio sources stay in `video-v2-src.tgz`).
 - **Encodes** (two passes, so the size is known beforehand; checked by eye against the master on the dark sky of the
   first photo and on app text):
 
