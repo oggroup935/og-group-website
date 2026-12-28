@@ -53,46 +53,46 @@
    "f": {
     "1280": {
      "avif": [
-      "b5166280",
-      118130
+      "fb75c50e",
+      104863
      ],
      "jpg": [
-      "d47d7ec8",
-      203463
+      "fc70f473",
+      175995
      ]
     },
     "1600": {
      "avif": [
-      "d6d828ad",
-      161593
+      "ec4bec88",
+      143951
      ]
     },
     "1920": {
      "avif": [
-      "71100a62",
-      211428
+      "a25c2843",
+      186679
      ]
     },
     "2240": {
      "avif": [
-      "138670b7",
-      254413
+      "64c91ac6",
+      225242
      ]
     },
     "2560": {
      "avif": [
-      "0013c4ba",
-      298273
+      "d79ca428",
+      261686
      ],
      "jpg": [
-      "85758b8e",
-      576715
+      "92b6088b",
+      499449
      ]
     },
     "3840": {
      "avif": [
-      "701ad769",
-      481722
+      "b87b32b5",
+      415979
      ]
     }
    },
@@ -1936,31 +1936,31 @@
  },
  "details": {
   "03-my-deals--my-deals-2d": {
-   "x": 606,
-   "y": 157,
-   "w": 674,
-   "h": 424,
+   "x": 132,
+   "y": 163,
+   "w": 1020,
+   "h": 637,
    "dpr": 4,
-   "density": 3.8095,
+   "density": 2.5197,
    "widths": [
-    2568,
-    1284
+    2570,
+    1285
    ],
    "f": {
-    "1284": {
+    "1285": {
      "avif": [
-      "062f0697",
-      71714
+      "8be7f94c",
+      113105
      ]
     },
-    "2568": {
+    "2570": {
      "avif": [
-      "fcebde51",
-      169105
+      "f8ff866b",
+      255594
      ],
      "jpg": [
-      "096d591f",
-      383124
+      "4e87cba6",
+      509636
      ]
     }
    }
@@ -1979,18 +1979,18 @@
    "f": {
     "726": {
      "avif": [
-      "7d7e449a",
-      21695
+      "7c2784bc",
+      21210
      ]
     },
     "1452": {
      "avif": [
-      "5c80f8da",
-      46155
+      "dda26632",
+      45247
      ],
      "jpg": [
-      "f284c116",
-      115966
+      "c460ebba",
+      114206
      ]
     }
    }
@@ -2598,102 +2598,102 @@
  },
  "files": {
   "03-my-deals-1280.avif": {
-   "key": "5be1a9e3ff306a0f",
-   "file": "03-my-deals-1280.b5166280.avif",
-   "bytes": 118130,
-   "psnr": 46.15,
-   "max": 22
+   "key": "08ae8e7df22efab4",
+   "file": "03-my-deals-1280.fb75c50e.avif",
+   "bytes": 104863,
+   "psnr": 47.23,
+   "max": 21
   },
   "03-my-deals-1280.jpg": {
-   "key": "c356085c0ccfd97f",
-   "file": "03-my-deals-1280.d47d7ec8.jpg",
-   "bytes": 203463,
-   "psnr": 42.72,
-   "max": 31
+   "key": "7ef9e12f038f87df",
+   "file": "03-my-deals-1280.fc70f473.jpg",
+   "bytes": 175995,
+   "psnr": 43.35,
+   "max": 33
   },
   "03-my-deals-1600.avif": {
-   "key": "3a610c06dbc8b425",
-   "file": "03-my-deals-1600.d6d828ad.avif",
-   "bytes": 161593,
-   "psnr": 46.45,
-   "max": 29
+   "key": "261979b859e1f481",
+   "file": "03-my-deals-1600.ec4bec88.avif",
+   "bytes": 143951,
+   "psnr": 47.5,
+   "max": 23
   },
   "03-my-deals-1920.avif": {
-   "key": "3296d4c4490cc5c7",
-   "file": "03-my-deals-1920.71100a62.avif",
-   "bytes": 211428,
-   "psnr": 46.71,
-   "max": 27
+   "key": "21a23d73e863981f",
+   "file": "03-my-deals-1920.a25c2843.avif",
+   "bytes": 186679,
+   "psnr": 47.76,
+   "max": 19
   },
   "03-my-deals-2240.avif": {
-   "key": "def6f5af9db78ac5",
-   "file": "03-my-deals-2240.138670b7.avif",
-   "bytes": 254413,
-   "psnr": 47.08,
-   "max": 20
+   "key": "ed65ea6ee9fdd1a5",
+   "file": "03-my-deals-2240.64c91ac6.avif",
+   "bytes": 225242,
+   "psnr": 48.08,
+   "max": 25
   },
   "03-my-deals-2560.avif": {
-   "key": "e22a4eaa2160cdbf",
-   "file": "03-my-deals-2560.0013c4ba.avif",
-   "bytes": 298273,
-   "psnr": 47.28,
+   "key": "de1f14999f9cd8fa",
+   "file": "03-my-deals-2560.d79ca428.avif",
+   "bytes": 261686,
+   "psnr": 48.19,
    "max": 21
   },
   "03-my-deals-2560.jpg": {
-   "key": "e7c438157039feb7",
-   "file": "03-my-deals-2560.85758b8e.jpg",
-   "bytes": 576715,
-   "psnr": 45.25,
+   "key": "4ae5c94a8d8079a3",
+   "file": "03-my-deals-2560.92b6088b.jpg",
+   "bytes": 499449,
+   "psnr": 45.77,
    "max": 32
   },
   "03-my-deals-3840.avif": {
-   "key": "fdfb6f8a32480448",
-   "file": "03-my-deals-3840.701ad769.avif",
-   "bytes": 481722,
-   "psnr": 48.25,
+   "key": "a363f08fe08c2b0c",
+   "file": "03-my-deals-3840.b87b32b5.avif",
+   "bytes": 415979,
+   "psnr": 48.93,
+   "max": 22
+  },
+  "03-my-deals--my-deals-2d-2570.avif": {
+   "key": "1eec1b55f300e98f",
+   "file": "03-my-deals--my-deals-2d-2570.f8ff866b.avif",
+   "bytes": 255594,
+   "psnr": 48.57,
+   "max": 23
+  },
+  "03-my-deals--my-deals-2d-2570.jpg": {
+   "key": "1b8cca86e62d7e15",
+   "file": "03-my-deals--my-deals-2d-2570.4e87cba6.jpg",
+   "bytes": 509636,
+   "psnr": 46.51,
+   "max": 31
+  },
+  "03-my-deals--my-deals-2d-1285.avif": {
+   "key": "e45f171babef35f1",
+   "file": "03-my-deals--my-deals-2d-1285.8be7f94c.avif",
+   "bytes": 113105,
+   "psnr": 46.91,
    "max": 20
   },
-  "03-my-deals--my-deals-2d-2568.avif": {
-   "key": "2976242b931ad4c8",
-   "file": "03-my-deals--my-deals-2d-2568.fcebde51.avif",
-   "bytes": 169105,
-   "psnr": 49.32,
-   "max": 17
-  },
-  "03-my-deals--my-deals-2d-2568.jpg": {
-   "key": "c08f70f959530381",
-   "file": "03-my-deals--my-deals-2d-2568.096d591f.jpg",
-   "bytes": 383124,
-   "psnr": 47.8,
-   "max": 28
-  },
-  "03-my-deals--my-deals-2d-1284.avif": {
-   "key": "144dcf2929f4dcdf",
-   "file": "03-my-deals--my-deals-2d-1284.062f0697.avif",
-   "bytes": 71714,
-   "psnr": 47.99,
-   "max": 21
-  },
   "03-my-deals--my-deals-2p-1452.avif": {
-   "key": "0dc02a3479f83fdc",
-   "file": "03-my-deals--my-deals-2p-1452.5c80f8da.avif",
-   "bytes": 46155,
-   "psnr": 50.37,
+   "key": "84f02654ea0742fa",
+   "file": "03-my-deals--my-deals-2p-1452.dda26632.avif",
+   "bytes": 45247,
+   "psnr": 50.5,
    "max": 20
   },
   "03-my-deals--my-deals-2p-1452.jpg": {
-   "key": "99c3eed4591930e7",
-   "file": "03-my-deals--my-deals-2p-1452.f284c116.jpg",
-   "bytes": 115966,
-   "psnr": 47.5,
+   "key": "c1de0223b7a43366",
+   "file": "03-my-deals--my-deals-2p-1452.c460ebba.jpg",
+   "bytes": 114206,
+   "psnr": 47.57,
    "max": 31
   },
   "03-my-deals--my-deals-2p-726.avif": {
-   "key": "03d59a00c2f39dea",
-   "file": "03-my-deals--my-deals-2p-726.7d7e449a.avif",
-   "bytes": 21695,
-   "psnr": 48.89,
-   "max": 19
+   "key": "4c0ee760408eab77",
+   "file": "03-my-deals--my-deals-2p-726.7c2784bc.avif",
+   "bytes": 21210,
+   "psnr": 49.02,
+   "max": 15
   },
   "02-buybox-1280.avif": {
    "key": "54c3bb6d125058df",
@@ -4432,5 +4432,5 @@
    "max": 15
   }
  },
- "encodedAt": "2026-12-28T08:10:40.954Z"
+ "encodedAt": "2026-12-28T09:37:56.344Z"
 }

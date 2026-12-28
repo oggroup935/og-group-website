@@ -292,7 +292,14 @@
           "shot": "03-my-deals",
           "address": "ogdeals.company/portal/investor",
           "mapCredit": "Map data ©2026 Google",
-          "keep": false,
+          "keep": [
+            {
+              "x": 152,
+              "y": 173,
+              "w": 604,
+              "h": 623
+            }
+          ],
           "name": "My Deals",
           "title": "Only deals that fit",
           "alt": "The My Deals screen: a welcome line, three counts, a market map and three deals matched to the investor.",
@@ -307,7 +314,8 @@
                 "y": 213,
                 "w": 384
               },
-              "pad": 14,
+              "phoneKeep": false,
+              "pad": 8,
               "text": "Only deals that fit your buy box arrive here, each with its match score."
             }
           ]
