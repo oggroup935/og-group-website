@@ -387,9 +387,9 @@
       "widths": [640, 760, 1040, 1280, 1520]
     },
     "inv-deals-list": {
-      "use": "investor page, step 2 sharp crop where the camera lands (desktop): the three matched deals whole, a strip of the market map on the left. Same numbers as data-cam 'to'.",
+      "use": "investor page, step 2 sharp crop where the camera lands (desktop): the head of the My deals card and its first two deals, whole. The Market card beside it has buttons from edge to edge, so no close-up can take a clean strip of it (a wider one cuts the address box). Same numbers as data-cam 'to'.",
       "shot": "investors/03-my-deals",
-      "crop": [526, 216, 614, 383.75],
+      "crop": [762, 168.5, 440, 275],
       "ratio": "16:10",
       "widths": [640, 760, 1040, 1280, 1520]
     },

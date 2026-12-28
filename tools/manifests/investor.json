@@ -221,22 +221,6 @@
         }
       }
     },
-    "08-market": {
-      "boxes": {
-        "controls": {
-          "x": 164,
-          "y": 72,
-          "w": 360,
-          "h": 102
-        },
-        "controlsPhone": {
-          "x": 164,
-          "y": 72,
-          "w": 360,
-          "h": 194
-        }
-      }
-    },
     "08-brief": {
       "boxes": {
         "watchedPhone": {
@@ -308,7 +292,14 @@
           "shot": "03-my-deals",
           "address": "ogdeals.company/portal/investor",
           "mapCredit": "Map data ©2026 Google",
-          "keep": false,
+          "keep": [
+            {
+              "x": 152,
+              "y": 173,
+              "w": 604,
+              "h": 623
+            }
+          ],
           "name": "My Deals",
           "title": "Only deals that fit",
           "alt": "The My Deals screen: a welcome line, three counts, a market map and three deals matched to the investor.",
@@ -323,7 +314,8 @@
                 "y": 213,
                 "w": 384
               },
-              "pad": 14,
+              "phoneKeep": false,
+              "pad": 8,
               "text": "Only deals that fit your buy box arrive here, each with its match score."
             }
           ]
@@ -559,21 +551,34 @@
           "shot": "08-market",
           "address": "ogdeals.company/portal/market",
           "mapCredit": "Map data ©2026 Google",
-          "keep": false,
+          "keep": [
+            "credit",
+            "rail"
+          ],
           "name": "Market",
           "title": "Check the area yourself",
-          "alt": "The Market screen: a map of the Cleveland area with its ZIP areas colored by score, an address search, buttons that change what the colors show, and the color key under the map.",
+          "alt": "The Market screen: a map of the Cleveland area with its ZIP areas colored by score, buttons that change what the colors show, an address box, a ranked list of ZIPs beside the map and the color key under it.",
           "beats": [
             {
               "text": "The Market map lets you check an area yourself. Each ZIP area is colored by a score."
             },
             {
-              "box": "controls",
-              "phoneBox": "controlsPhone",
-              "pad": 211,
-              "phonePad": 14,
+              "box": "modes",
+              "phoneBox": {
+                "x": 157,
+                "y": 63.8,
+                "w": 407,
+                "h": 47.5
+              },
+              "phoneView": {
+                "x": 144,
+                "y": 55,
+                "w": 432
+              },
+              "phoneKeep": false,
+              "pad": 8.8,
               "title": "One view at a time",
-              "text": "Color the map by Rental, Flip or Investor Demand. The scores are the app's own estimates."
+              "text": "Pick what the colors show: Overall, Wholesale, Rental or a single score. All are the app's own estimates."
             }
           ]
         },

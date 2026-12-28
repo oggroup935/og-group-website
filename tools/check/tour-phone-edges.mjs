@@ -32,9 +32,9 @@ const WAIT = {
 };
 /* Close-ups whose edge runs through a picture: a map (its own labels may end at the edge) or a photo of a house. */
 const MAPS = {
-  admin: ["market/2", "new-city-map/2"],
-  sales: ["field-intel/3", "market/2"],
-  investor: ["deal-research/2"],
+  admin: [],
+  sales: ["field-intel/3"],
+  investor: ["deal-research/2", "market/2"],
 };
 
 const args = process.argv.slice(2), flag = (n) => args.includes("--" + n), val = (n, d) => (args.includes("--" + n) ? args[args.indexOf("--" + n) + 1] : d);

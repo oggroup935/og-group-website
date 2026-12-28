@@ -669,9 +669,9 @@ ${chapter({
 ${chapter({
   id: "inv-deals", flip: true, label: "My Deals <b>· Investor Portal</b>", h3: ["Only deals", "that fit."], go: invGo("my-deals"),
   body: `<p class="r-rise" style="--i:5">Your home screen lists the deals that fit your buy box, each with its match score. Every approved deal is also on the Deal Board. OG's review is not a guarantee: check the deal yourself.</p>`,
-  cam: { lw: 1280, from: [0, 0, 1280], to: [526, 216, 614], phone: [766, 217, 368] },
+  cam: { lw: 1280, from: [0, 0, 1280], to: [762, 168.5, 440], phone: [766, 217, 368] },
   base: { slot: "inv-deals", w: 1280, h: 800 }, detail: { slot: "inv-deals-list" }, phone: { slot: "inv-deals-list-phone" }, zoom: "inv-deals",
-  chip: "Matched to your buy box", addr: "ogdeals.company/portal/investor", alt: "The My Deals screen of the Investor Portal: a market map beside three deals matched to the investor, moving in on the three deals",
+  chip: "Matched to your buy box", addr: "ogdeals.company/portal/investor", alt: "The My Deals screen of the Investor Portal: a market map beside three deals matched to the investor, moving in on the list of matched deals",
   extra: `
           <p class="credit r-fade" style="--i:6">Map data ©2026 Google</p>`,
 })}

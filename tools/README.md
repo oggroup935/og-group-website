@@ -98,7 +98,7 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
 | `frame` | no | `"browser"` (default) or `"phone"` (for 390 px wide captures). |
 | `aiPhotos` | no | `true` when the screen itself shows AI photos (deal photos, lead photos): the frame's tag reads `SAMPLE DATA · AI IMAGES` instead of `SAMPLE DATA` (decision B3). |
 | `mapCredit` | map scenes | The map's credit as text, for example `"Map data ©2026 Google"`. Shown under the frame on every beat (on phones it replaces the "A real screen..." line). `false` = looked at: the page has a map, but no map is in this picture (a close-up of a panel), so no credit line is shown. |
-| `keep` | map scenes | Box name (or a list of names, or a box written in place) that must stay inside the view on **every** beat: the box of the map's own credit line. The camera of a push-in is widened to include it; the check fails a whole-screen or glide beat that leaves it out. `false` = looked at: the map's own credit line is not in this picture (the window cuts the map) or a push-in has to leave it out, and the credit under the frame is the scene's credit. |
+| `keep` | map scenes | Box name (or a list of names, or a box written in place) that must stay inside the view on **every** beat: the box of the map's own credit line. The camera of a push-in is widened to include it; the check fails a whole-screen or glide beat that leaves it out. `false` = looked at: the map's own credit line is not in this picture (the window cuts the map) or a push-in has to leave it out, and the credit under the frame is the scene's credit. A box written in place can also hold every push-in of the scene against an edge of the picture (see "Map scenes"). |
 | `beats` | yes | At least one. |
 
 ### Beat
@@ -114,6 +114,7 @@ card is text only. Photos are 4:5 on desktop and cropped to 4:3 on phones (`posi
 | `pad` / `phonePad` | Air around the box in layout px. Default 28 / 14. |
 | `phoneView` | The exact part of the picture a phone shows on this beat: `{ "x":..., "y":..., "w":... }` in layout px (the height is w / 1.6). The same content on every phone width. With it `phoneBox` only names the lit window (leave it out for none) and `phonePad` has no effect. |
 | `phoneShot` | Id of a picture of this screen captured in a narrow window (450 layout px). Phones show it on this beat instead of a close-up of the wide screen: its lines wrap, so none is cut. `phoneView` and `phoneBox` are then read on that picture. |
+| `phoneKeep` | `false`, beside `phoneView`, in a scene with `keep`: looked at and decided that on phones this beat shows its close-up without the `keep` boxes. The wide view that holds them cannot be read on a phone (a panel beside a map), and the credit under the frame is the credit there. Wider screens still hold them. Without it a phone view that leaves a `keep` box out is an error. |
 | `phoneAir` | The light's margin around the lit window on phones, in screen px: one number or `[top, right, bottom, left]`, each 0 to 16. Default 6. For a box that stands close under another line. |
 | `highlight` | `false`: do not dim the surroundings after the camera lands. Default: on (skipped by itself when the box fills the screen). |
 | `glide` | Instead of `box`: keep the full width and scroll down like a page, to a named box or to a number (layout px from the top). |
@@ -262,6 +263,17 @@ use two captures at two real map zooms (`"shot"` on a later beat cross-fades the
 and `keep` (the box of the map's own credit line, named in the capture spec). With `keep`, every push-in is widened so the
 credit line stays inside the view, uncropped, also on phones. `--check` gives an error when a beat would leave it out and a
 warning when a capture is marked `needsMaps` but the scene has no `mapCredit`.
+
+Two more uses, both on the Market Map (a map with a panel of text beside it). A phone cannot read the panel in a view that
+wide: give the beat a `phoneView` on the panel and `"phoneKeep": false`, and phones show that close-up while wider screens
+keep the map and its credit line. And `keep` takes a box written in place that only holds the view against an edge: a thin
+strip along the picture's lower edge (`{ "x": 300, "y": 784, "w": 900, "h": 12 }`) makes every push-in end at the picture's
+bottom, where it cuts no button of the map and no row of the panel. Where no push-in can hold the whole credit line (the
+Sales map is wider), name the part with the copyright text in place, so that this part stays in every view.
+
+The same holds for a card with a map in it. On the investor's My Deals screen the Market card has buttons from edge to
+edge, so a close-up of the deals beside it would cut one of them: the scene keeps the card's box, written in place, and
+wide screens get a gentle push-in on both cards with the light on the deals. Phones get the deals alone (`phoneView`).
 
 **Alt texts.** Scene `alt`: what the screen is and what is on it, one sentence ("The Lobby screen: a greeting, five counts for
 today and the goals panel."). A beat that changes the picture gets its own `alt`. AI photos: `AI-generated image: ...`.
@@ -767,7 +779,19 @@ tours", then the plain link "How to join". The lede lost its second sentence.
 - **Files.** `og-os-film-1080p60.mp4` (computers and tablets, about 47 MB), `og-os-film-1080p30.mp4` (phones and small
   windows, about 32 MB), `og-os-film.en.vtt` (the narration as captions, cut at sentence ends). Each mp4 stays under
   50 MB (GitHub warns above that). The master (9 Mbit/s) is not in the repo: `/mnt/project-files/lior-video/
-  OG_OS_Film_v2_master_1080p60.mp4`, its sources in `lior-video/src/` (the caption times come from `timeline.json`).
+  OG_OS_Film_v2_new-map_master_1080p60.mp4` (28 Dec 2026; the first master is `OG_OS_Film_v2_master_1080p60.mp4`), its
+  sources in `lior-video/src/` (the caption times come from `timeline.json`).
+- **A new app picture in the film** (28 Dec 2026: the two Market Map shots). The film's app pictures are this site's own
+  2560 px fallback JPEGs (`os/shots/<tour>/<shot>-2560.<hash>.jpg`), copied into the source's `shots/` as
+  `<tour>__<shot>.jpg`; each shot's camera is a rectangle in that picture's pixels in `render.py` (`SHOTS`). Swap the
+  picture, re-fit the rectangle so no button is cut, render every frame again (`render.py 0 10480` piped into x264:
+  preset slow, crf 13, a key frame every 120 frames, the audio stream copied from the previous master), then make the two
+  files above. The colours must stay those of the approved film: pipe the frames as the first render did (rgb24, no
+  explicit matrix). Check: compare every frame with the previous master (ffmpeg's `psnr` filter); outside the changed
+  shots every frame must stay the same picture (two encodes of one frame differ by rounding only: 40 dB or more). On
+  28 Dec the changed frames were 81.4 to 88.0 s and 157.8 to 166.2 s, and the audio was identical. What the picture
+  render needs is packed in `lior-video/src/video-v2-new-map-render-kit.tgz` (the audio sources stay in
+  `video-v2-src.tgz`).
 - **Encodes** (two passes, so the size is known beforehand; checked by eye against the master on the dark sky of the
   first photo and on app text):
 
