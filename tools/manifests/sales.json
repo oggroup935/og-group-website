@@ -148,13 +148,14 @@
         },
         {
           "id": "market", "shot": "07-market", "address": "ogdeals.company/rep/market",
-          "mapCredit": "Map data ©2026 Google", "keep": "credit",
+          "mapCredit": "Map data ©2026 Google", "keep": [{ "x": 509, "y": 760, "w": 354, "h": 16 }, { "x": 900, "y": 784, "w": 300, "h": 12 }],
           "name": "Market Map", "title": "Check the area first",
-          "alt": "The Market Map: ZIP areas around Cleveland colored by the rent-first grade, with the color buttons and the legend.",
+          "alt": "The Market Map with the file of one ZIP open beside it: the ZIP's grade for wholesalers, the reason in one sentence and the facts behind it.",
           "beats": [
             { "text": "The Market Map is your business's area research, open for you to read." },
-            { "box": { "x": 248, "y": 82, "w": 1008, "h": 718 }, "pad": 0, "title": "One color for each ZIP",
-              "text": "Before a call, find the ZIP. Its color shows how rent there compares with home prices." }
+            { "box": { "x": 893, "y": 316, "w": 346, "h": 378 }, "pad": 16,
+              "phoneView": { "x": 868, "y": 314.8, "w": 402 }, "phoneKeep": false, "title": "A file for each ZIP",
+              "text": "Before a call, find the ZIP. Its file gives the grade and the reason in plain words." }
           ]
         },
         {

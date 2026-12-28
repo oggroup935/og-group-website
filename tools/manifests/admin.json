@@ -408,16 +408,6 @@
         }
       }
     },
-    "06-market-cleveland": {
-      "boxes": {
-        "credit": {
-          "x": 264,
-          "y": 723.5,
-          "w": 992,
-          "h": 30
-        }
-      }
-    },
     "07-newcity-midrun": {
       "boxes": {
         "run": {
@@ -431,32 +421,6 @@
           "y": 586,
           "w": 392,
           "h": 245
-        }
-      }
-    },
-    "08-newcity-map": {
-      "boxes": {
-        "credit": {
-          "x": 264,
-          "y": 723.5,
-          "w": 992,
-          "h": 30
-        }
-      }
-    },
-    "08-newcity-zip-32208": {
-      "boxes": {
-        "credit": {
-          "x": 264,
-          "y": 723.5,
-          "w": 608,
-          "h": 30
-        },
-        "panel": {
-          "x": 888,
-          "y": 257,
-          "w": 352,
-          "h": 497
         }
       }
     },
@@ -544,8 +508,8 @@
       "boxes": {
         "salesLit": {
           "x": 8,
-          "y": 242.6,
-          "w": 368,
+          "y": 243.1,
+          "w": 364,
           "h": 138
         }
       }
@@ -1294,11 +1258,19 @@
           "id": "market",
           "shot": "06-market-cleveland",
           "name": "Market Map",
-          "title": "Rent against price, by ZIP",
+          "title": "Your market, ZIP by ZIP",
           "address": "ogdeals.company/admin/market",
           "mapCredit": "Map data ©2026 Google",
-          "keep": "credit",
-          "alt": "The Market Map of the Cleveland area: every ZIP colored by its rent-first grade, with the legend under the map.",
+          "keep": [
+            "credit",
+            {
+              "x": 300,
+              "y": 784,
+              "w": 900,
+              "h": 12
+            }
+          ],
+          "alt": "The Market Map of the Cleveland area: each ZIP colored by its grade for wholesalers, with a ranked list of the ZIPs on screen beside the map.",
           "beats": [
             {
               "text": "The Market Map answers one question: in which ZIP should you look for deals?"
@@ -1306,13 +1278,39 @@
             {
               "box": {
                 "x": 264,
-                "y": 82,
-                "w": 992,
-                "h": 718
+                "y": 188,
+                "w": 1001,
+                "h": 612
               },
               "pad": 0,
-              "title": "A grade for every ZIP",
-              "text": "Each color is OG's rent-first grade for the ZIP: how the rent compares with the price."
+              "phoneView": {
+                "x": 868,
+                "y": 184.5,
+                "w": 402
+              },
+              "phoneKeep": false,
+              "title": "Graded from sale records",
+              "text": "Each color is OG's own grade, counted from the county's public sale records. Gray means not measured yet."
+            },
+            {
+              "shot": "06-market-zip-44109",
+              "box": {
+                "x": 893,
+                "y": 316,
+                "w": 346,
+                "h": 372.5
+              },
+              "pad": 26,
+              "phoneView": {
+                "x": 868,
+                "y": 310,
+                "w": 402
+              },
+              "phoneKeep": false,
+              "label": "One ZIP",
+              "title": "Every grade says why",
+              "alt": "The same map with the file of ZIP 44109 open beside it: the ZIP's grade for wholesalers, the reason in one sentence and five facts from the county's sale records.",
+              "text": "Click a ZIP and its file gives the reason in plain words, with the numbers behind it."
             }
           ]
         },
@@ -1345,25 +1343,39 @@
           "id": "new-city-map",
           "shot": "08-newcity-map",
           "name": "New city on the map",
-          "title": "The new city, graded",
+          "title": "The new city, rent first",
           "address": "ogdeals.company/admin/market",
           "mapCredit": "Map data ©2026 Google, INEGI",
-          "keep": "credit",
-          "alt": "The Market Map over the Jacksonville, Florida area: every ZIP of the new city colored by its rent-first grade.",
+          "keep": [
+            "credit",
+            {
+              "x": 300,
+              "y": 784,
+              "w": 900,
+              "h": 12
+            }
+          ],
+          "alt": "The Market Map over the Jacksonville, Florida area: the ZIPs of the new city colored by rent against price, with a ranked list beside the map.",
           "beats": [
             {
               "name": "Market Map",
               "label": "The result",
-              "text": "When the steps finish, the new city is on your Market Map, every ZIP with its grade."
+              "text": "When the steps finish, the new city is on your Market Map, colored by rent against price."
             },
             {
               "shot": "08-newcity-zip-32208",
               "box": "panel",
-              "pad": 28,
+              "pad": 9,
+              "phoneView": {
+                "x": 868,
+                "y": 280,
+                "w": 402
+              },
+              "phoneKeep": false,
               "name": "Market Map",
               "label": "One ZIP",
               "title": "The numbers behind a grade",
-              "alt": "The same map with the panel of one ZIP open: an automatic grade from public data, rent against price and Section 8 rent by bedrooms.",
+              "alt": "The same map with the file of one ZIP open beside it: an automatic grade from public data, rent against price and Section 8 rent by bedrooms.",
               "text": "Click a ZIP for the numbers behind its grade. It is a first look, not a street check."
             }
           ]
@@ -1375,7 +1387,7 @@
           "title": "Every number names its source",
           "address": "ogdeals.company/admin/market",
           "mapCredit": false,
-          "alt": "A close view of the ZIP panel: twelve rent numbers and six home value numbers, each with its source (U.S. Census Bureau, HUD or Zillow Research) and the month of its data.",
+          "alt": "A close view of the ZIP file: twelve rent numbers and six home value numbers, each with its source (U.S. Census Bureau, HUD or Zillow Research) and the month of its data.",
           "beats": [
             {
               "name": "Market Map",

@@ -241,6 +241,15 @@ export function resolveTour(m, load) {
                 if (b.phonePad != null) note(where, `"phonePad" has no effect beside "phoneView"`);
               }
             }
+            /* "phoneKeep": false = looked at and decided: on phones this beat shows the close-up named in "phoneView", and that
+               close-up leaves the scene's "keep" boxes out. The wide view that holds them cannot be read on a phone (a panel
+               beside a map), and the credit under the frame ("mapCredit") is the credit there. Wider stages still hold them. */
+            if (b.phoneKeep != null) {
+              if (b.phoneKeep !== false) err(where, `"phoneKeep" is false or left out`);
+              else if (frame === "phone") warn(where, `"phoneKeep" has no effect in a phone frame`);
+              else if (!o.pview || o.pshot) warn(where, `"phoneKeep" has no effect without a "phoneView" on the beat's own picture`);
+              else if (!keep.length) note(where, `"phoneKeep" has no effect: the scene has no "keep"`);
+            }
             o.hl = b.highlight === false ? undefined : true;
             let dense = null, at = null;
             if (b.detail) {
@@ -274,6 +283,7 @@ export function resolveTour(m, load) {
           if ((frame === "phone") !== (en === "phoneFrame")) continue;
           const nar = e.minScale ? true : false;
           if (nar && o.pshot) continue;                       // another picture is shown there: the credit under the frame is its credit
+          if (nar && o.pview && b.phoneKeep === false) continue;   // decided for this beat: the phone shows its close-up without them
           const t = nar && o.mode === "box" ? { mode: "view", box: Cam.phoneView({ w: s.w, h: s.h, dpr: s.dpr }, { view: o.pview, box: o.pbox || o.box, pad: o.ppad != null ? o.ppad : o.pad, keep }) } : { mode: o.mode, box: o.box, pad: o.pad, y: o.y, keep };
           const r = Cam.rect({ w: s.w, h: s.h, dpr: s.dpr }, t, e);
           for (const k of keep) if (k.x < r.x - 0.5 || k.y < r.y - 0.5 || k.x + k.w > r.x + r.w + 0.5 || k.y + k.h > r.y + r.h + 0.5) { err(where, `a "keep" box (the map's credit line) is outside the view on the ${en} stage: view ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.w)} x ${Math.round(r.h)}, box ${Math.round(k.x)},${Math.round(k.y)} ${Math.round(k.w)} x ${Math.round(k.h)}`); break; }
