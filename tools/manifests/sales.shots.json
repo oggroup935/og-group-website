@@ -1066,46 +1066,46 @@
    "f": {
     "1280": {
      "avif": [
-      "1b3e514e",
-      142488
+      "4b5fe0cc",
+      142564
      ],
      "jpg": [
-      "b5099c91",
-      236781
+      "ccc99d1a",
+      236789
      ]
     },
     "1600": {
      "avif": [
-      "2897b408",
-      192551
+      "c26da32c",
+      192444
      ]
     },
     "1920": {
      "avif": [
-      "e62787c2",
-      249727
+      "01f60cdd",
+      249738
      ]
     },
     "2240": {
      "avif": [
-      "5282c4b6",
-      297587
+      "24e5762a",
+      297521
      ]
     },
     "2560": {
      "avif": [
-      "8106c577",
-      345748
+      "721a58eb",
+      345885
      ],
      "jpg": [
-      "034de469",
-      635832
+      "b323251e",
+      635831
      ]
     },
     "3840": {
      "avif": [
-      "b0cfe291",
-      543203
+      "7f2bbdab",
+      543197
      ]
     }
    },
@@ -2243,18 +2243,18 @@
    "f": {
     "1283": {
      "avif": [
-      "56aab6eb",
-      142923
+      "1656921e",
+      142825
      ]
     },
     "2566": {
      "avif": [
-      "443f5c0c",
-      319004
+      "fe93a351",
+      318913
      ],
      "jpg": [
-      "60adb31d",
-      628894
+      "a97d1865",
+      628887
      ]
     }
    }
@@ -3534,98 +3534,98 @@
    "max": 27
   },
   "07-market-1280.avif": {
-   "key": "e277a96ea9fe288a",
-   "file": "07-market-1280.1b3e514e.avif",
-   "bytes": 142488,
+   "key": "075a13045658a588",
+   "file": "07-market-1280.4b5fe0cc.avif",
+   "bytes": 142564,
    "psnr": 46.76,
    "max": 22
   },
   "07-market-1280.jpg": {
-   "key": "2ab18e446cd57930",
-   "file": "07-market-1280.b5099c91.jpg",
-   "bytes": 236781,
+   "key": "56c7e31b511ca90e",
+   "file": "07-market-1280.ccc99d1a.jpg",
+   "bytes": 236789,
    "psnr": 42.31,
    "max": 33
   },
   "07-market-1600.avif": {
-   "key": "b78e2402842ea4e7",
-   "file": "07-market-1600.2897b408.avif",
-   "bytes": 192551,
+   "key": "5aec94f316ede29e",
+   "file": "07-market-1600.c26da32c.avif",
+   "bytes": 192444,
    "psnr": 47.14,
    "max": 26
   },
   "07-market-1920.avif": {
-   "key": "f34ec298b5cfaadf",
-   "file": "07-market-1920.e62787c2.avif",
-   "bytes": 249727,
+   "key": "6772d4a594bb8134",
+   "file": "07-market-1920.01f60cdd.avif",
+   "bytes": 249738,
    "psnr": 47.52,
    "max": 26
   },
   "07-market-2240.avif": {
-   "key": "61da20ddd557e898",
-   "file": "07-market-2240.5282c4b6.avif",
-   "bytes": 297587,
+   "key": "d4a0d6b76a46d46e",
+   "file": "07-market-2240.24e5762a.avif",
+   "bytes": 297521,
    "psnr": 47.85,
    "max": 24
   },
   "07-market-2560.avif": {
-   "key": "40f6e2ad8101369c",
-   "file": "07-market-2560.8106c577.avif",
-   "bytes": 345748,
+   "key": "bd7dcddd1eaaee5b",
+   "file": "07-market-2560.721a58eb.avif",
+   "bytes": 345885,
    "psnr": 48.16,
    "max": 27
   },
   "07-market-2560.jpg": {
-   "key": "b846327f5985fd61",
-   "file": "07-market-2560.034de469.jpg",
-   "bytes": 635832,
+   "key": "29063e9435b97c35",
+   "file": "07-market-2560.b323251e.jpg",
+   "bytes": 635831,
    "psnr": 45.06,
    "max": 33
   },
   "07-market-3840.avif": {
-   "key": "214ad0830d828f6a",
-   "file": "07-market-3840.b0cfe291.avif",
-   "bytes": 543203,
+   "key": "d35c20e1c54f32c0",
+   "file": "07-market-3840.7f2bbdab.avif",
+   "bytes": 543197,
    "psnr": 49.21,
    "max": 21
   },
   "07-market--market-2d-2566.avif": {
-   "key": "c697a609131a44db",
-   "file": "07-market--market-2d-2566.443f5c0c.avif",
-   "bytes": 319004,
+   "key": "d3a1b38f8bc2aa91",
+   "file": "07-market--market-2d-2566.fe93a351.avif",
+   "bytes": 318913,
    "psnr": 48.29,
    "max": 20
   },
   "07-market--market-2d-2566.jpg": {
-   "key": "b9d91bcc494b24c7",
-   "file": "07-market--market-2d-2566.60adb31d.jpg",
-   "bytes": 628894,
+   "key": "fbcd9e9e038cca85",
+   "file": "07-market--market-2d-2566.a97d1865.jpg",
+   "bytes": 628887,
    "psnr": 45.95,
    "max": 28
   },
   "07-market--market-2d-1283.avif": {
-   "key": "e33f916f7ad0eff5",
-   "file": "07-market--market-2d-1283.56aab6eb.avif",
-   "bytes": 142923,
+   "key": "37fef73c71580496",
+   "file": "07-market--market-2d-1283.1656921e.avif",
+   "bytes": 142825,
    "psnr": 46.49,
    "max": 24
   },
   "07-market--market-2p-1451.avif": {
-   "key": "ea369c8537b319ba",
+   "key": "96579270b6e42787",
    "file": "07-market--market-2p-1451.0efb635d.avif",
    "bytes": 84708,
    "psnr": 49.42,
    "max": 18
   },
   "07-market--market-2p-1451.jpg": {
-   "key": "8f79c239ec66b107",
+   "key": "63bd20bff5f907a0",
    "file": "07-market--market-2p-1451.8b653a26.jpg",
    "bytes": 185886,
    "psnr": 45.56,
    "max": 31
   },
   "07-market--market-2p-726.avif": {
-   "key": "9e28139eeb614ee2",
+   "key": "ec4152d7da6d81ed",
    "file": "07-market--market-2p-726.bc04bb2a.avif",
    "bytes": 39225,
    "psnr": 47.46,
@@ -4227,5 +4227,5 @@
    "max": 38
   }
  },
- "encodedAt": "2026-12-28T09:37:44.265Z"
+ "encodedAt": "2026-12-28T13:11:29.619Z"
 }
