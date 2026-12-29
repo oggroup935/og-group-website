@@ -6,18 +6,123 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os", "permanent": false },
-    { "source": "/tour_admin", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_admin", "permanent": false },
-    { "source": "/tour_sales", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_sales", "permanent": false },
-    { "source": "/tour_investor", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/tour_investor", "permanent": false },
-    { "source": "/reps", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/reps", "permanent": false },
-    { "source": "/investors", "has": [{ "type": "host", "value": "os.oggroupholdingsllc.com" }], "destination": "/os/investors", "permanent": false }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os",
+      "permanent": false
+    },
+    {
+      "source": "/tour_admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os/tour_admin",
+      "permanent": false
+    },
+    {
+      "source": "/tour_sales",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os/tour_sales",
+      "permanent": false
+    },
+    {
+      "source": "/tour_investor",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os/tour_investor",
+      "permanent": false
+    },
+    {
+      "source": "/reps",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os/reps",
+      "permanent": false
+    },
+    {
+      "source": "/investors",
+      "has": [
+        {
+          "type": "host",
+          "value": "os.oggroupholdingsllc.com"
+        }
+      ],
+      "destination": "/os/investors",
+      "permanent": false
+    },
+    {
+      "source": "/deals",
+      "destination": "/property",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/os/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/os", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/os/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/os/shots/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/os/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/os",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/os/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/os/shots/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
